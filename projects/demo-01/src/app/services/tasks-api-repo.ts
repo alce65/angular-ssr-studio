@@ -20,4 +20,15 @@ export class TasksApiRepo {
       delay(1000),
     );
   }
+
+  getTasksResource() {
+    // return httpResource<Task[]>(() => this.#apiUrl, {
+    //   parse: (response) => {
+    //     return (response as Task[]).slice(0, 10);
+    //   },
+    // });
+    return rxResource({
+      stream: () => this.getTasks(),
+    })
+  }
 }

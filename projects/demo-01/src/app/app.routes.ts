@@ -11,4 +11,9 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/tasks-rx/tasks-rx').then((m) => m.TasksRx),
   },
+  {
+    path: '2',
+    loadComponent: () =>
+      import('./components/tasks/tasks').then((m) => m.Tasks),  
+  }
 ];
