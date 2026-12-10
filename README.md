@@ -6,6 +6,12 @@ WorkShops (talleres) de Angular 22.x (2026)
 
 Posibles ejercicios / talleres sobre SSR para cursos de Angular
 
+## Referencias
+
+- [Aprende Server Side Rendering en Angular - SSR Angular 17](https://www.youtube.com/watch?v=ft-1ZdF0b0A) video en YouTube de Kevin Davila el 12-01-2024
+
+## Instalación del workspace
+
 Se crea directamente como Workspace de Angular al que luego se le añadirán los proyectos (app):
 
 ```shell
@@ -24,6 +30,21 @@ git add .
 git commit --amend -m "Initial commit"
 ```
 
+Se añade el linter de Angular con:
+
+```shell
+ng lint
+```
+
+La primera vez ejecuta ng add angular-eslint
+
+```shell
+git add .
+git commit --amend -m "Add angular-eslint linter"
+```
+
+## Creación de proyectos
+
 Se añade un proyecto angular con:
 
 ```shell
@@ -32,5 +53,9 @@ ng g app demo-01 --style css --ssr false -t -s -p alc
 
 Se añade un fichero demo-01.md con la información del proyecto demo-01 
 
-Se añade un nuevo commit con el mensaje 'Add demo-01 project'
+Se añade un nuevo commit con el mensaje '[demo-01] Add initial project'
 
+```shell
+git add .
+git commit --amend -m "Add angular-eslint linter"
+```
