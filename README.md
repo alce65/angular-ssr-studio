@@ -40,10 +40,10 @@ La primera vez ejecuta ng add angular-eslint
 
 ```shell
 git add .
-git commit --amend -m "Add angular-eslint linter"
+git commit -m "Add angular-eslint linter"
 ```
 
-## Creación de proyectos
+## Creación del proyecto demo-01
 
 Se añade un proyecto angular con:
 
@@ -57,5 +57,22 @@ Se añade un nuevo commit con el mensaje '[demo-01] Add initial project'
 
 ```shell
 git add .
-git commit --amend -m "Add angular-eslint linter"
+git commit -m "[demo-01] Add initial project"
+```
+
+## Creación del proyecto demo-02
+
+Se añade un proyecto angular con SSR:
+
+```shell
+ng g app demo-02 --style css --ssr -t -s -p alc
+```
+
+Se añade un fichero demo-02.md con la información del proyecto demo-02 
+
+Se añade un nuevo commit con el mensaje '[demo-02] Add initial project'
+
+```shell
+git add .
+git commit -m "[demo-02] Add initial project"
 ```
