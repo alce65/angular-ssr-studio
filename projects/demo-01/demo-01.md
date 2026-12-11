@@ -24,16 +24,18 @@ ng g service services/tasks-api-repo
 ```
 
 ```ts
+interface Task {
+  id: number;
+  title: string;
+}
+
 @Service()
 export class TasksApiRepo {
   readonly #apiUrl = 'https://jsonplaceholder.typicode.com/todos';
   readonly #http = inject(HttpClient);
 
   getTasks() {
-    return this.#http.get<{
-      id: number;
-      title: string;
-    }[]>(this.#apiUrl).pipe(
+    return this.#http.get<Task[]>(this.#apiUrl).pipe(
       map((items) => items.slice(0, 10)),
       delay(1000)
     );
@@ -95,6 +97,8 @@ Se incorporan los cambios al repositorio
 git add .
 git commit -m "[demo-01] Add tasks-rx component and routes"
 ``` 
+
+## Comprobando el Client Side Rendering (CSR)
 
 Al ver código fuente de la página en el navegador, se observa que no se han renderizado las tareas, ya que el proyecto no tiene SSR (Server Side Rendering).
 

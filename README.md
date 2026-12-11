@@ -8,6 +8,10 @@ Posibles ejercicios / talleres sobre SSR para cursos de Angular
 
 ## Referencias
 
+- [Angular 17 con SSR de cero a despliegue con nginx con i18n](https://www.youtube.com/watch?v=PqzCxBp0auc) video en YouTube de Programación en español el 20-5-2024
+
+- [Angular Server Side Rendering en Español #ssr #angular17](https://www.youtube.com/watch?v=pTLRdBPGz74) video en YouTube de Domini Code el 9-02-2024
+
 - [Aprende Server Side Rendering en Angular - SSR Angular 17](https://www.youtube.com/watch?v=ft-1ZdF0b0A) video en YouTube de Kevin Davila el 12-01-2024
 
 ## Instalación del workspace
