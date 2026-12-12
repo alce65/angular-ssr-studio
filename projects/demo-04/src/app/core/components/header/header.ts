@@ -1,9 +1,10 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Locale } from '../locale/locale';
 
 @Component({
   selector: 'alc-header',
-  imports: [RouterLink],
+  imports: [RouterLink, Locale],
   template: `
     <header class="container">
       <div class="left-side">
@@ -14,6 +15,7 @@ import { RouterLink } from '@angular/router';
       </div>
 
       <div class="right-side">
+        <alc-locale />
         <div class="user-icons">
           <!-- User Icons -->
           <!-- <alc-user /> -->

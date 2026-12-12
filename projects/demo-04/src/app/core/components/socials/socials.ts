@@ -1,28 +1,30 @@
 import { Component, signal } from '@angular/core';
 import { SOCIAL_LINKS } from './socials.data';
 import { SafeHtmlPipe } from '../../pipes/safe-html-pipe';
-import { Menu, MenuContent, MenuItem } from '@angular/aria/menu';
+import { MenuBar, Menu, MenuContent, MenuItem } from '@angular/aria/menu';
 
 @Component({
   selector: 'alc-socials',
-  imports: [SafeHtmlPipe, Menu, MenuContent, MenuItem],
+  imports: [SafeHtmlPipe, MenuBar, Menu, MenuContent, MenuItem],
   template: `
-    <ul ngMenu class="social-links">
-      @for (item of socials(); track item.label) {
-        <ng-template ngMenuContent>
-          <li [title]="item.label" ngMenuItem [value]="item.label">
-            <a
-              [href]="item.path"
-              [aria-label]="item.label"
-              target="_blank"
-              rel="noopener"
-              [innerHTML]="item.icon && (item.icon | safeHtml)"
-            >
-            </a>
-          </li>
-        </ng-template>
-      }
-    </ul>
+    <nav ngMenuBar>
+      <ul ngMenu class="social-links">
+        @for (item of socials(); track item.label) {
+          <ng-template ngMenuContent>
+            <li [title]="item.label" ngMenuItem [value]="item.label">
+              <a
+                [href]="item.path"
+                [aria-label]="item.label"
+                target="_blank"
+                rel="noopener"
+                [innerHTML]="item.icon && (item.icon | safeHtml)"
+              >
+              </a>
+            </li>
+          </ng-template>
+        }
+      </ul>
+    </nav>
   `,
   styles: `
     ul.social-links {
