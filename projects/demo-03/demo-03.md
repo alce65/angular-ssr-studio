@@ -13,6 +13,14 @@ git add .
 git commit -m "[demo-03] Add initial project"
 ```
 
+Nota: en el workspace ya esta instalado el linter angular-eslint y Angular Aria.
+Se no es así, se instala el linter angular-eslint y Angular Aria:
+
+```shell
+ng lint # La primera vez se ejecuta ng add angular-eslint
+npm i @angular/aria
+```
+
 En este proyecto se añadirá SSR posteriormente con:
 
 ```shell
