@@ -20,3 +20,14 @@ En este proyecto se añadirá SSR posteriormente con:
 ```shell
 ng add @angular/platform-server
 ```
+
+Se sustituye `src` por la correspondiente carpeta `src` del proyecto demo-03, para poder usar los componentes y servicios ya creados en el proyecto demo-03.
+
+Se sustituye 'demo 03' por 'demo 04' en los ficheros en los que aparezca (index.html, app.ts, home-page)
+
+Se añade un nuevo commit con el mensaje '[demo-04] Add src from demo-03'
+
+```shell
+git add .
+git commit -m "[demo-04] Add src from demo-03"
+```
