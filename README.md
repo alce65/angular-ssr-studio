@@ -8,6 +8,14 @@ Posibles ejercicios / talleres sobre SSR para cursos de Angular
 
 ## Referencias
 
+- [Server-side & hybrid rendering](https://angular.dev/guide/performance) Guía oficial de Angular sobre SSR y renderizado híbrido
+
+- [SSR (Server-Side Rendering) with Angular](https://medium.com/@nabeel47/ssr-server-side-rendering-with-angular-817292c3aa93) Articulo de Nabeel Ahmed en Medium del 12-10-2025sobre SSR con Angular Universal. Ejemplo con una lista de productos.
+
+- [Complete Guide for Server-Side Rendering (SSR) in Angular](https://www.angulararchitects.io/blog/guide-for-ssr/) Artículo de Alexander Thalhammer en Angular Architects Blog del 23-03-2025 sobre SSR con Angular. 
+ 
+- [Cómo combinar SSR, CSR y Prerender en un solo proyecto Angular](https://www.youtube.com/watch?v=BJz-Sskpg-g) video de nicobytes en YouTube del 01-04-2026
+
 - [Angular 17 con SSR de cero a despliegue con nginx con i18n](https://www.youtube.com/watch?v=PqzCxBp0auc) video en YouTube de Programación en español el 20-5-2024
 
 - [Angular Server Side Rendering en Español #ssr #angular17](https://www.youtube.com/watch?v=pTLRdBPGz74) video en YouTube de Domini Code el 9-02-2024
@@ -79,4 +87,25 @@ Se añade un nuevo commit con el mensaje '[demo-02] Add initial project'
 ```shell
 git add .
 git commit -m "[demo-02] Add initial project"
+```
+
+## Creación del proyecto demo-03
+
+```shell
+ng g app demo-03 --style css --ssr=false -t -s -p alc
+```
+
+Se añade un fichero demo-03.md con la información del proyecto demo-03 
+
+Se añade un nuevo commit con el mensaje '[demo-03] Add initial project'
+
+```shell
+git add .
+git commit -m "[demo-03] Add initial project"
+```
+
+En este proyecto se añadirá SSR posteriormente con:
+
+```shell
+ng add @angular/platform-server
 ```
