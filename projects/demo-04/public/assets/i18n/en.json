@@ -1,0 +1,6 @@
+{
+  "app": {
+    "welcome": "Welcome to {{ appName }}",
+    "info": "This is a demo application for i18n and SSR."
+  }
+}

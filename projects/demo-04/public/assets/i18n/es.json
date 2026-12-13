@@ -1,0 +1,6 @@
+{
+  "app": {
+    "welcome": "Bienvenido a  {{ appName }}",
+    "info": "Esta es la página principal de inicio de la aplicación."
+  }
+}

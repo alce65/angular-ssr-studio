@@ -1,6 +1,7 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LOCALE } from './locale.data';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   imports: [FormsModule],
@@ -34,9 +35,10 @@ export class Locale {
   protected readonly localeList = signal(LOCALE);
   protected readonly selectedLocale = signal(LOCALE[0].value);
 
+  readonly #trans = inject(TranslateService);
+
   protected readonly changeLocale = effect(() => {
     const newLocale = this.selectedLocale();
-    console.log('Selected Locale:', newLocale);
-    // Here you can add logic to change the application's locale based on the selected value.
+    this.#trans.use(newLocale);
   });
 }

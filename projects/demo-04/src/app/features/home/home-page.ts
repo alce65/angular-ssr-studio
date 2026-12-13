@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
-  imports: [],
+  imports: [TranslatePipe],
   selector: 'alc-home-page',
   styles: `
     :host {
@@ -36,9 +37,13 @@ import { Component } from '@angular/core';
   `,
   template: `
     <hgroup>
-      <h1>Welcome to the Demo 04 Home Page</h1>
-      <p>This is the main landing page of the application.</p>
+      <h1>{{'app.welcome' | translate: { appName: appName() } }}</h1>
+      <p>{{'app.info' | translate}}</p>
     </hgroup>
   `,
 })
-export default class HomePage {}
+export default class HomePage {
+
+  protected readonly appName = signal('Demo-04');
+  
+}
