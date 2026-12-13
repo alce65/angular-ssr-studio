@@ -258,7 +258,15 @@
                 "input": "projects/demo-04/public"
               }
             ],
-            "styles": ["projects/demo-04/src/styles.css"]
+            "styles": ["projects/demo-04/src/styles.css"],
+            "server": "projects/demo-04/src/main.server.ts",
+            "outputMode": "server",
+            "security": {
+              "allowedHosts": ["localhost"]
+            },
+            "ssr": {
+              "entry": "projects/demo-04/src/server.ts"
+            }
           },
           "configurations": {
             "production": {

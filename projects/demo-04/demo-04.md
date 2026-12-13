@@ -18,7 +18,7 @@ Nota: en el workspace ya esta instalado el linter angular-eslint y Angular Aria.
 En este proyecto se añadirá SSR posteriormente con:
 
 ```shell
-ng add @angular/platform-server
+ng add @angular/ssr
 ```
 
 Se sustituye `src` por la correspondiente carpeta `src` del proyecto demo-03, para poder usar los componentes y servicios ya creados en el proyecto demo-03.
@@ -42,7 +42,7 @@ git add .
 git commit -m "[demo-04] Install @ngx-translate"
 ```
 
-## Componte `Locale`
+### Componte `Locale`
 
 Creamos las posibles localizaciones y el componente que permite seleccionar la localización de la aplicación.
 
@@ -82,9 +82,9 @@ export class Locale {
 }
 ```
 
-## Configuración y Uso de `@ngx-translate` 
+### Configuración y Uso de `@ngx-translate` 
 
-### Archivos de traducciones
+#### Archivos de traducciones
  
 Se añaden en `public/assets/i18n` los archivos de traducción `en.json` y `es.json` con las traducciones de la aplicación.
 
@@ -111,7 +111,7 @@ Cada uno de los archivos de traducción contiene un objeto JSON con las claves y
 En los archivos de traducción, se puede usar la sintaxis `{{ variable }}` para incluir variables en las traducciones. Por ejemplo, en la clave `app.welcome`, se incluye la variable `appName` que se sustituirá por el nombre de la aplicación en tiempo de ejecución.
 
 
-### Configuración de `@ngx-translate`
+#### Configuración de `@ngx-translate`
 
 En la configuración del proyecto, fichero `app.config.ts`, se define el provider pasa el servicio de traducciones. Como hace Angular Moderno, la librería `@ngx-translate/core` proporciona funciones específicas de declaración y configuración de los providers: `provideTranslateService` y `provideTranslateHttpLoader`. 
 
@@ -132,7 +132,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-### Selección del idioma: uso de `TranslateService` en el componente `Locale` 
+#### Selección del idioma: uso de `TranslateService` en el componente `Locale` 
 
 En el componente que debe seleccionar el lenguaje de la aplicación, `Locale`, se inyecta el servicio `TranslateService` y se llama a la función `use` para cambiar el idioma de la aplicación.
 
@@ -147,7 +147,7 @@ export class Locale {
 };
 ```
 
-### Uso de `TranslateService` en los componentes de la aplicación
+#### Uso de `TranslateService` en los componentes de la aplicación
 
 A lo largo de la aplicación, se sustituye el texto estático por las claves de traducción, usando el pipe `translate` de la librería `@ngx-translate/core`.
 
@@ -167,4 +167,48 @@ Añadimos los cambios a Git/GitHub:
 ```shell
 git add .
 git commit -m "[demo-04] Add i18n with @ngx-translate"
+```
+
+## SSR
+
+Se añade SSR al proyecto demo-04 con:
+
+```shell
+ng add @angular/ssr --project demo-04
+```
+
+Crea los fichreos
+
+- `projects/demo-04/src/main.server.ts`
+- `projects/demo-04/src/app/app.config.server.ts`
+- `projects/demo-04/src/app/app.routes.server.ts`
+- `projects/demo-04/src/server.ts`
+
+Actualiza 
+
+- `projects/demo-04/src/app/app.config.ts` para añadir a los providers `provideClientHydration`.
+
+Y los ficheros de configuración del proyecto:
+
+- `angular.json`, para añadir la configuración de SSR en el build
+  
+    ```json
+    "server": "projects/demo-04/src/main.server.ts",
+    "outputMode": "server",
+    "security": {
+      "allowedHosts": []
+    },
+    "ssr": {
+      "entry": "projects/demo-04/src/server.ts"
+    }
+  ```
+
+- `package.json`, para añadir el script `"serve:ssr:demo-04": "node dist/demo-04/server/server.mjs"` 
+- `projects/demo-04/tsconfig.app.json`, para añadir `node` a los `types`.
+
+Se añade un nuevo commit con el mensaje '[demo-04] Add SSR'
+
+```shell
+git add .
+git commit -m "[demo-04] Add SSR"
 ```
