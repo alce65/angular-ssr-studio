@@ -1,4 +1,4 @@
-# Demo-03 - i18n y SSR
+# Demo-03 - App layout: Header & Footer
 
 ```shell
 ng g app demo-03 --style css --ssr=false -t -s -p alc

@@ -9,6 +9,7 @@ Posibles ejercicios / talleres sobre SSR para cursos de Angular
 ## Referencias
 
 - [Server-side & hybrid rendering](https://angular.dev/guide/performance) Guía oficial de Angular sobre SSR y renderizado híbrido
+- [Renderización en el servidor y renderización híbrida](https://docs.angular.lat/guide/performance) Guía oficial de Angular en español sobre SSR y renderizado híbrido
 
 - [SSR (Server-Side Rendering) with Angular](https://medium.com/@nabeel47/ssr-server-side-rendering-with-angular-817292c3aa93) Articulo de Nabeel Ahmed en Medium del 12-10-2025sobre SSR con Angular Universal. Ejemplo con una lista de productos.
 
@@ -17,10 +18,11 @@ Posibles ejercicios / talleres sobre SSR para cursos de Angular
 - [Cómo combinar SSR, CSR y Prerender en un solo proyecto Angular](https://www.youtube.com/watch?v=BJz-Sskpg-g) video de nicobytes en YouTube del 01-04-2026
 
 - [Angular 17 con SSR de cero a despliegue con nginx con i18n](https://www.youtube.com/watch?v=PqzCxBp0auc) video en YouTube de Programación en español el 20-5-2024
+- [#CSR, #SSR y #SSG: qué son y cuándo usarlos](https://www.youtube.com/watch?v=3_Yc-Pu86wA&t=4s) video en YouTube de Programación en español el 27-11-2023
 
 - [Angular Server Side Rendering en Español #ssr #angular17](https://www.youtube.com/watch?v=pTLRdBPGz74) video en YouTube de Domini Code el 9-02-2024
 
-- [Aprende Server Side Rendering en Angular - SSR Angular 17](https://www.youtube.com/watch?v=ft-1ZdF0b0A) video en YouTube de Kevin Davila el 12-01-2024
+- [Aprende Server Side Rendering en Angular - SSR Angular 17](https://www.youtube.com/watch?v=ft-1ZdF0b0A) video en YouTube de Kevin Davila el 12-01-2024. Ejemplo con un todo list obtenido de un API REST (JsonPlaceholder).
 
 ## Instalación del workspace
 
@@ -103,6 +105,23 @@ Se añade un nuevo commit con el mensaje '[demo-03] Add initial project'
 git add .
 git commit -m "[demo-03] Add initial project"
 ```
+
+## Creación del proyecto demo-04
+
+```shell
+ng g app demo-04 --style css --ssr=false -t -s -p alc
+```
+
+Se añade un fichero demo-04.md con la información del proyecto demo-04 
+
+Se añade un nuevo commit con el mensaje '[demo-04] Add initial project'
+
+```shell
+git add .
+git commit -m "[demo-04] Add initial project"
+```
+
+Nota: en el workspace ya esta instalado el linter angular-eslint y Angular Aria.
 
 En este proyecto se añadirá SSR posteriormente con:
 

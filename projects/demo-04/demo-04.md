@@ -203,6 +203,8 @@ Y los ficheros de configuración del proyecto:
     }
   ```
 
+  En la configuración de seguridad, se añade `localhost` a los `allowedHosts` para permitir la ejecución de la aplicación en el entorno local.
+
 - `package.json`, para añadir el script `"serve:ssr:demo-04": "node dist/demo-04/server/server.mjs"` 
 - `projects/demo-04/tsconfig.app.json`, para añadir `node` a los `types`.
 
@@ -211,4 +213,11 @@ Se añade un nuevo commit con el mensaje '[demo-04] Add SSR'
 ```shell
 git add .
 git commit -m "[demo-04] Add SSR"
+```
+
+### Build de la aplicación con SSR
+
+```shell
+ng build demo-04
+npm run serve:ssr:demo-04
 ```
