@@ -1,7 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { User } from '../user/user';
 import { Separator } from '../../design/separator/separator';
+import { AuthStore } from '../../../features/auth/services/auth-store';
 
 @Component({
   selector: 'alc-header',
@@ -19,6 +20,7 @@ import { Separator } from '../../design/separator/separator';
         <div class="user-icons">
           <!-- User Icons -->
           <alc-user />
+          <p>{{ authStore.userState()?.username }}</p>
         </div>
         <div class="system-icons">
           <!-- <alc-toggle /> -->
@@ -78,9 +80,14 @@ import { Separator } from '../../design/separator/separator';
       align-items: flex-end;
       gap: 0.5rem;
 
-      .icons {
+      .user-icons {
         display: flex;
-        gap: 1rem;
+        flex-direction: column;
+        align-items: center;
+        p {
+          position: absolute;
+          top: 3rem;
+        }
       }
     }
 
@@ -102,4 +109,5 @@ import { Separator } from '../../design/separator/separator';
 })
 export class Header {
   readonly title = input.required<string>();
+  readonly authStore = inject(AuthStore);
 }

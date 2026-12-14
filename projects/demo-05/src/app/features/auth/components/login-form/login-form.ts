@@ -7,6 +7,7 @@ import {
   required,
   SchemaPathTree,
 } from '@angular/forms/signals';
+import { Toolbar, ToolbarWidget } from '@angular/aria/toolbar';
 import { Input } from '../../../../core/design/input/input';
 import { CheckBox } from '../../../../core/design/checkbox/checkbox';
 import { AuthStore } from '../../services/auth-store';
@@ -16,7 +17,7 @@ type LoginModel = LoginRequest;
 
 @Component({
   selector: 'alc-login-form',
-  imports: [FormRoot, FormField, Input, CheckBox],
+  imports: [FormRoot, FormField, Input, CheckBox, Toolbar, ToolbarWidget],
   template: `
     <form [formRoot]="loginFieldTree">
       <alc-input label="User name" [formField]="loginFieldTree.user" />
@@ -27,7 +28,25 @@ type LoginModel = LoginRequest;
         [formField]="loginFieldTree.password"
       />
       <alc-check-box label="Remember me" [formField]="loginFieldTree.rememberMe" />
-      <button type="submit" [disabled]="loginFieldTree().invalid()">Login</button>
+      <div class="buttons" ngToolbar>
+        <button
+          type="submit"
+          aria-label="Login"
+          ngToolbarWidget
+          [disabled]="loginFieldTree().invalid()"
+        >
+          Login
+        </button>
+        <button
+          type="reset"
+          aria-label="Reset"
+          [disabled]="!loginFieldTree().dirty()"
+          (click)="resetLogin()"
+          ngToolbarWidget
+        >
+          Reset
+        </button>
+      </div>
     </form>
   `,
   styleUrls: ['../forms.css'],
@@ -42,6 +61,19 @@ type LoginModel = LoginRequest;
       padding: 1rem;
       border: 1px solid #ccc;
       background-color: #f9f9f9;
+    }
+    .buttons {
+      width: 100%;
+      display: flex;
+      justify-content: stretch;
+      gap: 1rem;
+      button {
+        flex: 1;
+      }
+      [ngToolbarWidget][aria-disabled='true'] {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
     }
   `,
 })
@@ -82,6 +114,11 @@ export class LoginForm {
     const request = { ...this.loginFieldTree().value() };
 
     this.#auth.loginState(request);
+  }
+
+  protected resetLogin() {
+    this.loginFieldTree().reset(this.#loginModelInitialState);
+    this.#auth.clearState();
   }
 
   protected readonly loginEnd = () => {

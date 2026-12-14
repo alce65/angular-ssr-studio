@@ -76,6 +76,12 @@ export class AuthStore {
     this.#userState.set(userState);
   }
 
+  clearState() {
+    this.#userState.set(null);
+    this.#isLoading.set(false);
+    this.#error.set(null);
+  }
+
   logout() {
     this.#userState.set(null);
     this.#isLoading.set(false);
