@@ -1,7 +1,7 @@
 import { Menu, MenuContent, MenuItem } from '@angular/aria/menu';
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-// import { AuthStore } from '../../../features/auth/services/auth-store';
+import { AuthStore } from '../../../features/auth/services/auth-store';
 
 @Component({
   selector: 'alc-user',
@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <nav ngMenu>
       <ng-template ngMenuContent>
-        @if (authStore.user()) {
+        @if (authStore.userState()) {
           <a [routerLink]="['/auth', 'login', 'off']" id="menu-icon" ngMenuItem [value]="'logout'">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -48,9 +48,5 @@ import { RouterLink } from '@angular/router';
 export class User {
   protected readonly size = input('2rem');
 
-  protected readonly authStore = {
-    user: () => null,
-  }
-
-  // protected readonly authStore = inject(AuthStore);
+  protected readonly authStore = inject(AuthStore);
 }

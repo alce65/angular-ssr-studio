@@ -1,8 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LoginForm } from '../components/login-form/login-form';
 import { Card } from '../../../core/design/card/card';
-// import { AuthStore } from '../services/auth-store';
+import { AuthStore } from '../services/auth-store';
 
 @Component({
   selector: 'alc-login-page',
@@ -12,18 +12,17 @@ import { Card } from '../../../core/design/card/card';
     <alc-card>
       @if (type() === 'on') {
         <alc-login-form />
-        <!-- @if (authStore.error()) {
+        @if (authStore.error()) {
           <p class="error">{{ authStore.error()?.message }}</p>
-        } -->
+        }
       }
       @if (type() === 'off') {
         <p>¿Quieres cerrar sesión?</p>
-        <!-- <button (click)="authStore.logout()">Cerrar sesión</button> -->
-        <button>Cerrar sesión</button>
-
+        <button (click)="authStore.logout()">Cerrar sesión</button>
       }
     </alc-card>
     <p>Si no tienes cuenta, <a [routerLink]="['/auth', 'register']">regístrate aquí</a>.</p>
+    <p>Usuario de prueba: <strong>emilys</strong> / Contraseña: <strong>emilyspass</strong></p>
   `,
   styles: `
     h2,
@@ -40,6 +39,6 @@ import { Card } from '../../../core/design/card/card';
   styleUrls: ['../pages.css'],
 })
 export default class LoginPage {
-  // protected readonly authStore = inject(AuthStore);
+  protected readonly authStore = inject(AuthStore);
   readonly type = input('on');
 }
