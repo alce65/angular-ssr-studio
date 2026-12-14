@@ -1,0 +1,73 @@
+import { inject, Service } from '@angular/core';
+import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
+import { Observable, of, map, catchError } from 'rxjs';
+import { HttpClient, HttpErrorResponse, httpResource, HttpResourceRef } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
+
+@Service()
+export class AuthRepo {
+  readonly #url = environment.apiUrl + '/auth';
+  readonly #http = inject(HttpClient);
+
+  login(data: LoginRequest): Observable<LoginResponse> {
+    const url = `${this.#url}/login`;
+    return this.#http
+      .post<LoginAPIResponse>(url, {
+        username: data.user.includes('@') ? data.user.slice(0, data.user.indexOf('@')) : data.user,
+        password: data.password,
+        expiresInMins: 30, // default value
+      })
+      .pipe(
+        map((response: LoginAPIResponse) => ({
+          error: null,
+          info: {
+            id: response.id,
+            username: response.username,
+            email: response.email,
+            firstName: response.firstName,
+            lastName: response.lastName,
+            gender: response.gender,
+            image: response.image,
+            rememberMe: data.rememberMe,
+            loginDate: new Date(),
+          },
+        })),
+      )
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          return of({
+            error: error,
+          });
+        }),
+      );
+  }
+
+  loginResource(data: LoginRequest): HttpResourceRef<LoginResponse | undefined> {
+    return httpResource<LoginResponse>(() => ({
+      url: `${this.#url}/login`,
+      method: 'POST',
+      body: {
+        username: data.user.includes('@') ? data.user.slice(0, data.user.indexOf('@')) : data.user,
+        password: data.password,
+        expiresInMins: 30, // default value
+      },
+      headers: { 'Content-Type': 'application/json' },
+      parse: (response: LoginAPIResponse) => ({
+        error: null,
+        info: {
+          id: response.id,
+          username: response.username,
+          email: response.email,
+          firstName: response.firstName,
+          lastName: response.lastName,
+          gender: response.gender,
+          image: response.image,
+          rememberMe: data.rememberMe,
+          loginDate: new Date(),
+        },
+      }),
+    }));
+  }
+
+
+}
