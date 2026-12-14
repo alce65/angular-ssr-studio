@@ -1,9 +1,11 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { User } from '../user/user';
+import { Separator } from '../../design/separator/separator';
 
 @Component({
   selector: 'alc-header',
-  imports: [RouterLink],
+  imports: [RouterLink, User, Separator],
   template: `
     <header class="container">
       <div class="left-side">
@@ -16,7 +18,7 @@ import { RouterLink } from '@angular/router';
       <div class="right-side">
         <div class="user-icons">
           <!-- User Icons -->
-          <!-- <alc-user /> -->
+          <alc-user />
         </div>
         <div class="system-icons">
           <!-- <alc-toggle /> -->
@@ -29,6 +31,7 @@ import { RouterLink } from '@angular/router';
         </div>
       </div>
     </header>
+    <alc-separator />
   `,
   styles: `
     :host {

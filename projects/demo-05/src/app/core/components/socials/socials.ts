@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, PLATFORM_ID, signal } from '@angular/core';
 import { SOCIAL_LINKS } from './socials.data';
 import { SafeHtmlPipe } from '../../pipes/safe-html-pipe';
 import { Menu, MenuContent, MenuItem } from '@angular/aria/menu';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'alc-socials',
@@ -53,6 +54,8 @@ export class Socials {
   protected readonly socials = signal(SOCIAL_LINKS);
 
   constructor() {
-    console.log('Socials', this.socials());
+    if (isPlatformBrowser(PLATFORM_ID)) {
+      console.log('Socials', this.socials());
+    }
   }
 }
