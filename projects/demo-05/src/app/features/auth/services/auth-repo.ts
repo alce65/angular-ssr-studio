@@ -35,6 +35,7 @@ export class AuthRepo {
       )
       .pipe(
         catchError((error: HttpErrorResponse) => {
+          console.log('Catch login error')
           return of({
             error: error,
           });

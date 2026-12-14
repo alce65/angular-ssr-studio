@@ -80,12 +80,12 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
         (blur)="touched.set(true)"
       />
       <span>{{ label() }}</span>
-      <button class="eye-icon" 
+      <button type="button" class="eye-icon"
         [class.hidden]="!eyeIcon()" (click)="togglePasswordVisibility()">
         <i>👁️‍🗨️</i>
       </button>
     </label>
-      
+
     @if (invalid() && touched()) {
       <p class="error">{{ errors()[0].message }}</p>
     }
@@ -107,7 +107,6 @@ export class Input implements FormValueControl<string> {
   }
 
   togglePasswordVisibility() {
-    console.log('Ver passwd');
     this.type.set(this.type() === 'password' ? 'text' : 'password');
   }
 }

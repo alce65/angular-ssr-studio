@@ -1,5 +1,4 @@
 import { DestroyRef, inject, Service, signal } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthRepo } from './auth-repo';
@@ -27,7 +26,12 @@ export class AuthStore {
       .subscribe({
         next: (loginResponse: LoginResponse) => {
           if (loginResponse.error) {
-            throw loginResponse.error;
+            console.error('Error during login:', loginResponse.error);
+            this.#userState.set(null);
+            this.#error.set(loginResponse.error);
+            this.#isLoading.set(false);
+            this.#router.navigate(['/auth', 'login']);
+            return;
           }
 
           const userState: UserState = {
@@ -47,13 +51,9 @@ export class AuthStore {
           this.#isLoading.set(false);
           this.#router.navigate(['/home']);
         },
-        error: (error: HttpErrorResponse) => {
-          console.error('Error during login:', error);
-          this.#userState.set(null);
-          this.#error.set(error);
-          this.#isLoading.set(false);
-          this.#router.navigate(['/auth', 'login']);
-        },
+        // error: (error: HttpErrorResponse) => {
+        //   console.error('Error during login:', error);
+        // },
       });
   }
 
