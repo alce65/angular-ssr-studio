@@ -78,7 +78,7 @@ type LoginModel = LoginRequest;
   `,
 })
 export class LoginForm {
-  readonly #auth = inject(AuthStore);
+  readonly #authStore = inject(AuthStore);
 
   readonly #loginModelInitialState: LoginModel = {
     user: '',
@@ -99,13 +99,12 @@ export class LoginForm {
 
   protected readonly loginFieldTree = form(this.#loginModel, this.#loginFormSchema, {
     submission: {
+      // action: this.#login.bind(this),
       action: this.#login.bind(this),
     },
   });
 
-  // login(event: Event): void {
-  //   event.preventDefault();
-
+  // eslint-disable-next-line no-unused-private-class-members
   async #login(): Promise<void> {
     if (this.loginFieldTree().invalid()) {
       console.error('LoginFormSignals.login() - Formulario inválido');
@@ -113,17 +112,20 @@ export class LoginForm {
     }
     const request = { ...this.loginFieldTree().value() };
 
-    this.#auth.loginState(request);
+    // Versión usando httpClient en el repo
+    // this.#authStore.loginState(request);
+    // Versión usando httpRerource en el repo
+    this.#authStore.loginResource(request);
   }
 
   protected resetLogin() {
     this.loginFieldTree().reset(this.#loginModelInitialState);
-    this.#auth.clearState();
+    this.#authStore.clearState();
   }
 
   protected readonly loginEnd = () => {
     effect(() => {
-      console.log('response:', this.#auth.userState());
+      console.log('response:', this.#authStore.userState());
       this.loginFieldTree().reset(this.#loginModelInitialState);
     });
   };

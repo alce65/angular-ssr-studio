@@ -1,8 +1,9 @@
-import { DestroyRef, inject, Service, signal } from '@angular/core';
+import { DestroyRef, effect, inject, Service, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthRepo } from './auth-repo';
 import type { LoginRequest, LoginResponse, UserState } from '../types/auth';
+import { HttpResourceRef } from '@angular/common/http';
 
 @Service()
 export class AuthStore {
@@ -17,6 +18,8 @@ export class AuthStore {
   readonly userState = this.#userState.asReadonly();
   readonly isLoading = this.#isLoading.asReadonly();
   readonly error = this.#error.asReadonly();
+
+  readonly #resource = signal<HttpResourceRef<LoginResponse | undefined> | undefined>(undefined);
 
   loginState(data: LoginRequest): void {
     this.#isLoading.set(true);
@@ -58,23 +61,50 @@ export class AuthStore {
   }
 
   loginResource(data: LoginRequest) {
-    const resource = this.#repo.loginResource(data);
-    const userState: UserState = {
-      id: resource.value()?.info?.id.toString() ?? '',
-      username: resource.value()?.info?.username ?? '',
-      email: resource.value()?.info?.email ?? '',
-      firstName: resource.value()?.info?.firstName ?? '',
-      lastName: resource.value()?.info?.lastName ?? '',
-      gender: resource.value()?.info?.gender ?? '',
-      image: resource.value()?.info?.image ?? '',
-      loginDate: resource.value()?.info?.loginDate ?? new Date(),
-      rememberMe: resource.value()?.info?.rememberMe ?? false,
-    };
-
-    this.#isLoading.set(resource.isLoading());
-    this.#error.set(resource.error() || null);
-    this.#userState.set(userState);
+    this.#resource.set(
+      this.#repo.loginResource(data)
+    );
   }
+
+  protected readonly loginResourceEffect = effect(() => {
+    console.log('Processing loginResourceEffect ...');
+
+    if (!this.#resource()) {
+      return;
+    }
+
+    if (this.#resource()!.isLoading()) {
+      this.#isLoading.set(true);
+    } else {
+      this.#isLoading.set(false);
+    }
+
+    if (this.#resource()!.error()) {
+      this.#error.set(this.#resource()!.error() || null);
+    } else {
+      this.#error.set(null);
+    }
+
+    if (this.#resource()!.hasValue() && this.#resource()!.value()) {
+      console.log('Store login', this.#resource()!.value());
+      const userState: UserState = {
+        id: this.#resource()!.value()?.info?.id.toString() ?? '',
+        username: this.#resource()!.value()?.info?.username ?? '',
+        email: this.#resource()!.value()?.info?.email ?? '',
+        firstName: this.#resource()!.value()?.info?.firstName ?? '',
+        lastName: this.#resource()!.value()?.info?.lastName ?? '',
+        gender: this.#resource()!.value()?.info?.gender ?? '',
+        image: this.#resource()!.value()?.info?.image ?? '',
+        loginDate: this.#resource()!.value()?.info?.loginDate ?? new Date(),
+        rememberMe: this.#resource()!.value()?.info?.rememberMe ?? false,
+      };
+
+      this.#userState.set(userState);
+      this.#error.set(null);
+      this.#isLoading.set(false);
+      this.#router.navigate(['/home']);
+    }
+  });
 
   clearState() {
     this.#userState.set(null);

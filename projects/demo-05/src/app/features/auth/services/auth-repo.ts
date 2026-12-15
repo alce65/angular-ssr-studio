@@ -1,4 +1,4 @@
-import { inject, Service } from '@angular/core';
+import { inject, Injector, Service } from '@angular/core';
 import { HttpClient, HttpErrorResponse, httpResource, HttpResourceRef } from '@angular/common/http';
 import { Observable, of, map, catchError } from 'rxjs';
 import { environment } from '../../../../environments/environment';
@@ -8,6 +8,7 @@ import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
 export class AuthRepo {
   readonly #url = environment.apiUrl + '/auth';
   readonly #http = inject(HttpClient);
+  readonly #injector = inject(Injector);
 
   login(data: LoginRequest): Observable<LoginResponse> {
     const url = `${this.#url}/login`;
@@ -44,31 +45,39 @@ export class AuthRepo {
   }
 
   loginResource(data: LoginRequest): HttpResourceRef<LoginResponse | undefined> {
-    return httpResource<LoginResponse>(() => ({
-      url: `${this.#url}/login`,
-      method: 'POST',
-      body: {
-        username: data.user.includes('@') ? data.user.slice(0, data.user.indexOf('@')) : data.user,
-        password: data.password,
-        expiresInMins: 30, // default value
-      },
-      headers: { 'Content-Type': 'application/json' },
-      parse: (response: LoginAPIResponse) => ({
-        error: null,
-        info: {
-          id: response.id,
-          username: response.username,
-          email: response.email,
-          firstName: response.firstName,
-          lastName: response.lastName,
-          gender: response.gender,
-          image: response.image,
-          rememberMe: data.rememberMe,
-          loginDate: new Date(),
+    return httpResource<LoginResponse>(
+      () => ({
+        url: `${this.#url}/login`,
+        method: 'POST',
+        body: {
+          username: data.user.includes('@')
+            ? data.user.slice(0, data.user.indexOf('@'))
+            : data.user,
+          password: data.password,
+          expiresInMins: 30, // default value
         },
+        headers: { 'Content-Type': 'application/json' },
       }),
-    }));
+      {
+        injector: this.#injector,
+        parse: (response: unknown) => {
+          const res = response as LoginAPIResponse;
+          return {
+            error: null,
+            info: {
+              id: res.id,
+              username: res.username,
+              email: res.email,
+              firstName: res.firstName,
+              lastName: res.lastName,
+              gender: res.gender,
+              image: res.image,
+              rememberMe: data.rememberMe,
+              loginDate: new Date(),
+            },
+          };
+        },
+      },
+    );
   }
-
-
 }
