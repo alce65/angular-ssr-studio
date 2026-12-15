@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 
 export const authRoutes: Routes = [
   {
@@ -8,12 +9,17 @@ export const authRoutes: Routes = [
   },
   {
     path: 'login/:type',
-    title: 'User | Demo 03',
+    title: `User | ${environment.title}`,
     loadComponent: () => import('../pages/login-page'),
   },
   {
     path: 'register',
-    title: 'Registro | Demo 03',
+    title: `Registro | ${environment.title}`,
     loadComponent: () => import('../pages/register-page'),
   },
+    {
+      path: 'profile',
+      loadComponent: () => import('../pages/profile-page'),
+      title: `Perfil | ${environment.title}`,
+    },
 ];

@@ -4,9 +4,13 @@ import { Header } from './core/components/header/header';
 import { Footer } from './core/components/footer/footer';
 import { LogoCoders } from './core/components/logo-coders/logo-coders';
 import { Socials } from './core/components/socials/socials';
+import { environment } from '../environments/environment';
+import { MenuOption } from './core/types/menu.option';
+import { MENU_OPTIONS } from './app.routes';
+import { Menu } from './core/design/menu/menu';
 
 @Component({
-  imports: [RouterOutlet, Header, Footer, Socials, LogoCoders],
+  imports: [RouterOutlet, Header, Footer, Socials, LogoCoders, Menu],
   selector: 'alc-root',
   styles: `
     :host {
@@ -36,6 +40,7 @@ import { Socials } from './core/components/socials/socials';
   template: `
     <alc-header [title]="title()">
       <alc-logo-coders slot="left" size="2rem" />
+      <alc-menu slot="menu" [options]="menuOptions()" />
     </alc-header>
     <!-- <alc-separator /> -->
     <main class="container">
@@ -48,5 +53,6 @@ import { Socials } from './core/components/socials/socials';
   `,
 })
 export class App {
-  protected readonly title = signal('Demo-05');
+  protected readonly title = signal(environment.title);
+  protected readonly menuOptions = signal<MenuOption[]>(MENU_OPTIONS);
 }

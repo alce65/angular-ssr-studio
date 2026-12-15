@@ -14,6 +14,7 @@ import { AuthStore } from '../../../features/auth/services/auth-store';
           <ng-content select="[slot='left']"></ng-content>
           <h2>{{ title() }}</h2>
         </a>
+        <ng-content select="[slot='menu']" />
       </div>
 
       <div class="right-side">
@@ -28,7 +29,6 @@ import { AuthStore } from '../../../features/auth/services/auth-store';
       </div>
       <div class="bottom-row">
         <div class="second-line">
-          <ng-content select="[slot='menu']" />
           <!-- <alc-search /> -->
         </div>
       </div>
@@ -48,6 +48,9 @@ import { AuthStore } from '../../../features/auth/services/auth-store';
     }
 
     .left-side {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
       a {
         text-decoration: none;
         color: inherit;

@@ -1,14 +1,18 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LoginForm } from '../components/login-form/login-form';
 import { Card } from '../../../core/design/card/card';
 import { AuthStore } from '../services/auth-store';
 import { ShowErrorPipe } from '../../../core/pipes/show-error-pipe';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'alc-login-page',
   imports: [RouterLink, Card, LoginForm, ShowErrorPipe],
   template: `
+    <hgroup>
+      <h1>{{ title() }}</h1>
+    </hgroup>
     <h2>Login</h2>
     <alc-card>
       @if (type() === 'on') {
@@ -25,6 +29,7 @@ import { ShowErrorPipe } from '../../../core/pipes/show-error-pipe';
     <p>Si no tienes cuenta, <a [routerLink]="['/auth', 'register']">regístrate aquí</a>.</p>
     <p>Usuario de prueba: <strong>emilys</strong> / Contraseña: <strong>emilyspass</strong></p>
   `,
+  styleUrls: ['../../pages.css'],
   styles: `
     h2,
     p {
@@ -37,9 +42,9 @@ import { ShowErrorPipe } from '../../../core/pipes/show-error-pipe';
       padding: 0.5rem;
     }
   `,
-  styleUrls: ['../pages.css'],
 })
 export default class LoginPage {
+  protected readonly title = signal(environment.title);
   protected readonly authStore = inject(AuthStore);
   readonly type = input('on');
 }
