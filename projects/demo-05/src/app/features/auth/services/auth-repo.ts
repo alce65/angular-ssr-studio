@@ -1,8 +1,8 @@
 import { inject, Service } from '@angular/core';
-import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
-import { Observable, of, map, catchError } from 'rxjs';
 import { HttpClient, HttpErrorResponse, httpResource, HttpResourceRef } from '@angular/common/http';
+import { Observable, of, map, catchError } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
 
 @Service()
 export class AuthRepo {
@@ -35,7 +35,7 @@ export class AuthRepo {
       )
       .pipe(
         catchError((error: HttpErrorResponse) => {
-          console.log('Catch login error')
+          console.error('[AuthRepo] Catch login error:', error);
           return of({
             error: error,
           });

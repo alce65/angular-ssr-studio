@@ -3,17 +3,18 @@ import { RouterLink } from '@angular/router';
 import { LoginForm } from '../components/login-form/login-form';
 import { Card } from '../../../core/design/card/card';
 import { AuthStore } from '../services/auth-store';
+import { ShowErrorPipe } from '../../../core/pipes/show-error-pipe';
 
 @Component({
   selector: 'alc-login-page',
-  imports: [RouterLink, Card, LoginForm],
+  imports: [RouterLink, Card, LoginForm, ShowErrorPipe],
   template: `
     <h2>Login</h2>
     <alc-card>
       @if (type() === 'on') {
         <alc-login-form />
         @if (authStore.error()) {
-          <p class="error">{{ authStore.error()?.message }}</p>
+          <p class="error">{{ authStore.error() | showError }}</p>
         }
       }
       @if (type() === 'off') {

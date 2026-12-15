@@ -26,7 +26,7 @@ export class AuthStore {
       .subscribe({
         next: (loginResponse: LoginResponse) => {
           if (loginResponse.error) {
-            console.error('Error during login:', loginResponse.error);
+            console.error('[AuthStore] Error during login:', loginResponse.error);
             this.#userState.set(null);
             this.#error.set(loginResponse.error);
             this.#isLoading.set(false);
