@@ -6,6 +6,7 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import session from 'express-session';
+import morgan from 'morgan';
 import { join } from 'node:path';
 import { environment } from './environments/environment';
 
@@ -23,6 +24,7 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 const externalAPI = environment.externalApiUrl;
 
+app.use(morgan('dev'));
 app.use(express.json());
 app.use(
   session({
