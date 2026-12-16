@@ -5,8 +5,17 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import session from 'express-session';
 import { join } from 'node:path';
 import { environment } from './environments/environment';
+
+declare module 'express-session' {
+  interface SessionData {
+    userId?: number;
+    accessToken?: string;
+    refreshToken?: string;
+  }
+}
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -15,7 +24,23 @@ const angularApp = new AngularNodeAppEngine();
 const externalAPI = environment.externalApiUrl;
 
 app.use(express.json());
-// app.use(express.session({ secret: 'your-secret-key', resave:)
+app.use(
+  session({
+    secret: 'your-secret-key',
+    resave: false,
+    saveUninitialized: false,
+    cookie: function (req) {
+      const match = req.url.match(/^\/([^/]+)/);
+      return {
+        path: match ? '/' + match[1] : '/',
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: req.secure || false,
+        maxAge: 60_000,
+      };
+    },
+  }),
+);
 
 /**
  * Example Express Rest API endpoints can be defined here.
@@ -50,12 +75,62 @@ app.post('/api/auth/login', (req, res) => {
     body: JSON.stringify(req.body),
   })
     .then((response) => {
-      if(!response.ok) {
+      if (!response.ok) {
         throw new Error(`External API responded with HTTP ${response.status}`);
       }
-      return response.json()})
+      return response.json();
+    })
     .then((data) => {
       console.log('Response from external API:', data);
+      req.session.regenerate((error: unknown) => {
+        if (error) {
+          res.status(500).json({ error: 'No se pudo crear la sesión.' });
+          return;
+        }
+
+        req.session.userId = data.id;
+        req.session.accessToken = data.accessToken;
+        req.session.refreshToken = data.refreshToken;
+        res.json(data);
+      });
+    })
+    .catch((error) => {
+      console.error('Error fetching from external API:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    });
+});
+
+app.post('/api/auth/logout', (req, res) => {
+  req.session.destroy((error: unknown) => {
+    if (error) {
+      res.status(500).json({ error: 'No se pudo destruir la sesión.' });
+      return;
+    }
+    res.clearCookie('connect.sid');
+    res.json({ message: 'Sesión cerrada correctamente.' });
+  });
+});
+
+app.get('/api/auth/me', (req, res) => {
+  if (!req.session.userId) {
+    res.status(401).json({ error: 'No autenticado.' });
+    return;
+  }
+
+  fetch(`${externalAPI}/auth/me`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${req.session.accessToken}`,
+    },
+  })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`External API responded with HTTP ${response.status}`);
+      }
+      return response.json();
+    })
+    .then((data) => {
       res.json(data);
     })
     .catch((error) => {

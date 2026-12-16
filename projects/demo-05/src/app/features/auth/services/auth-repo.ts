@@ -1,6 +1,6 @@
 import { inject, Injector, Service } from '@angular/core';
 import { HttpClient, HttpErrorResponse, httpResource, HttpResourceRef } from '@angular/common/http';
-import { Observable, of, map, catchError } from 'rxjs';
+import { Observable, of, map, catchError, switchMap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
 import { UserFromAPI } from '../types/user';
@@ -25,10 +25,10 @@ export class AuthRepo {
     return this.#http
       .post<LoginAPIResponse>(url, body)
       .pipe(
-        // switchMap((response: LoginAPIResponse) =>
-        //   this.getMeInfo().pipe(
-           // map((user: UserFromAPI) => ({
-              map((response: LoginAPIResponse) => ({
+        switchMap((response: LoginAPIResponse) =>
+          this.getMeInfo().pipe(
+           map((user: UserFromAPI) => ({
+              // map((response: LoginAPIResponse) => ({
               error: null,
               info: {
                 id: response.id,
@@ -38,13 +38,13 @@ export class AuthRepo {
                 lastName: response.lastName,
                 gender: response.gender,
                 image: response.image,
-                role: 'pending',
+                role: user.role,
                 rememberMe: data.rememberMe,
                 loginDate: new Date(),
               },
             })),
-          // ),
-        // ),
+           ),
+         ),
       )
       .pipe(
         catchError((error: HttpErrorResponse) => {
