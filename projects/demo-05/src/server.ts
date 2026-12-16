@@ -6,23 +6,38 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { environment } from './environments/environment';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+const externalAPI = environment.externalApiUrl;
+
+app.use(express.json());
+// app.use(express.session({ secret: 'your-secret-key', resave:)
 
 /**
  * Example Express Rest API endpoints can be defined here.
  * Uncomment and define endpoints as necessary.
  *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
  */
+
+app.get('/api/products', async (_req, res) => {
+  try {
+    console.log('Consultando productos en DummyJSON...');
+    const response = await fetch(`${externalAPI}/products`);
+    if (!response.ok) {
+      throw new Error(`DummyJSON respondió con HTTP ${response.status}`);
+    }
+    res.json(await response.json());
+  } catch (error) {
+    console.error('Error al consultar los productos en DummyJSON:', error);
+    res.status(502).json({ error: 'No se pudieron cargar los productos.' });
+  }
+});
+
+
 
 /**
  * Serve static files from /browser
