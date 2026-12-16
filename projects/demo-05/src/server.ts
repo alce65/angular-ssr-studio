@@ -64,8 +64,7 @@ app.get('/api/products', async (_req, res) => {
 
 app.post('/api/auth/login', (req, res) => {
   // Handle API request
-  console.log(`API request received: ${req.method} ${req.originalUrl}`);
-  console.log('Request body:', req.body);
+  console.log(`Iniciando sesión para usuario: ${req.body.username}`);
   // Reenvío al API externo
   fetch(externalAPI + '/auth/login', {
     method: 'POST',
@@ -81,7 +80,7 @@ app.post('/api/auth/login', (req, res) => {
       return response.json();
     })
     .then((data) => {
-      console.log('Response from external API:', data);
+      console.log('Response from external API for user:', data.username);
       req.session.regenerate((error: unknown) => {
         if (error) {
           res.status(500).json({ error: 'No se pudo crear la sesión.' });
@@ -101,17 +100,24 @@ app.post('/api/auth/login', (req, res) => {
 });
 
 app.post('/api/auth/logout', (req, res) => {
+  console.log(`Cerrando sesión para usuario: ${req.session.userId}`);
   req.session.destroy((error: unknown) => {
     if (error) {
       res.status(500).json({ error: 'No se pudo destruir la sesión.' });
       return;
     }
-    res.clearCookie('connect.sid');
+    res.clearCookie('connect.sid', {
+      path: '/api',
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: req.secure,
+    });
     res.json({ message: 'Sesión cerrada correctamente.' });
   });
 });
 
 app.get('/api/auth/me', (req, res) => {
+  console.log(`Consultando perfil para usuario: ${req.session.userId}`);
   if (!req.session.userId) {
     res.status(401).json({ error: 'No autenticado.' });
     return;

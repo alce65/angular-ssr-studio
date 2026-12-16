@@ -116,9 +116,20 @@ export class AuthStore {
   }
 
   logout() {
-    this.#userState.set(null);
-    this.#isLoading.set(false);
-    this.#error.set(null);
-    this.#router.navigate(['/home']);
+    this.#repo.logout().subscribe(
+      (response) => {
+
+        if (response.error) {
+          console.error('[AuthStore] Logout error:', response.error);
+          this.#error.set(response.error);
+          return;
+        }
+        console.log('[AuthStore] Logout response:', response);
+        this.#userState.set(null);
+        this.#isLoading.set(false);
+        this.#error.set(null);
+        this.#router.navigate(['/home']);
+      }
+    )
   }
 }

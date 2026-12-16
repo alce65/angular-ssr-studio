@@ -1,6 +1,6 @@
 import { inject, Injector, Service } from '@angular/core';
 import { HttpClient, HttpErrorResponse, httpResource, HttpResourceRef } from '@angular/common/http';
-import { Observable, of, map, catchError, switchMap } from 'rxjs';
+import { Observable, of, map, catchError, switchMap, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
 import { UserFromAPI } from '../types/user';
@@ -12,13 +12,12 @@ export class AuthRepo {
   readonly #injector = inject(Injector);
 
   login(data: LoginRequest): Observable<LoginResponse> {
-
     const url = `${this.#url}/login`;
     const body = {
       username: data.user.includes('@') ? data.user.slice(0, data.user.indexOf('@')) : data.user,
       password: data.password,
       expiresInMins: 30, // default value
-    }
+    };
 
     console.log('[AuthRepo] Sending login request to:', url, 'with body:', body);
 
@@ -27,7 +26,7 @@ export class AuthRepo {
       .pipe(
         switchMap((response: LoginAPIResponse) =>
           this.getMeInfo().pipe(
-           map((user: UserFromAPI) => ({
+            map((user: UserFromAPI) => ({
               // map((response: LoginAPIResponse) => ({
               error: null,
               info: {
@@ -43,8 +42,8 @@ export class AuthRepo {
                 loginDate: new Date(),
               },
             })),
-           ),
-         ),
+          ),
+        ),
       )
       .pipe(
         catchError((error: HttpErrorResponse) => {
@@ -86,7 +85,7 @@ export class AuthRepo {
               image: res.image,
               rememberMe: data.rememberMe,
               loginDate: new Date(),
-              role: 'pending'
+              role: 'pending',
             },
           };
         },
@@ -97,5 +96,25 @@ export class AuthRepo {
   getMeInfo() {
     const url = `${this.#url}/me`;
     return this.#http.get<UserFromAPI>(url);
+  }
+
+  logout(): Observable<{ message?: string; error?: Error }> {
+    const url = `${this.#url}/logout`;
+    return this.#http
+      .post<{ message: string }>(url, {})
+      .pipe(
+        tap(() => {
+          console.log('[AuthRepo] Logout successful');
+        }),
+      )
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          console.error('[AuthRepo] Error during logout:', error);
+          return of({
+            message: 'Error during logout',
+            error: error,
+          });
+        }),
+      );
   }
 }
