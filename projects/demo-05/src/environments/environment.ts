@@ -1,5 +1,7 @@
 export const environment = {
   production: true,
   title: 'Demo 05',
-  apiUrl: 'https://dummyjson.com'
+  frontUrl: 'http://localhost:4200',
+  apiUrl: 'http://localhost:4000/api',
+  externalApiUrl: 'https://dummyjson.com',
 };

@@ -7,9 +7,9 @@ import { environment } from '../../../environments/environment';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const router = inject(Router);
-  const isMyAPI: boolean = req.url.includes(environment.apiUrl);
+  const isApp: boolean = req.url.includes(environment.frontUrl);
 
-  if (!isMyAPI) {
+  if (!isApp) {
     return next(req);
   }
 
@@ -22,7 +22,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
       console.error('[AuthInterceptor] HTTP error:', error);
 
-      const finalError = !(error instanceof HttpErrorResponse) 
+      const finalError = !(error instanceof HttpErrorResponse)
       ? new HttpErrorResponse({ error: error, status: 500 })
       : error;
 
