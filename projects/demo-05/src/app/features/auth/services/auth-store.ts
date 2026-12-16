@@ -2,8 +2,9 @@ import { DestroyRef, effect, inject, Service, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthRepo } from './auth-repo';
-import type { LoginRequest, LoginResponse, UserState } from '../types/auth';
+import type { LoginRequest, LoginResponse } from '../types/auth';
 import { HttpResourceRef } from '@angular/common/http';
+import { UserState } from '../types/user';
 
 @Service()
 export class AuthStore {
@@ -45,6 +46,7 @@ export class AuthStore {
             lastName: loginResponse.info?.lastName ?? '',
             gender: loginResponse.info?.gender ?? '',
             image: loginResponse.info?.image ?? '',
+            role: loginResponse.info?.role ?? 'user',
             loginDate: loginResponse.info?.loginDate ?? new Date(),
             rememberMe: loginResponse.info?.rememberMe ?? false,
           };
@@ -95,6 +97,7 @@ export class AuthStore {
         lastName: this.#resource()!.value()?.info?.lastName ?? '',
         gender: this.#resource()!.value()?.info?.gender ?? '',
         image: this.#resource()!.value()?.info?.image ?? '',
+        role: this.#resource()!.value()?.info?.role ?? 'user',
         loginDate: this.#resource()!.value()?.info?.loginDate ?? new Date(),
         rememberMe: this.#resource()!.value()?.info?.rememberMe ?? false,
       };

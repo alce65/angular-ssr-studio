@@ -20,6 +20,7 @@ export interface LoginResponse {
     lastName: string; // "Johnson",
     gender: string; // "female",
     image: string; // "https://dummyjson.com/icon/emilys/128",
+    role: string; // "admin" | "user" | "guest" | etc.
     rememberMe: boolean;
     loginDate: Date;
   }; // Información adicional en caso de éxito, si no se incluye
@@ -37,17 +38,6 @@ export interface LoginAPIResponse {
   refreshToken: string; // JWT refreshToken (for backward compatibility) in response and cookies
 }
 
-export interface UserState {
-  id: string;
-  username: string; // "emilys",
-  email: string; // "emily.johnson@x.dummyjson.com",
-  firstName: string; // "Emily",
-  lastName: string; // "Johnson",
-  gender: string; // "female",
-  image: string; // "https://dummyjson.com/icon/emilys/128",
-  rememberMe: boolean;
-  loginDate: Date;
-}
 
 export interface RegisterRequest {
   email: string;

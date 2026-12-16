@@ -113,9 +113,9 @@ export class LoginForm {
     const request = { ...this.loginFieldTree().value() };
 
     // Versión usando httpClient en el repo
-    // this.#authStore.loginState(request);
+    this.#authStore.loginState(request);
     // Versión usando httpRerource en el repo
-    this.#authStore.loginResource(request);
+    //this.#authStore.loginResource(request);
   }
 
   protected resetLogin() {

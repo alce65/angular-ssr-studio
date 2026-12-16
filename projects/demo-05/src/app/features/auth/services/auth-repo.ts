@@ -1,8 +1,9 @@
 import { inject, Injector, Service } from '@angular/core';
 import { HttpClient, HttpErrorResponse, httpResource, HttpResourceRef } from '@angular/common/http';
-import { Observable, of, map, catchError } from 'rxjs';
+import { Observable, of, map, catchError, switchMap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
+import { UserFromAPI } from '../types/user';
 
 @Service()
 export class AuthRepo {
@@ -19,20 +20,25 @@ export class AuthRepo {
         expiresInMins: 30, // default value
       })
       .pipe(
-        map((response: LoginAPIResponse) => ({
-          error: null,
-          info: {
-            id: response.id,
-            username: response.username,
-            email: response.email,
-            firstName: response.firstName,
-            lastName: response.lastName,
-            gender: response.gender,
-            image: response.image,
-            rememberMe: data.rememberMe,
-            loginDate: new Date(),
-          },
-        })),
+        switchMap((response: LoginAPIResponse) =>
+          this.getMeInfo().pipe(
+            map((user: UserFromAPI) => ({
+              error: null,
+              info: {
+                id: response.id,
+                username: response.username,
+                email: response.email,
+                firstName: response.firstName,
+                lastName: response.lastName,
+                gender: response.gender,
+                image: response.image,
+                role: user.role,
+                rememberMe: data.rememberMe,
+                loginDate: new Date(),
+              },
+            })),
+          ),
+        ),
       )
       .pipe(
         catchError((error: HttpErrorResponse) => {
@@ -74,10 +80,16 @@ export class AuthRepo {
               image: res.image,
               rememberMe: data.rememberMe,
               loginDate: new Date(),
+              role: 'pending'
             },
           };
         },
       },
     );
+  }
+
+  getMeInfo() {
+    const url = `${this.#url}/me`;
+    return this.#http.get<UserFromAPI>(url);
   }
 }
