@@ -37,7 +37,32 @@ app.get('/api/products', async (_req, res) => {
   }
 });
 
-
+app.post('/api/auth/login', (req, res) => {
+  // Handle API request
+  console.log(`API request received: ${req.method} ${req.originalUrl}`);
+  console.log('Request body:', req.body);
+  // Reenvío al API externo
+  fetch(externalAPI + '/auth/login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(req.body),
+  })
+    .then((response) => {
+      if(!response.ok) {
+        throw new Error(`External API responded with HTTP ${response.status}`);
+      }
+      return response.json()})
+    .then((data) => {
+      console.log('Response from external API:', data);
+      res.json(data);
+    })
+    .catch((error) => {
+      console.error('Error fetching from external API:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    });
+});
 
 /**
  * Serve static files from /browser
