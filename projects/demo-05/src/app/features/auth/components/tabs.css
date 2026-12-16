@@ -1,0 +1,19 @@
+dl {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 0.5rem 1rem;
+  dt {
+    font-weight: bold;
+    justify-self: end;
+  }
+  dd {
+    justify-self: start;
+    overflow-wrap: anywhere;
+  }
+  dl {
+    dt {
+      font-weight: normal;
+      justify-self: start;
+    }
+  }
+}

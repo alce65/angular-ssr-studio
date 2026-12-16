@@ -1,4 +1,4 @@
-import { TabList, Tabs, Tab, TabPanel } from '@angular/aria/tabs';
+import { TabList, Tabs, Tab, TabPanel, TabContent } from '@angular/aria/tabs';
 import { Component, input, signal } from '@angular/core';
 
 import { UserFromAPI } from '../../types/user';
@@ -7,7 +7,7 @@ import { TABS } from './tabs.data';
 import { Card } from '../../../../core/design/card/card';
 
 @Component({
-  imports: [Card, Tabs, TabList, Tab, TabPanel, NgComponentOutlet],
+  imports: [Card, Tabs, TabList, Tab, TabPanel, TabContent, NgComponentOutlet],
   selector: 'alc-tabs-profile',
   styles: `
     :host {
@@ -21,34 +21,6 @@ import { Card } from '../../../../core/design/card/card';
       margin-block-start: -1rem;
       margin-block-end: 1rem;
     }
-
-    .profile-panels {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    /*  
-    Al no usar ngTemplate en ngTabPanel, el contenido de los paneles se renderiza siempre, 
-    aunque no estén seleccionados.
-    El grid-area: 1 / 1; hace que todos los paneles se superpongan en la misma posición,
-    y el inert hace que los paneles no seleccionados no sean visibles ni interactivos.
-    Esto permite que los componentes hijos se rendericen y mantengan su estado, 
-    incluso cuando no están visibles.
-    Así el ancho y alto corresponde siempre al panel más grande, y no cambia al cambiar de panel.
-    */
-    
-    .profile-panels > [ngTabPanel] {
-      grid-area: 1 / 1;
-      border-inline: 1px solid color-mix(in srgb, black 40%, transparent);
-      border-block-end: 1px solid color-mix(in srgb, black 40%, transparent);
-      padding: 1rem;
-
-    } 
-    
-    .profile-panels > [ngTabPanel][inert] {
-      visibility: hidden;
-    }
-
 
     section[aria-label='Tabs'] {
       ul[ngTabList] {
@@ -86,6 +58,31 @@ import { Card } from '../../../../core/design/card/card';
       }
     }
 
+    section[aria-label='Profile panels'] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      /*  
+      Al no usar ngTemplate en ngTabPanel, el contenido de los paneles se renderiza siempre, 
+      aunque no estén seleccionados.
+      El grid-area: 1 / 1; hace que todos los paneles se superpongan en la misma posición,
+      y el inert hace que los paneles no seleccionados no sean visibles ni interactivos.
+      Esto permite que los componentes hijos se rendericen y mantengan su estado, 
+      incluso cuando no están visibles.
+      Así el ancho y alto corresponde siempre al panel más grande, y no cambia al cambiar de panel.
+      */
+
+      & > [ngTabPanel] {
+        grid-area: 1 / 1;
+        border-inline: 1px solid color-mix(in srgb, black 40%, transparent);
+        border-block-end: 1px solid color-mix(in srgb, black 40%, transparent);
+        padding: 1rem;
+      }
+
+      & > [ngTabPanel][inert] {
+        visibility: hidden;
+      }
+    }
   `,
   template: `
     <header aria-label="User profile">
@@ -96,7 +93,7 @@ import { Card } from '../../../../core/design/card/card';
         height="150"
       />
     </header>
-    <div ngTabs>
+    <section ngTabs>
       <section aria-label="Tabs">
         <ul aria-label="tablist" ngTabList selectedTab="basic">
           @for (item of tabs(); track item.id) {
@@ -111,18 +108,17 @@ import { Card } from '../../../../core/design/card/card';
         </ul>
       </section>
 
-      <div class="profile-panels">
+      <section aria-label="Profile panels">
         @for (item of tabs(); track item.id) {
-          <section aria-label="Basic info" ngTabPanel [value]="item.id" /* role="tabpanel"  */>
-            <!-- <ng-template ngTabContent> -->
+          <div [aria-label]="item.id" ngTabPanel [value]="item.id" /* role="tabpanel"  */>
+            <ng-template ngTabContent></ng-template>
             <alc-card>
               <ng-container *ngComponentOutlet="item.component; inputs: { user: user() }" />
             </alc-card>
-            <!-- </ng-template> -->
-          </section>
+          </div>
         }
-      </div>
-    </div>
+      </section>
+    </section>
   `,
 })
 export class TabsProfile {
