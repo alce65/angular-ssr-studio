@@ -346,7 +346,7 @@
               "allowedHosts": []
             },
             "ssr": {
-              "entry": "projects/demo-05/src/server.ts"
+              "entry": "projects/demo-05/src/server/server.ts"
             }
           },
           "configurations": {
