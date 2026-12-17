@@ -1,10 +1,11 @@
-import { DestroyRef, effect, inject, Service, signal } from '@angular/core';
+import { afterNextRender, DestroyRef, effect, inject, Service, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthRepo } from './auth-repo';
 import type { LoginRequest, LoginResponse } from '../types/auth';
 import { HttpResourceRef } from '@angular/common/http';
-import { UserFromAPI, UserState } from '../types/user';
+import { SessionUser, UserFromAPI, UserState } from '../types/user';
+import { catchError, map, Observable, of } from 'rxjs';
 
 @Service()
 export class AuthStore {
@@ -23,6 +24,52 @@ export class AuthStore {
   readonly user = this.#user.asReadonly();
 
   readonly #resource = signal<HttpResourceRef<LoginResponse | undefined> | undefined>(undefined);
+
+  constructor() {
+    afterNextRender(() => {
+      if (!this.userState() && !this.isLoading()) {
+        this.verifyUser().subscribe();
+      }
+    });
+  }
+
+  verifyUser(): Observable<UserState | null> {
+    if (this.userState()) {
+      return of(this.userState()!);
+    }
+
+    console.log('verifyUser: userState is null, restoring session ...');
+    return this.#repo
+      .restoreSession()
+      .pipe(
+        map((userState: SessionUser) => {
+          const { rememberMe, ...userInfo } = userState;
+          this.#userState.set({
+            id: userInfo.id.toString(),
+            username: userInfo.username,
+            email: userInfo.email,
+            firstName: userInfo.firstName,
+            lastName: userInfo.lastName,
+            gender: userInfo.gender,
+            image: userInfo.image,
+            role: userInfo.role,
+            rememberMe: rememberMe,
+            loginDate: new Date(),
+          });
+          this.#user.set(userInfo);
+          console.log('verifyUser: session restored, userState:', this.userState());
+          return this.#userState() as UserState;
+        }),
+      )
+      .pipe(
+        catchError((error) => {
+          console.error('verifyUser: restoreSession error:', error);
+          this.clearState();
+          this.#user.set(null);
+          return of(null);
+        }),
+      );
+  }
 
   loginState(data: LoginRequest): void {
     this.#isLoading.set(true);
@@ -65,9 +112,7 @@ export class AuthStore {
   }
 
   loginResource(data: LoginRequest) {
-    this.#resource.set(
-      this.#repo.loginResource(data)
-    );
+    this.#resource.set(this.#repo.loginResource(data));
   }
 
   protected readonly loginResourceEffect = effect(() => {
@@ -118,11 +163,10 @@ export class AuthStore {
   }
 
   logout() {
-    this.#repo.logout()
-    .pipe(takeUntilDestroyed(this.#destroyRef))
-    .subscribe(
-      (response) => {
-
+    this.#repo
+      .logout()
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe((response) => {
         if (response.error) {
           console.error('[AuthStore] Logout error:', response.error);
           this.#error.set(response.error);
@@ -133,28 +177,28 @@ export class AuthStore {
         this.#isLoading.set(false);
         this.#error.set(null);
         this.#router.navigate(['/home']);
-      }
-    )
+      });
   }
 
   getMeInfo() {
-    return this.#repo.getMeInfo()
-    .pipe(takeUntilDestroyed(this.#destroyRef))
-    .subscribe({
-      next: (user) => {
-        console.log('User info from API:', user);
-        this.#user.set(user);
-        this.#error.set(null);
-        this.#isLoading.set(false);
-      },
-      error: (error) => {
-        console.error('Error fetching user info:', error);
-        this.#user.set(null);
-        this.#error.set(error);
-        this.#isLoading.set(false);
-        this.#userState.set(null);
-        this.#router.navigate(['/auth', 'login']);
-      }
-    })
+    return this.#repo
+      .getMeInfo()
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (user) => {
+          console.log('User info from API:', user);
+          this.#user.set(user);
+          this.#error.set(null);
+          this.#isLoading.set(false);
+        },
+        error: (error) => {
+          console.error('Error fetching user info:', error);
+          this.#user.set(null);
+          this.#error.set(error);
+          this.#isLoading.set(false);
+          this.#userState.set(null);
+          this.#router.navigate(['/auth', 'login']);
+        },
+      });
   }
 }

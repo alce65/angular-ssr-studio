@@ -11,6 +11,8 @@ export interface UserState {
   loginDate: Date;
 }
 
+export type SessionUser = UserFromAPI & { rememberMe: boolean };
+
 export interface UserFromAPI {
   id: number;
   username: string;

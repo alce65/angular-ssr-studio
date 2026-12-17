@@ -3,9 +3,9 @@ import { HttpClient, HttpErrorResponse, httpResource, HttpResourceRef } from '@a
 import { Observable, of, map, catchError, switchMap, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
-import { UserFromAPI } from '../types/user';
+import { SessionUser, UserFromAPI } from '../types/user';
 
-type SessionUser = UserFromAPI & { rememberMe: boolean };
+
 
 @Service()
 export class AuthRepo {

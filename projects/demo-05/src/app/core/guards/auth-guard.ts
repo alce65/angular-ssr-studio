@@ -20,18 +20,18 @@ import { UserState } from '../../features/auth/types/user';
 // - route: ActivatedRouteSnapshot
 // - state: RouterStateSnapshot
 export const loggedGuard: CanActivateFn = () => {
-  const authStore = inject(AuthStore);
   const router = inject(Router);
-  const verifyUser = (): Observable<UserState | null> => {
-    if (authStore.userState()) {
-      return of(authStore.userState());
-    }
+  const authStore = inject(AuthStore);
+  // const verifyUser = (): Observable<UserState | null> => {
+  //   if (authStore.userState()) {
+  //     return of(authStore.userState());
+  //   }
 
-    console.log('loggedGuard: userState is null, redirecting to login ...');
-    authStore.clearState();
-    return of(null);
-  };
-  return verifyUser().pipe(
+  //   console.log('loggedGuard: userState is null, redirecting to login ...');
+  //   authStore.clearState();
+  //   return of(null);
+  // };
+  return authStore.verifyUser().pipe(
     map((userState) => (userState ? true : router.createUrlTree(['/auth', '/login']))),
   );
 };
@@ -43,7 +43,7 @@ export const loggedGuardSync: CanActivateFn = () => {
   if (authService.userState()) {
     return true;
   }
-  
+
   console.log('loggedGuard: userState is null, redirecting to login ...');
   authService.clearState();
   router.navigate(['/auth/login']);
