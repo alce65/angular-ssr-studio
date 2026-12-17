@@ -16,7 +16,10 @@ export class AuthRepo {
     const body = {
       username: data.user.includes('@') ? data.user.slice(0, data.user.indexOf('@')) : data.user,
       password: data.password,
-      expiresInMins: 30, // default value
+      expiresInMins: 5, // default value 30
+      // Mas corto que el tiempo de expiración de la sesión, para que el token pueda ser renovado antes de que la sesión expire.
+      // Valor realista entre 5 y 15 minutos. 
+      // DummyJSON permite hasta 60 minutos, pero no es recomendable mantener la sesión abierta tanto tiempo.
     };
 
     console.log('[AuthRepo] Sending login request to:', url, 'with body:', body);
@@ -65,7 +68,7 @@ export class AuthRepo {
             ? data.user.slice(0, data.user.indexOf('@'))
             : data.user,
           password: data.password,
-          expiresInMins: 30, // default value
+          expiresInMins: 5, // default value 30
         },
         headers: { 'Content-Type': 'application/json' },
       }),
@@ -93,7 +96,7 @@ export class AuthRepo {
     );
   }
 
-  getMeInfo() {
+  getMeInfo(): Observable<UserFromAPI> {
     const url = `${this.#url}/me`;
     return this.#http.get<UserFromAPI>(url);
   }

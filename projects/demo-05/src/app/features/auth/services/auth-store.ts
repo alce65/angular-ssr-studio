@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthRepo } from './auth-repo';
 import type { LoginRequest, LoginResponse } from '../types/auth';
 import { HttpResourceRef } from '@angular/common/http';
-import { UserState } from '../types/user';
+import { UserFromAPI, UserState } from '../types/user';
 
 @Service()
 export class AuthStore {
@@ -15,10 +15,12 @@ export class AuthStore {
   readonly #userState = signal<UserState | null>(null);
   readonly #isLoading = signal<boolean>(false);
   readonly #error = signal<Error | null>(null);
+  readonly #user = signal<UserFromAPI | null>(null);
 
   readonly userState = this.#userState.asReadonly();
   readonly isLoading = this.#isLoading.asReadonly();
   readonly error = this.#error.asReadonly();
+  readonly user = this.#user.asReadonly();
 
   readonly #resource = signal<HttpResourceRef<LoginResponse | undefined> | undefined>(undefined);
 
@@ -116,7 +118,9 @@ export class AuthStore {
   }
 
   logout() {
-    this.#repo.logout().subscribe(
+    this.#repo.logout()
+    .pipe(takeUntilDestroyed(this.#destroyRef))
+    .subscribe(
       (response) => {
 
         if (response.error) {
@@ -131,5 +135,26 @@ export class AuthStore {
         this.#router.navigate(['/home']);
       }
     )
+  }
+
+  getMeInfo() {
+    return this.#repo.getMeInfo()
+    .pipe(takeUntilDestroyed(this.#destroyRef))
+    .subscribe({
+      next: (user) => {
+        console.log('User info from API:', user);
+        this.#user.set(user);
+        this.#error.set(null);
+        this.#isLoading.set(false);
+      },
+      error: (error) => {
+        console.error('Error fetching user info:', error);
+        this.#user.set(null);
+        this.#error.set(error);
+        this.#isLoading.set(false);
+        this.#userState.set(null);
+        this.#router.navigate(['/auth', 'login']);
+      }
+    })
   }
 }
