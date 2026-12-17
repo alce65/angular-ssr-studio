@@ -5,6 +5,8 @@ import { environment } from '../../../../environments/environment';
 import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
 import { UserFromAPI } from '../types/user';
 
+type SessionUser = UserFromAPI & { rememberMe: boolean };
+
 @Service()
 export class AuthRepo {
   readonly #url = environment.apiUrl + '/auth';
@@ -16,9 +18,10 @@ export class AuthRepo {
     const body = {
       username: data.user.includes('@') ? data.user.slice(0, data.user.indexOf('@')) : data.user,
       password: data.password,
+      rememberMe: data.rememberMe,
       expiresInMins: 5, // default value 30
       // Mas corto que el tiempo de expiración de la sesión, para que el token pueda ser renovado antes de que la sesión expire.
-      // Valor realista entre 5 y 15 minutos. 
+      // Valor realista entre 5 y 15 minutos.
       // DummyJSON permite hasta 60 minutos, pero no es recomendable mantener la sesión abierta tanto tiempo.
     };
 
@@ -68,6 +71,7 @@ export class AuthRepo {
             ? data.user.slice(0, data.user.indexOf('@'))
             : data.user,
           password: data.password,
+          rememberMe: data.rememberMe,
           expiresInMins: 5, // default value 30
         },
         headers: { 'Content-Type': 'application/json' },
@@ -96,9 +100,14 @@ export class AuthRepo {
     );
   }
 
-  getMeInfo(): Observable<UserFromAPI> {
+  getMeInfo(): Observable<SessionUser> {
     const url = `${this.#url}/me`;
-    return this.#http.get<UserFromAPI>(url);
+    return this.#http.get<SessionUser>(url);
+  }
+
+   restoreSession(): Observable<SessionUser> {
+    const url = `${this.#url}/restore`;
+    return this.#http.post<SessionUser>(url, {});
   }
 
   logout(): Observable<{ message?: string; error?: Error }> {
