@@ -26,8 +26,4 @@ export default class ProfilePage {
   protected readonly subTittle = signal('Perfil de ' + this.#authService.userState()?.username);
 
   protected readonly user = this.#authService.user;
-
-  constructor() {
-    this.#authService.getMeInfo();
-  }
 }

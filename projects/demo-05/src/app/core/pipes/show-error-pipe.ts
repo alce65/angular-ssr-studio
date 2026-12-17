@@ -7,7 +7,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 export class ShowErrorPipe implements PipeTransform {
   transform(error: HttpErrorResponse | Error | string | null): string {
     if (error instanceof HttpErrorResponse) {
-      return error.error.message;
+      return error.error?.message ?? error.error?.error ?? error.message;
     } else if (error instanceof Error) {
       return error.message;
     } else if (typeof error === 'string') {

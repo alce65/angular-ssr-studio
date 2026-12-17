@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { environment } from '../../../../environments/environment';
-import { loggedGuard, adminGuard } from '../../../core/guards/auth-guard';
+import { adminGuard } from '../../../core/guards/auth-guard';
 
 export const productRoutes: Routes = [
   {
@@ -20,7 +20,7 @@ export const productRoutes: Routes = [
       label: 'Administración',
       path: 'products/admin',
     },
-    canActivate: [loggedGuard, adminGuard],
+    canActivate: [adminGuard],
   },
   {
     path: 'detail/:id',

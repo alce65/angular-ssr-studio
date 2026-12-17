@@ -25,7 +25,7 @@ export class AuthRepo {
       // DummyJSON permite hasta 60 minutos, pero no es recomendable mantener la sesión abierta tanto tiempo.
     };
 
-    console.log('[AuthRepo] Sending login request to:', url, 'with body:', body);
+    console.log('[AuthRepo] Sending login request to:', url, 'with user:', body.username);
 
     return this.#http
       .post<LoginAPIResponse>(url, body)
@@ -55,6 +55,7 @@ export class AuthRepo {
         catchError((error: HttpErrorResponse) => {
           console.error('[AuthRepo] Catch login error:', error);
           return of({
+            message: 'Error during login',
             error: error,
           });
         }),

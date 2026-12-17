@@ -5,13 +5,15 @@ import { AuthRepo } from './auth-repo';
 import type { LoginRequest, LoginResponse } from '../types/auth';
 import { HttpResourceRef } from '@angular/common/http';
 import { SessionUser, UserFromAPI, UserState } from '../types/user';
-import { catchError, map, Observable, of } from 'rxjs';
+import { catchError, finalize, map, Observable, of, share } from 'rxjs';
 
 @Service()
 export class AuthStore {
   readonly #repo = inject(AuthRepo);
   readonly #router = inject(Router);
   readonly #destroyRef = inject(DestroyRef);
+
+  #sessionRequest$: Observable<UserState | null> | undefined;
 
   readonly #userState = signal<UserState | null>(null);
   readonly #isLoading = signal<boolean>(false);
@@ -34,13 +36,14 @@ export class AuthStore {
   }
 
   verifyUser(): Observable<UserState | null> {
-    if (this.userState()) {
-      return of(this.userState()!);
+    const currentUser = this.userState();
+    const request = currentUser ? this.#repo.getMeInfo() : this.#repo.restoreSession();
+
+    if (this.#sessionRequest$) {
+      return this.#sessionRequest$;
     }
 
-    console.log('verifyUser: userState is null, restoring session ...');
-    return this.#repo
-      .restoreSession()
+    this.#sessionRequest$ = request
       .pipe(
         map((userState: SessionUser) => {
           const { rememberMe, ...userInfo } = userState;
@@ -54,21 +57,28 @@ export class AuthStore {
             image: userInfo.image,
             role: userInfo.role,
             rememberMe: rememberMe,
-            loginDate: new Date(),
+            loginDate:
+              currentUser?.id === userInfo.id.toString() ? currentUser.loginDate : new Date(),
           });
           this.#user.set(userInfo);
-          console.log('verifyUser: session restored, userState:', this.userState());
+          console.log('verifyUser: session verified, userState:', this.userState());
           return this.#userState() as UserState;
         }),
       )
       .pipe(
         catchError((error) => {
-          console.error('verifyUser: restoreSession error:', error);
+          console.error('verifyUser: session verification error:', error);
           this.clearState();
           this.#user.set(null);
           return of(null);
         }),
+        finalize(() => {
+          this.#sessionRequest$ = undefined;
+        }),
+        share(),
       );
+
+      return this.#sessionRequest$;
   }
 
   loginState(data: LoginRequest): void {
@@ -79,9 +89,12 @@ export class AuthStore {
       .subscribe({
         next: (loginResponse: LoginResponse) => {
           if (loginResponse.error) {
-            console.error('[AuthStore] Error during login:', loginResponse.error);
+            const error = new Error('Error en el Login', {
+              cause: loginResponse.error,
+            });
+            console.error('[AuthStore] Error during login:', error);
             this.#userState.set(null);
-            this.#error.set(loginResponse.error);
+            this.#error.set(error);
             this.#isLoading.set(false);
             this.#router.navigate(['/auth', 'login']);
             return;
@@ -160,6 +173,7 @@ export class AuthStore {
     this.#userState.set(null);
     this.#isLoading.set(false);
     this.#error.set(null);
+    this.#user.set(null);
   }
 
   logout() {
@@ -173,9 +187,7 @@ export class AuthStore {
           return;
         }
         console.log('[AuthStore] Logout response:', response);
-        this.#userState.set(null);
-        this.#isLoading.set(false);
-        this.#error.set(null);
+        this.clearState();
         this.#router.navigate(['/home']);
       });
   }

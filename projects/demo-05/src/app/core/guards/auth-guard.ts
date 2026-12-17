@@ -1,8 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthStore } from '../../features/auth/services/auth-store';
-import { map, Observable, of } from 'rxjs';
-import { UserState } from '../../features/auth/types/user';
+import { map } from 'rxjs';
 
 /**
  * The signature of a function used as a canActivate guard
@@ -32,7 +31,7 @@ export const loggedGuard: CanActivateFn = () => {
   //   return of(null);
   // };
   return authStore.verifyUser().pipe(
-    map((userState) => (userState ? true : router.createUrlTree(['/auth', '/login']))),
+    map((userState) => (userState ? true : router.createUrlTree(['/auth', 'login']))),
   );
 };
 
@@ -54,17 +53,14 @@ export const adminGuard: CanActivateFn = () => {
   const authStore = inject(AuthStore);
   const router = inject(Router);
 
-  const verifyUserRole = (role = 'admin'): Observable<UserState | null> => {
-    if (authStore.userState()?.role === role) {
-      return of(authStore.userState());
-    }
+  return authStore.verifyUser().pipe(
+    map((userState) => {
+      if (!userState) {
+        return router.createUrlTree(['/auth', 'login']);
+      }
 
-    console.log('adminGuard: userState.role is not admin, redirecting to home ...');
-    authStore.clearState();
-    return of(null);
-  };
-  return verifyUserRole().pipe(
-    map((userState) => (userState ? true : router.createUrlTree(['/']))),
+      return userState.role === 'admin' ? true : router.createUrlTree(['/']);
+    }),
   );
 };
 

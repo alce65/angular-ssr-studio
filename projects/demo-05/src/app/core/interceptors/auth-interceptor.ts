@@ -23,7 +23,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       console.error('[AuthInterceptor] HTTP error:', error);
 
       const finalError = !(error instanceof HttpErrorResponse)
-      ? new HttpErrorResponse({ error: error, status: 500 })
+      ? new HttpErrorResponse({ error: error, 
+        status: 500 })
       : error;
 
       if (finalError.status === 401 && !router.url.includes('/login')) {
