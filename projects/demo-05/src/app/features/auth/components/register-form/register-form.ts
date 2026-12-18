@@ -15,6 +15,7 @@ import { Select } from '../../../../core/design/select/select';
 import { Input } from '../../../../core/design/input/input';
 import { Router } from '@angular/router';
 import { CheckBox } from '../../../../core/design/checkbox/checkbox';
+import { AuthRepo } from '../../services/auth-repo';
 
 interface RegisterModel {
   email: string;
@@ -107,9 +108,15 @@ const COURSES = [
       </div>
     </form>
 
+    <p>Este es un mensaje de ayuda</p>
+
     <div aria-label="Form Value" class="form-value">
-      <p>Valor del formulario</p>
-      <pre>{{ registerForm().value() | json }}</pre>
+      @if (isFinalized()) {
+        <p>{{ isFinalized() }}</p>
+      } @else {
+        <p>Valor del formulario</p>
+        <pre>{{ registerForm().value() | json }}</pre>
+      }
     </div>
   `,
   styleUrls: ['../forms.css'],
@@ -138,6 +145,10 @@ const COURSES = [
 })
 export class RegisterForm {
   readonly #router = inject(Router);
+  readonly #repo = inject(AuthRepo);
+
+  protected readonly isFinalized = signal('');
+
   readonly #initialValues: RegisterModel = {
     email: '',
     password: '',
@@ -176,34 +187,10 @@ export class RegisterForm {
       ({ valueOf }) => valueOf(schema.hasCourse) === true,
       (schema) => this.#optionalsSchema(schema),
     );
-
-    // Custom validation  para el select
-    // finalmente no hizo falta
-    // validate(schema.course, ({ value, valueOf }) => {
-    //   if (value().value === '' && valueOf(schema.hasCourse) === true) {
-    //     return {
-    //       message: 'El curso es obligatorio',
-    //       kind: 'required',
-    //     };
-    //   }
-    //   return null;
-    // });
   });
-
-  protected updateEmail(newEmail: string) {
-    this.registerForm.email().value.set(newEmail);
-  }
-
-  protected updateIsOk(newChecked: boolean) {
-    this.registerForm.isOk().value.set(newChecked);
-  }
 
   protected updateHasCourse(newChecked: boolean) {
     this.registerForm.hasCourse().value.set(newChecked);
-  }
-
-  protected updateGender(newGender: string) {
-    this.registerForm.gender().value.set(newGender);
   }
 
   submitForm() {
@@ -212,8 +199,25 @@ export class RegisterForm {
       // Navigate to the home page after successful login
       const formData: RegisterModel = this.registerForm().value();
       console.log('Form submitted:', formData);
-      this.registerForm().reset(); // Reset the form after submission
-      this.#router.navigate(['/']);
+
+      this.#repo.register(formData).subscribe({
+        next: (response) => {
+          console.log('Registration successful:', response);
+          this.registerForm().reset(); // Reset the form after submission
+          this.isFinalized.set('Registro finalizado correctamente');
+          setTimeout(() => {
+            this.isFinalized.set('');
+            this.#router.navigate(['auth', 'login']);
+          }, 1000);
+        },
+        error: (error) => {
+          console.error('Registration error:', error);
+          this.isFinalized.set('Error durante el registro: ' + error.message);
+          setTimeout(() => {
+            this.isFinalized.set('');
+          }, 1000);
+        },
+      });
     } else {
       console.error('Form is invalid');
     }

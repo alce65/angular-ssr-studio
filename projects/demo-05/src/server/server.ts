@@ -14,6 +14,7 @@ import {
   getProfileController,
   loginController,
   logoutController,
+  registerController,
 } from './controllers';
 
 declare module 'express-session' {
@@ -103,6 +104,8 @@ app.post(
   refreshSession,
   getProfileController,
 );
+
+app.post('/api/auth/register', registerController)
 
 /**
  * Serve static files from /browser

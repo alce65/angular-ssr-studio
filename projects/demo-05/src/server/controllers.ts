@@ -1,13 +1,14 @@
 import { Request, Response } from 'express';
 import { environment } from '../environments/environment';
 import { destroySession } from './middleware';
+import { RegisterRequest, RegisterResponse } from '../app/features/auth/types/auth';
 
 const externalAPI = environment.externalApiUrl;
 const ABSOLUTE_SESSION_MS = 8 * 60 * 60 * 1000;
 
 /**
  * Controller para el endpoint [POST] /api/auth/login
- * 
+ *
  * @param req - La solicitud HTTP.
  * @param res - La respuesta HTTP.
  *
@@ -63,8 +64,8 @@ export const loginController = (req: Request, res: Response) => {
  *
  * @param req - La solicitud HTTP.
  * @param res - La respuesta HTTP.
- * 
- * Llama a destroySession() para destruir la sesión y 
+ *
+ * Llama a destroySession() para destruir la sesión y
  * limpiar la cookie.
  */
 export const logoutController = (req: Request, res: Response) => {
@@ -72,18 +73,18 @@ export const logoutController = (req: Request, res: Response) => {
   destroySession(req, res, () => {
     res.json({ message: 'Sesión cerrada correctamente.' });
   });
-}
+};
 
 /**
  * Controller para varios endpoints.
  *  - [GET] /api/auth/me
  *  - [POST]  /api/auth/restore
- * 
+ *
  *  @param req - La solicitud HTTP.
  *  @param res - La respuesta HTTP.
- * 
+ *
  * Antes incluido en el primero de ellos
- * 
+ *
  * Llama al API externo para obtener la información del usuario
  * usando el token de acceso guardado en la sesión.
  */
@@ -112,9 +113,60 @@ export const getProfileController = (req: Request, res: Response) => {
     });
 };
 
+export const registerController = (req: Request, res: Response) => {
+  console.log(`Registrando usuario: ${req.body.email}`);
+  // fetch(externalAPI + '/auth/register', {
+  //   method: 'POST',
+  //   headers: {
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify(req.body),
+  // })
+  //   .then((response) => {
+  //     if (!response.ok) {
+  //       throw new Error(`External API responded with HTTP ${response.status}`);
+  //     }
+  //     return response.json();
+  //   })
+  //   .then((data) => {
+  //     res.json(data);
+  //   })
+
+  // La API de DummyJSON no permite registrar usuarios
+  // La opción de crearlos solo es válida si se accede con credenciales válidas
+  const fetchUser = async (data: RegisterRequest): Promise<RegisterResponse> => {
+    const result = {
+      id: Date.now(),
+      email: data.email,
+      password: data.password,
+      firstName: data.firstName,
+      surname: data.surname,
+      gender: data.gender,
+      hasCourse: data.hasCourse,
+      course: data.course,
+      isOk: data.isOk,
+      registerDate: new Date(),
+    };
+
+    return {
+      error: '',
+      info: result,
+    };
+  };
+
+  fetchUser(req.body)
+    .then((data) => {
+      res.json(data);
+    })
+    .catch((error) => {
+      console.error('Error registering user:', error);
+      res.status(500).json({ error: 'Internal server error' });
+    });
+};
+
 /**
  * Controller para el endpoint [GET] /api/products.
- * 
+ *
  * @param req - La solicitud HTTP.
  * @param res - La respuesta HTTP.
  */

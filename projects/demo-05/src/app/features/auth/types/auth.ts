@@ -44,9 +44,9 @@ export interface RegisterRequest {
   password: string;
   firstName: string;
   surname: string;
-  gender: Gender;
+  gender: string;
   hasCourse: boolean;
-  course: Course;
+  course: string;
   isOk: boolean;
 }
 
@@ -67,9 +67,9 @@ export interface RegisterResponse {
     email: string;
     firstName: string;
     surname: string;
-    gender: Gender;
+    gender: string;
     hasCourse: boolean;
-    course: Course;
+    course: string;
     isOk: boolean;
     registerDate: Date;
   };

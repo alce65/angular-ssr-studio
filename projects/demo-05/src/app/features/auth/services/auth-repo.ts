@@ -2,7 +2,7 @@ import { inject, Injector, Service } from '@angular/core';
 import { HttpClient, HttpErrorResponse, httpResource, HttpResourceRef } from '@angular/common/http';
 import { Observable, of, map, catchError, switchMap, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { LoginAPIResponse, LoginRequest, LoginResponse } from '../types/auth';
+import { LoginAPIResponse, LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } from '../types/auth';
 import { SessionUser, UserFromAPI } from '../types/user';
 
 
@@ -129,5 +129,17 @@ export class AuthRepo {
           });
         }),
       );
+  }
+
+  register(data: RegisterRequest): Observable<RegisterResponse> {
+    const url = `${this.#url}/register`;
+    return this.#http.post<RegisterResponse>(url, data).pipe(
+      catchError((error: HttpErrorResponse) => {
+        console.error('[AuthRepo] Error during registration:', error);
+        return of({
+          error: 'Error during registration',
+        });
+      }),
+    );
   }
 }
