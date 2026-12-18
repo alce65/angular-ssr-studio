@@ -1,9 +1,12 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { User } from '../user/user';
+import { Separator } from '../../design/separator/separator';
+import { AuthStore } from '../../../features/auth/services/auth-store';
 
 @Component({
   selector: 'alc-header',
-  imports: [RouterLink],
+  imports: [RouterLink, User, Separator],
   template: `
     <header class="container">
       <div class="left-side">
@@ -11,12 +14,14 @@ import { RouterLink } from '@angular/router';
           <ng-content select="[slot='left']"></ng-content>
           <h2>{{ title() }}</h2>
         </a>
+        <ng-content select="[slot='menu']" />
       </div>
 
       <div class="right-side">
         <div class="user-icons">
           <!-- User Icons -->
-          <!-- <alc-user /> -->
+          <alc-user />
+          <p>{{ authStore.userState()?.username }}</p>
         </div>
         <div class="system-icons">
           <!-- <alc-toggle /> -->
@@ -24,11 +29,11 @@ import { RouterLink } from '@angular/router';
       </div>
       <div class="bottom-row">
         <div class="second-line">
-          <ng-content select="[slot='menu']" />
           <!-- <alc-search /> -->
         </div>
       </div>
     </header>
+    <alc-separator />
   `,
   styles: `
     :host {
@@ -43,6 +48,9 @@ import { RouterLink } from '@angular/router';
     }
 
     .left-side {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
       a {
         text-decoration: none;
         color: inherit;
@@ -75,9 +83,14 @@ import { RouterLink } from '@angular/router';
       align-items: flex-end;
       gap: 0.5rem;
 
-      .icons {
+      .user-icons {
         display: flex;
-        gap: 1rem;
+        flex-direction: column;
+        align-items: center;
+        p {
+          position: absolute;
+          top: 3rem;
+        }
       }
     }
 
@@ -99,4 +112,5 @@ import { RouterLink } from '@angular/router';
 })
 export class Header {
   readonly title = input.required<string>();
+  readonly authStore = inject(AuthStore);
 }
