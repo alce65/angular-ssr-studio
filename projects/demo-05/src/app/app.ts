@@ -6,8 +6,9 @@ import { LogoCoders } from './core/components/logo-coders/logo-coders';
 import { Socials } from './core/components/socials/socials';
 import { environment } from '../environments/environment';
 import { MenuOption } from './core/types/menu.option';
-import { MENU_OPTIONS } from './app.routes';
+import { ROOT_MENU_OPTIONS } from './app.routes';
 import { Menu } from './core/design/menu/menu';
+import { PRODUCTS_MENU_OPTIONS } from './features/products/routes/product.routes';
 
 @Component({
   imports: [RouterOutlet, Header, Footer, Socials, LogoCoders, Menu],
@@ -54,5 +55,8 @@ import { Menu } from './core/design/menu/menu';
 })
 export class App {
   protected readonly title = signal(environment.title);
-  protected readonly menuOptions = signal<MenuOption[]>(MENU_OPTIONS);
+  protected readonly menuOptions = signal<MenuOption[]>([
+    ...ROOT_MENU_OPTIONS, 
+    ...PRODUCTS_MENU_OPTIONS
+  ]);
 }

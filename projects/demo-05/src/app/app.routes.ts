@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
-import { authRoutes } from './features/auth/routes/auth.routes';
 import { environment } from '../environments/environment';
 import { MenuOption } from './core/types/menu.option';
-import { productRoutes } from './features/products/routes/product.routes';
+// import { authRoutes } from './features/auth/routes/auth.routes';
+// import { productRoutes } from './features/products/routes/product.routes';
 
 export const routes: Routes = [
   {
@@ -17,7 +17,7 @@ export const routes: Routes = [
   },
   {
     path: 'products',
-    children: productRoutes,
+    loadChildren: () => import('./features/products/routes/product.routes'),
   },
   {
     path: 'about',
@@ -30,7 +30,7 @@ export const routes: Routes = [
   },
   {
     path: 'auth',
-    children: authRoutes,
+    loadChildren: () => import('./features/auth/routes/auth.routes'),
   },
   {
     path: '**',
@@ -38,7 +38,11 @@ export const routes: Routes = [
   },
 ];
 
-export const MENU_OPTIONS: MenuOption[] = routes
-  .flatMap((route) => route.children ?? [route])
-  .filter((route) => route.data?.['label'])
-  .map((route) => route.data as MenuOption);
+export const getMenuOptions = (routes: Routes): MenuOption[] => {
+  return routes
+    .flatMap((route) => route.children ?? [route])
+    .filter((route) => route.data?.['label'])
+    .map((route) => route.data as MenuOption);
+}
+
+export const ROOT_MENU_OPTIONS: MenuOption[] = getMenuOptions(routes);

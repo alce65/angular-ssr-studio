@@ -25,3 +25,5 @@ export const authRoutes: Routes = [
       canActivate: [loggedGuard],
     },
 ];
+
+export default authRoutes;
