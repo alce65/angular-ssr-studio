@@ -10,7 +10,8 @@
     "lint": "ng lint",
     "serve:ssr:demo-02": "node dist/demo-02/server/server.mjs",
     "serve:ssr:demo-04": "node dist/demo-04/server/server.mjs",
-    "serve:ssr:demo-05": "node dist/demo-05/server/server.mjs"
+    "serve:ssr:demo-05": "node dist/demo-05/server/server.mjs",
+    "serve:ssr:demo-06": "node dist/demo-06/server/server.mjs"
   },
   "private": true,
   "packageManager": "npm@11.20.0",

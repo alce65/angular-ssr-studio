@@ -37,7 +37,7 @@ Se añade SSR al proyecto demo-06 con:
 ng add @angular/ssr --project demo-06
 ```
 
-Crea los fichreos
+Crea los ficheros
 
 - `projects/demo-06/src/main.server.ts`
 - `projects/demo-06/src/app/app.config.server.ts`

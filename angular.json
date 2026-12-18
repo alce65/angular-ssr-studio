@@ -426,7 +426,15 @@
                 "input": "projects/demo-06/public"
               }
             ],
-            "styles": ["projects/demo-06/src/styles.css"]
+            "styles": ["projects/demo-06/src/styles.css"],
+            "server": "projects/demo-06/src/main.server.ts",
+            "outputMode": "server",
+            "security": {
+              "allowedHosts": []
+            },
+            "ssr": {
+              "entry": "projects/demo-06/src/server.ts"
+            }
           },
           "configurations": {
             "production": {
