@@ -11,6 +11,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home-page')
   },
   {
+    path: 'auth',
+    loadChildren: () => import('./features/auth/routes/auth.routes')
+  },
+  {
     path: '**',
     redirectTo: 'home'
   }
