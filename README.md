@@ -59,6 +59,10 @@ git commit -m "Add angular-eslint linter"
 
 ## Creación del proyecto demo-01
 
+**Todo List SIN SSR**. Toma los datos de un API REST (JsonPlaceholder) y los muestra sin apenas formato. Se incluye para compararlo con el proyecto demo-02 que si tiene SSR.
+
+![Captura de pantalla del proyecto demo-01](assets/demo-01.png)
+
 Se añade un proyecto angular con:
 
 ```shell
@@ -75,6 +79,10 @@ git commit -m "[demo-01] Add initial project"
 ```
 
 ## Creación del proyecto demo-02
+
+**Todo List con SSR**. Toma los datos de un API REST (JsonPlaceholder) y los muestra sin apenas formato.
+
+![Captura de pantalla del proyecto demo-02](assets/demo-02.png)
 
 Se añade un proyecto angular con SSR:
 
@@ -93,6 +101,10 @@ git commit -m "[demo-02] Add initial project"
 
 ## Creación del proyecto demo-03
 
+Layout de aplicación con Header y Footer
+
+![Captura de pantalla del proyecto demo-03](assets/demo-03.png)
+
 ```shell
 ng g app demo-03 --style css --ssr=false -t -s -p alc
 ```
@@ -107,6 +119,10 @@ git commit -m "[demo-03] Add initial project"
 ```
 
 ## Creación del proyecto demo-04
+
+i18n y SSR. Traducción a español e inglés de la aplicación demo-03. Se añade un componente `Locale` que permite seleccionar la localización de la aplicación.
+
+![Captura de pantalla del proyecto demo-04](assets/demo-04.png)
 
 ```shell
 ng g app demo-04 --style css --ssr=false -t -s -p alc
@@ -131,6 +147,13 @@ ng add @angular/platform-server
 
 ## Creación del proyecto demo-05
 
+**Inicio de un e-commerce con SSR**. Elementos de login contra la API de Dummyy registro (simulado)
+
+![Captura de pantalla del proyecto demo-05: Home](assets/demo-05-home.png)
+![Captura de pantalla del proyecto demo-05: Login](assets/demo-05-login.png)
+
+En parte inspirado en [Login Completo con Cookies HttpOnly Seguro: Angular + ASP.NET Core 10](https://www.youtube.com/watch?v=QmobE3XDZYU) video de YouTube de Código Estudiante del 07/10/2026
+ 
 En este proyecto se añadirá SSR desde su creación:
 Nota: en el workspace ya esta instalado el linter angular-eslint y Angular Aria.
 
@@ -145,4 +168,24 @@ Se añade un nuevo commit con el mensaje '[demo-05] Add initial project'
 ```shell
 git add .
 git commit -m "[demo-05] Add initial project"
+```
+
+## Creación del proyecto demo-06
+
+Login y registro con Supabase y SSR. Elementos de login y registro contra la API de Supabase.
+
+En este proyecto se añadirá SSR después de su creación y de haber incorporado el src de demo-03:
+Nota: en el workspace ya esta instalado el linter angular-eslint y Angular Aria.
+
+```shell
+ng g app demo-06 --style css --ssr false -t -s -p alc
+```
+
+Se añade un fichero demo-06.md con la información del proyecto demo-06 
+
+Se añade un nuevo commit con el mensaje '[demo-06] Add initial project'
+
+```shell
+git add .
+git commit -m "[demo-06] Add initial project"
 ```
