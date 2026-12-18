@@ -605,11 +605,35 @@ Añadir this.#user.set(null) a clearState() y llamar a ese método cuando el log
 
 Subida a Git/GitHub con el commit '[demo-05] Use Express server for api routes - Fix issues with session restoration and guards (Codex suggestions)'
 
+## Child Routes y loadChildren
+
+En lugar de usar children en las rutas de navegación, se usa loadChildren para cargar los módulos de forma lazy. Esto permite que cada módulo tenga sus propias rutas y componentes, y que se carguen solo cuando el usuario navega a esa ruta.
+
+Subida a Git/GitHub con el commit '[demo-05] Use loadChildren for lazy loading of modules'
+
 ## Registro de usuario
 
+### Formulario inicial
 
-### Próximos pasos
+Los custom controls de Select y RadioButtons se actualizan para que admitan como lista de valores 
+- un array de datos maestros (objetos con label y value) 
+- un array de strings.
 
-- Obtener la sesión del usuario
-- Crear guard permisos de vistas
-- Mostrar permisos de usuario y logout
+Se reutiliza un formulario de registro de ejemplos anteriores. De momento los campos no coinciden con el formato de datos esperado por el API de DummyJSON, pero se puede usar para probar el flujo de registro de usuario.
+
+Subida a Git/GitHub con el commit '[demo-05] Add initial user registration form'
+
+### Backend y Servicios 
+
+En el server se añade el endpoint `[POST]/api/auth/register` ligado al controller `registerController`,
+
+En el controller NO se hace la llamada a DummyJSON para registrar el usuario, ya que DummyJSON no permite registrar usuarios. Las operaciones que simula en usuarios necesitan un acceso con token de administrador por lo que noi están pensadas para el flujo de registro de usuario. 
+
+El controller se limita a devolver un objeto con los datos del usuario recibido en el body de la request, simulando que se ha registrado correctamente.
+
+En auth-repo se añade el método registerUser() que hace la llamada al endpoint `[POST]/api/auth/register` del backend Express y retorna un observable con los datos del usuario registrado.
+
+En el submit del formulario de registro se llama a repo.registerUser(), No se pasa por  el store dado que el registro de usuario no implica un login automático y por tanto no actualiza las signals del store según el resultado de la operación. En lugar de ello redirige a la página de login. 
+
+Subida a Git/GitHub con el commit '[demo-05] Add user registration endpoint and service'
+
