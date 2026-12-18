@@ -6,10 +6,12 @@ import { AuthStore } from '../services/auth-store';
 import { ShowErrorPipe } from '../../../core/pipes/show-error-pipe';
 import { MenuOption } from '../../../core/types/menu.option';
 import { Menu } from '../../../core/design/menu/menu';
+import { LoginForm } from '../components/login-form/login-form';
+import { LoginMagic } from '../components/login-magic/login-magic';
 
 @Component({
   selector: 'alc-login-page',
-  imports: [RouterLink, Card, ShowErrorPipe, Menu],
+  imports: [RouterLink, Card, ShowErrorPipe, Menu, LoginForm, LoginMagic],
   template: `
     <hgroup>
       <h1>{{ title() }}</h1>
@@ -19,12 +21,10 @@ import { Menu } from '../../../core/design/menu/menu';
     <alc-card>
       @switch (type()) {
         @case ('email-password') {
-          <p>Aquí se muestra el formulario de login</p>
-          <!-- <alc-login-form /> -->
+          <alc-login-form />
         }
         @case('magic-link') {
-          <p>Aquí se muestra el formulario de login con magic link</p>
-          <!-- <alc-magic-link-form /> -->
+          <alc-login-magic />
         }
         @case ('off') {
           <p>¿Quieres cerrar sesión?</p>
@@ -36,7 +36,6 @@ import { Menu } from '../../../core/design/menu/menu';
       }
     </alc-card>
     <p>Si no tienes cuenta, <a [routerLink]="['/auth', 'register']">regístrate aquí</a>.</p>
-    <p>Usuario de prueba: <strong>emilys</strong> / Contraseña: <strong>emilyspass</strong></p>
   `,
   styleUrls: ['../../pages.css'],
   styles: `
