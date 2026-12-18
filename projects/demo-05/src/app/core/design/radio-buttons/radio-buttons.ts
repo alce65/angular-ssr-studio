@@ -2,6 +2,8 @@ import { TitleCasePipe } from '@angular/common';
 import { Component, input, model } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
 
+type SelectOption = string | { value: string; message: string };
+
 @Component({
   selector: 'alc-radio-buttons',
   imports: [TitleCasePipe],
@@ -9,22 +11,22 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
     <fieldset>
       <legend>{{ legend() }}</legend>
       @for (item of options(); track $index) {
-        <label [for]="'gender-' + item.value" class="form-control checkbox">
+        <label [for]="'gender-' + optionValue(item)" class="form-control checkbox">
           <input
             type="radio"
-            [id]="'gender-' + item.value"
-            [value]="item.value"
-            [checked]="value().value === item.value"
+            [id]="'gender-' + optionValue(item)"
+            [value]="optionValue(item)"
+            [checked]="optionValue(value()) === optionValue(item)"
             (change)="value.set(item)"
             (blur)="touched.set(true)"
           />
-          <span>{{ item.message | titlecase }}</span>
+          <span>{{ optionMessage(item) | titlecase }}</span>
         </label>
       }
     </fieldset>
     @if (invalid() && touched()) {
       <p class="error">
-          {{ errors()[0].message }}
+        {{ errors()[0].message }}
       </p>
     }
   `,
@@ -77,9 +79,7 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
     }
   `,
 })
-export class RadioButtons<
-  T extends { value: string; message: string },
-> implements FormValueControl<T> {
+export class RadioButtons<T extends SelectOption> implements FormValueControl<T> {
   readonly legend = input.required<string>();
   readonly options = input.required<T[]>();
 
@@ -87,4 +87,12 @@ export class RadioButtons<
   readonly touched = model.required<boolean>();
   readonly invalid = input.required<boolean>();
   readonly errors = input.required<readonly ValidationError[]>();
+
+  protected optionValue(option: SelectOption): string {
+    return typeof option === 'string' ? option : option.value;
+  }
+
+  protected optionMessage(option: SelectOption): string {
+    return typeof option === 'string' ? option : option.message;
+  }
 }

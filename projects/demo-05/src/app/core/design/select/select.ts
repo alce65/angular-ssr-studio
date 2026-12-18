@@ -1,6 +1,8 @@
 import { Component, input, model } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
 
+type SelectOption = string | { value: string; message: string };
+
 @Component({
   selector: 'alc-select',
   imports: [],
@@ -8,15 +10,18 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
     <label for="select" class="form-control" >
       <select
         id="select"
-        [value]="value().value"
         (change)="onSelectChange($event.target)"
+        [value]="optionValue(value())"
         (blur)="touched.set(true)"
         [class.is-valid]="!invalid()"
       >
-        <option [value]=""></option>
+        <option value=""></option>
         @for (option of options(); track $index) {
-          <option [value]="option.value">{{ option.message }}</option>
+          <option [value]="optionValue(option)">
+            {{ optionMessage(option) }}
+          </option>
         }
+
       </select>
       <span>{{ label() }}</span>
     </label>
@@ -73,9 +78,8 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
     }
   `,
 })
-export class Select <T extends { value: string; message: string }> 
-  implements FormValueControl<T> {
-
+export class Select<
+  T extends SelectOption> implements FormValueControl<T> {
   readonly label = input.required<string>();
   readonly options = input.required<T[]>();
 
@@ -84,11 +88,20 @@ export class Select <T extends { value: string; message: string }>
   readonly invalid = input.required<boolean>();
   readonly errors = input.required<readonly ValidationError[]>();
 
-  // readonly fieldState = input.required<FieldState<T>>();
+  protected optionValue(option: SelectOption): string {
+    return typeof option === 'string' ? option : option.value;
+  }
+
+  protected optionMessage(option: SelectOption): string {
+    return typeof option === 'string' ? option : option.message;
+  }
 
   protected onSelectChange(target: EventTarget | null) {
     const index = (target as HTMLSelectElement).selectedIndex;
-    this.value.set(this.options()[index - 1] || { value: '', message: '' });
-    console.log('Value', this.value());
+    const emptyValue = typeof this.value() === 'string'
+      ? ''
+      : { value: '', message: '' };
+
+    this.value.set(this.options()[index - 1] ?? emptyValue);
   }
 }
