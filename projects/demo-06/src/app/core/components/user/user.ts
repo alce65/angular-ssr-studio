@@ -46,7 +46,7 @@ import { AuthStore } from '../../../features/auth/services/auth-store';
             </a>
           </div>
         } @else {
-          <a [routerLink]="['/auth', 'login', 'on']" id="menu-icon" ngMenuItem [value]="'login'">
+          <a [routerLink]="['/auth', 'login']" id="menu-icon" ngMenuItem [value]="'login'">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 640 640"

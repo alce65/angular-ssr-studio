@@ -5,7 +5,7 @@ import { environment } from '../../../../environments/environment';
 export const authRoutes: Routes = [
   {
     path: 'login',
-    redirectTo: 'login/on',
+    redirectTo: 'login/email-password',
     pathMatch: 'full',
   },
   {
