@@ -122,9 +122,8 @@ export class LoginForm {
       console.error('[LoginForm] - Formulario inválido');
       return;
     }
-    const request = { ...this.loginFieldTree().value() };
+    const request: LoginRequest = { ...this.loginFieldTree().value() };
     console.log('[LoginForm] - request:', request);
-
     this.#authStore.loginState(request);
   }
 
