@@ -4,12 +4,12 @@ export interface UserState {
   email: string;
   accessToken: string;
   refreshToken: string;
-  // firstName?: string;
-  // lastName?: string;
-  // gender?: string;
+  firstName?: string;
+  lastName?: string;
+  gender?: string;
   // image?: string;
-  // role?: string;
-  loginDate?: Date;
+  role?: string;
+  signDate?: Date;
   rememberMe?: boolean;
 }
 

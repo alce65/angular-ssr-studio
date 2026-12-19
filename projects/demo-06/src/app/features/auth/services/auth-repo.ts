@@ -14,6 +14,9 @@ import {
   LoginAPIResponse,
   LoginResponse,
   RegisterAPIRequest,
+  RegisterAPIResponse,
+  RegisterRequest,
+  RegisterResponse,
 } from '../types/auth';
 
 @Service()
@@ -51,31 +54,7 @@ export class AuthRepo {
   // login (signIn) usando credenciales
   login(credentials: LoginAPIRequest): Observable<LoginResponse> {
     return from(this.#supabase.auth.signInWithPassword(credentials)).pipe(
-      map((response: LoginAPIResponse) => {
-        let result: LoginResponse;
-        if (response.error) {
-          console.error('[AuthRepo.login()] - error:', response.error);
-          result = {
-            error: new Error('Error en el Login: ' + response.error.message, {
-              cause: response.error,
-            }),
-          };
-        } else {
-          console.log('[AuthRepo.login()] - response:', response);
-          result = {
-            error: null,
-            info: {
-              accessToken: response.data.session?.access_token ?? null,
-              refreshToken: response.data.session?.refresh_token ?? null,
-              id: response.data.user?.id ?? '',
-              email: response.data.user?.email ?? '',
-              loginDate: new Date(response.data.user?.last_sign_in_at || ''),
-            },
-          };
-        }
-        console.log('AuthRepo.login() - result:', result);
-        return result;
-      }),
+      map((response) => this.#getResponseInfo(response, 'login') as LoginResponse),
     );
   }
 
@@ -84,9 +63,65 @@ export class AuthRepo {
     return this.#supabase.auth.signOut();
   }
 
+  #getResponseInfo = (response: LoginAPIResponse | RegisterAPIResponse, mapFrom = 'login') => {
+    let finalResponse: LoginResponse | RegisterResponse;
+    if (response.error) {
+      console.error(`[AuthRepo.${mapFrom}()] - error:`, response.error);
+      finalResponse = {
+        error: new Error(`Error en el ${mapFrom}: ${response.error.message}`, {
+          cause: response.error,
+        }),
+      };
+    } else {
+      console.log(`[AuthRepo.${mapFrom}()] - response:`, response);
+
+      if (!response.data.session) {
+        // Proceso de registro sin sesión
+        // e.g. está habilitada la necesidad de verificar el correo electrónico antes de iniciar sesión
+        console.warn(`[AuthRepo.${mapFrom}()] - No session data available in response.`);
+        return {
+          error: null,
+          info: {},
+        };
+      }
+
+      finalResponse = {
+        error: null,
+        info: {
+          accessToken: response.data.session?.access_token ?? '',
+          refreshToken: response.data.session?.refresh_token ?? '',
+          id: response.data.user?.id ?? '',
+          email: response.data.user?.email ?? '',
+          firstName: response.data.user?.user_metadata?.['first_name'] ?? '',
+          lastName: response.data.user?.user_metadata?.['surname'] ?? '',
+          gender: response.data.user?.user_metadata?.['gender'] ?? '',
+          // image: response.data.user?.user_metadata?.['image'] ?? '',
+          // role: response.data.user?.user_metadata?.['role'] ?? 'user',
+          signDate: new Date(response.data.user?.last_sign_in_at || ''),
+        },
+      };
+    }
+    console.log(`[AuthRepo.${mapFrom}()] - finalResponse:`, finalResponse);
+    return finalResponse;
+  };
+
   // register (signUp) usando credenciales
-  register(credentials: RegisterAPIRequest) {
-    return this.#supabase.auth.signUp(credentials);
+  register(credentials: RegisterRequest) {
+    const data: RegisterAPIRequest = {
+      email: credentials.email,
+      password: credentials.password,
+      options: {
+        data: {
+          username: credentials.username,
+          first_name: credentials.firstName,
+          surname: credentials.surname,
+          gender: credentials.gender,
+        },
+      },
+    };
+    return from(this.#supabase.auth.signUp(data)).pipe(
+      map((response) => this.#getResponseInfo(response, 'register') as RegisterResponse),
+    );
   }
 
   updateProfile(profile: Profile) {

@@ -1,4 +1,9 @@
-import { AuthTokenResponsePassword, SignInWithPasswordCredentials } from "@supabase/supabase-js";
+import {
+  AuthResponse,
+  AuthTokenResponsePassword,
+  SignInWithPasswordCredentials,
+  SignUpWithPasswordCredentials,
+} from '@supabase/supabase-js';
 
 /**
  * Login (SignIn) Types
@@ -15,7 +20,7 @@ export interface LoginRequest {
 export type LoginAPIRequest = SignInWithPasswordCredentials;
 
 // Interface de la respuesta al login desde la API (supabase)
-export type LoginAPIResponse  = AuthTokenResponsePassword
+export type LoginAPIResponse = AuthTokenResponsePassword;
 
 // Interface de la respuesta del login construida en nuestra App
 export interface LoginResponse {
@@ -25,24 +30,35 @@ export interface LoginResponse {
     refreshToken: string;
     id: string;
     email: string;
-    loginDate: Date;
+    firstName?: string;
+    lastName?: string;
+    gender?: string;
+    // image?: string;
+    role?: string;
+    signDate: Date;
   };
 }
-
 
 /**
  * Registeer (SignUp) Types
  */
 
-// Interface de la respuesta del login construida en nuestra App
+// Interface de la respuesta del register construida en nuestra App
 export interface RegisterRequest {
   email: string;
   password: string;
+  username: string;
+  firstName: string;
+  surname: string;
+  gender: string;
+  rememberMe: boolean;
+  isOk: boolean;
 }
 
 // Interface de los datos enviados a la API para registrar al usuario
-export type RegisterAPIRequest = SignInWithPasswordCredentials
+export type RegisterAPIRequest = SignUpWithPasswordCredentials;
 
-// export interface RegisterResponse {}
+// Interface de la respuesta al registro desde la API (supabase)
+export type RegisterAPIResponse = AuthResponse;
 
-// export interface RegisterAPIResponse
+export type RegisterResponse = LoginResponse;
