@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { AuthStore } from '../services/auth-store';
-// import { TabsProfile } from '../components/tabs-profile/tabs-profile';
+import { Tab01Basic } from '../components/tab-01-basic/tab-01-basic';
+import { Card } from '../../../core/design/card/card';
 
 @Component({
-  imports: [],
+  imports: [Tab01Basic, Card],
   selector: 'alc-profile-page',
   styleUrls: ['../../pages.css'],
   styles: `
@@ -17,7 +18,9 @@ import { AuthStore } from '../services/auth-store';
       <h1>{{ title() }}</h1>
       <p>{{ subTittle() }}</p>
     </hgroup>
-    <!-- <alc-tabs-profile [user]="user()" /> -->
+    <alc-card>
+      <alc-tab-01-basic />
+    </alc-card>
   `,
 })
 export default class ProfilePage {
@@ -25,5 +28,7 @@ export default class ProfilePage {
   protected readonly title = signal(environment.title);
   protected readonly subTittle = signal('Perfil de ' + this.#authService.userState()?.username);
 
-  // protected readonly user = this.#authService.user;
+  constructor() {
+    this.#authService.getMeInfo();
+  }
 }

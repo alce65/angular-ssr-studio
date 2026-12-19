@@ -61,6 +61,7 @@ export class AuthStore {
         refreshToken: refreshToken,
         id: parsedCredentials?.user?.id ?? '',
         email: parsedCredentials?.user?.email ?? '',
+        username: parsedCredentials?.user?.user_metadata?.['username'] ?? '',
         firstName: parsedCredentials?.user?.user_metadata?.['first_name'] ?? '',
         lastName: parsedCredentials?.user?.user_metadata?.['surname'] ?? '',
         gender: parsedCredentials?.user?.user_metadata?.['gender'] ?? '',
@@ -146,7 +147,7 @@ export class AuthStore {
 
     const userState: UserState = {
       id: response.info?.id.toString() ?? '',
-      username: response.info?.email.slice(0, response.info?.email.indexOf('@')) ?? '',
+      username: response.info?.username ?? '',
       email: response.info?.email ?? '',
       accessToken: response.info?.accessToken ?? '',
       refreshToken: response.info?.refreshToken ?? '',
@@ -229,25 +230,45 @@ export class AuthStore {
       });
   }
 
-  // getMeInfo() {
-  //   return this.#repo
-  //     .getMeInfo()
-  //     .pipe(takeUntilDestroyed(this.#destroyRef))
-  //     .subscribe({
-  //       next: (user) => {
-  //         console.log('User info from API:', user);
-  //         this.#user.set(user);
-  //         this.#error.set(null);
-  //         this.#isLoading.set(false);
-  //       },
-  //       error: (error) => {
-  //         console.error('Error fetching user info:', error);
-  //         this.#user.set(null);
-  //         this.#error.set(error);
-  //         this.#isLoading.set(false);
-  //         this.#userState.set(null);
-  //         this.#router.navigate(['/auth', 'login']);
-  //       },
-  //     });
-  // }
+  getMeInfo() {
+    this.#repo
+      .getUser()
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (user) => {
+          if (user) {
+            console.log('[AuthStore] User info from API:', user);
+            this.#userState.update((current) => ({
+              ...current as UserState,
+              username: user.user_metadata?.['username'] ?? '',
+              email: user.email ?? '',
+              firstName: user.user_metadata?.['first_name'] ?? '',
+              lastName: user.user_metadata?.['surname'] ?? '',
+              gender: user.user_metadata?.['gender'] ?? '',
+              role: user.user_metadata?.['role'] ?? 'user',
+            }));
+            this.#error.set(null);
+            this.#isLoading.set(false);
+          } else {
+            console.warn('[AuthStore] No user info returned from API.');
+            this.clearState();
+          }
+        },
+      });
+
+    // const userId = this.#userState()?.id;
+    // this.#repo
+    //   .profile(userId ?? '')
+    //   .then((response) => {
+    //     if (response.error) {
+    //       console.error('[AuthStore] Error fetching user profile:', response.error);
+    //       this.clearState();
+    //       this.#router.navigate(['/auth', 'login']);
+    //       return;
+    //     }
+    //     console.log('[AuthStore] User profile info from API:', response.data);
+    //   })
+  
+  }
+
 }

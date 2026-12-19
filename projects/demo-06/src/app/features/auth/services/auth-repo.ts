@@ -26,19 +26,24 @@ export class AuthRepo {
     environment.supabasePublishableKey,
   );
 
-  async getUser(): Promise<User | null> {
-    const { data, error } = await this.#supabase.auth.getUser();
-    if (error) {
-      return null;
-    }
-    return data.user;
+  getUser(): Observable<User | null> {
+    return from(this.#supabase.auth.getUser()).pipe(
+      map((response) => {
+        if (response.error) {
+          console.error('[AuthRepo.getUser()] - error:', response.error);
+          return null;
+        }
+        return response.data.user;
+      }),
+    );
   }
 
-  profile(user: User) {
+
+  profile(id: User['id']) {
     return this.#supabase
       .from('profiles')
       .select(`username, website, avatar_url`)
-      .eq('id', user.id)
+      .eq('id',  id)
       .single();
   }
 
@@ -92,6 +97,7 @@ export class AuthRepo {
           refreshToken: response.data.session?.refresh_token ?? '',
           id: response.data.user?.id ?? '',
           email: response.data.user?.email ?? '',
+          username: response.data.user?.user_metadata?.['username'] ?? '',
           firstName: response.data.user?.user_metadata?.['first_name'] ?? '',
           lastName: response.data.user?.user_metadata?.['surname'] ?? '',
           gender: response.data.user?.user_metadata?.['gender'] ?? '',
