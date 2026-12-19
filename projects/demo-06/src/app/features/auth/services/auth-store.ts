@@ -6,6 +6,7 @@ import { AuthRepo } from './auth-repo';
 import type { LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } from '../types/auth';
 // import { SessionUser, UserFromAPI, UserState } from '../types/user';
 import { UserState } from '../types/user';
+import { environment } from '../../../../environments/environment';
 // import { HttpResourceRef } from '@angular/common/http';
 // import { catchError, finalize, map, Observable, of, share } from 'rxjs';
 
@@ -38,7 +39,7 @@ export class AuthStore {
   }
 
   verifyUser() {
-    const storageKey = 'sb-nyelwuirovgcjaqacmwf-auth-token';
+    const storageKey = environment.supabaseLocalStorageKey;
     const credentials = localStorage.getItem(storageKey);
     if (!credentials) {
       console.log('[AuthStore] No credentials found in localStorage.');
@@ -197,32 +198,36 @@ export class AuthStore {
       });
   }
 
-  // clearState() {
-  //   this.#userState.set(null);
-  //   this.#isLoading.set(false);
-  //   this.#error.set(null);
-  //   this.#user.set(null);
-  // }
-
-  logout() {
-    console.log('[AuthStore] Logging out... not implemented yet.');
+  clearState() {
+    this.#userState.set(null);
+    this.#isLoading.set(false);
+    this.#error.set(null);
+    // this.#user.set(null);
   }
 
-  // logout() {
-  //   this.#repo
-  //     .logout()
-  //     .pipe(takeUntilDestroyed(this.#destroyRef))
-  //     .subscribe((response) => {
-  //       if (response.error) {
-  //         console.error('[AuthStore] Logout error:', response.error);
-  //         this.#error.set(response.error);
-  //         return;
-  //       }
-  //       console.log('[AuthStore] Logout response:', response);
-  //       this.clearState();
-  //       this.#router.navigate(['/home']);
-  //     });
-  // }
+  logout() {
+    const credentials = localStorage.getItem(environment.supabaseLocalStorageKey);
+    const hasRememberMe = this.#userState()?.rememberMe ?? false;
+    console.log('[AuthStore] Logging out... . RememberMe', this.#userState()?.rememberMe);
+
+    this.#repo
+      .logout()
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe((response) => {
+        if (response.error) {
+          console.error('[AuthStore] Logout error:', response.error);
+          this.#error.set(response.error);
+          return;
+        }
+
+        if (hasRememberMe) {
+          localStorage.setItem(environment.supabaseLocalStorageKey, credentials ?? '');
+        }
+        console.log('[AuthStore] Logout response:', response);
+        this.clearState();
+        this.#router.navigate(['/home']);
+      });
+  }
 
   // getMeInfo() {
   //   return this.#repo

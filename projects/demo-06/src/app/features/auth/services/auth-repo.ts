@@ -60,7 +60,7 @@ export class AuthRepo {
 
   // logout(signOut)
   logout() {
-    return this.#supabase.auth.signOut();
+    return from(this.#supabase.auth.signOut());
   }
 
   #getResponseInfo = (response: LoginAPIResponse | RegisterAPIResponse, mapFrom = 'login') => {

@@ -8,10 +8,11 @@ import { MenuOption } from '../../../core/types/menu.option';
 import { Menu } from '../../../core/design/menu/menu';
 import { LoginForm } from '../components/login-form/login-form';
 import { LoginMagic } from '../components/login-magic/login-magic';
+import { Logout } from '../components/logout/logout';
 
 @Component({
   selector: 'alc-login-page',
-  imports: [RouterLink, Card, ShowErrorPipe, Menu, LoginForm, LoginMagic],
+  imports: [RouterLink, Card, ShowErrorPipe, Menu, LoginForm, LoginMagic, Logout],
   template: `
     <hgroup>
       <h1>{{ title() }}</h1>
@@ -27,8 +28,7 @@ import { LoginMagic } from '../components/login-magic/login-magic';
           <alc-login-magic />
         }
         @case ('off') {
-          <p>¿Quieres cerrar sesión?</p>
-          <!-- <button (click)="authStore.logout()">Cerrar sesión</button> -->
+          <alc-logout />
         }
       }
       @if (authStore.error()) {
