@@ -1,22 +1,20 @@
-import { Service, signal } from '@angular/core';
-// import { afterNextRender, DestroyRef, effect, inject } from '@angular/core';
-// import { Router } from '@angular/router';
-// import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-// import { AuthRepo } from './auth-repo';
-// import type { LoginRequest, LoginResponse } from '../types/auth';
-// import { HttpResourceRef } from '@angular/common/http';
+import { inject, Service, signal, DestroyRef} from '@angular/core';
+// import { afterNextRender, effect } from '@angular/core';
+import { Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AuthRepo } from './auth-repo';
+import type { LoginRequest } from '../types/auth';
 // import { SessionUser, UserFromAPI, UserState } from '../types/user';
+import { UserState } from '../types/user';
+// import { HttpResourceRef } from '@angular/common/http';
 // import { catchError, finalize, map, Observable, of, share } from 'rxjs';
 
-interface UserState {
-  username: string;
-}
 
 @Service()
 export class AuthStore {
-  // readonly #repo = inject(AuthRepo);
-  // readonly #router = inject(Router);
-  // readonly #destroyRef = inject(DestroyRef);
+  readonly #repo = inject(AuthRepo);
+  readonly #router = inject(Router);
+  readonly #destroyRef = inject(DestroyRef);
 
   // #sessionRequest$: Observable<UserState | null> | undefined;
 
@@ -86,48 +84,49 @@ export class AuthStore {
   //     return this.#sessionRequest$;
   // }
 
-  // loginState(data: LoginRequest): void {
-  //   this.#isLoading.set(true);
-  //   this.#repo
-  //     .login(data)
-  //     .pipe(takeUntilDestroyed(this.#destroyRef))
-  //     .subscribe({
-  //       next: (loginResponse: LoginResponse) => {
-  //         if (loginResponse.error) {
-  //           const error = new Error('Error en el Login', {
-  //             cause: loginResponse.error,
-  //           });
-  //           console.error('[AuthStore] Error during login:', error);
-  //           this.#userState.set(null);
-  //           this.#error.set(error);
-  //           this.#isLoading.set(false);
-  //           this.#router.navigate(['/auth', 'login']);
-  //           return;
-  //         }
+  loginState(data: LoginRequest): void {
+    this.#isLoading.set(true);
+    this.#repo
+      .login(data)
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (loginResponse ) => {
+          if (loginResponse.error) {
+            const error = loginResponse.error;
+            console.error('[AuthStore] Error during login:', error);
+            this.#userState.set(null);
+            this.#error.set(error);
+            this.#isLoading.set(false);
+            this.#router.navigate(['/auth', 'login']);
+            return;
+          }
 
-  //         const userState: UserState = {
-  //           id: loginResponse.info?.id.toString() ?? '',
-  //           username: loginResponse.info?.username ?? '',
-  //           email: loginResponse.info?.email ?? '',
-  //           firstName: loginResponse.info?.firstName ?? '',
-  //           lastName: loginResponse.info?.lastName ?? '',
-  //           gender: loginResponse.info?.gender ?? '',
-  //           image: loginResponse.info?.image ?? '',
-  //           role: loginResponse.info?.role ?? 'user',
-  //           loginDate: loginResponse.info?.loginDate ?? new Date(),
-  //           rememberMe: loginResponse.info?.rememberMe ?? false,
-  //         };
+          const userState: UserState = {
+            id: loginResponse.info?.id.toString() ?? '',
+            username: loginResponse.info?.email.slice(0, loginResponse.info?.email.indexOf('@')) ?? '',
+            email: loginResponse.info?.email ?? '',
+            accessToken: loginResponse.info?.accessToken ?? '',
+            refreshToken: loginResponse.info?.refreshToken ?? '',
+            // firstName: loginResponse.info?.firstName ?? '',
+            // lastName: loginResponse.info?.lastName ?? '',
+            // gender: loginResponse.info?.gender ?? '',
+            // image: loginResponse.info?.image ?? '',
+            // role: loginResponse.info?.role ?? 'user',
+            loginDate: loginResponse.info?.loginDate ?? new Date(),
+            rememberMe: data.rememberMe ?? false,
+          };
 
-  //         this.#error.set(null);
-  //         this.#userState.set(userState);
-  //         this.#isLoading.set(false);
-  //         this.#router.navigate(['/home']);
-  //       },
-  //       // error: (error: HttpErrorResponse) => {
-  //       //   console.error('Error during login:', error);
-  //       // },
-  //     });
-  // }
+          this.#error.set(null);
+          this.#userState.set(userState);
+          this.#isLoading.set(false);
+          console.log('[AuthStore] Login successful, userState:', this.userState());
+          this.#router.navigate(['/home']);
+        },
+        // error: (error: HttpErrorResponse) => {
+        //   console.error('Error during login:', error);
+        // },
+      });
+  }
 
   // loginResource(data: LoginRequest) {
   //   this.#resource.set(this.#repo.loginResource(data));

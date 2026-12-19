@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   email,
   form,
@@ -10,15 +10,16 @@ import {
 } from '@angular/forms/signals';
 import { Toolbar, ToolbarWidget } from '@angular/aria/toolbar';
 import { Input } from '../../../../core/design/input/input';
-// import { CheckBox } from '../../../../core/design/checkbox/checkbox';
+
 import { AuthStore } from '../../services/auth-store';
 import { LoginRequest } from '../../types/auth';
+import { CheckBox } from '../../../../core/design/checkbox/checkbox';
 
 type LoginModel = LoginRequest;
 
 @Component({
   selector: 'alc-login-form',
-  imports: [FormRoot, FormField, Input, Toolbar, ToolbarWidget],
+  imports: [FormRoot, FormField, Input, CheckBox, Toolbar, ToolbarWidget],
   template: `
     <form [formRoot]="loginFieldTree">
       <alc-input label="Email" type="email" [formField]="loginFieldTree.email" />
@@ -28,7 +29,7 @@ type LoginModel = LoginRequest;
         [eyeIcon]="true"
         [formField]="loginFieldTree.password"
       />
-      <!-- <alc-check-box label="Remember me" [formField]="loginFieldTree.rememberMe" /> -->
+      <alc-check-box label="Remember me" [formField]="loginFieldTree.rememberMe" />
       <div class="buttons" ngToolbar>
         <button
           type="submit"
@@ -49,6 +50,11 @@ type LoginModel = LoginRequest;
         </button>
       </div>
     </form>
+    <p>
+      Usuario de prueba: <span>weyic95010@gogoanim.com</span>
+      <br />
+      Contraseña: 123456
+    </p>
   `,
   styleUrls: ['../forms.css'],
   styles: `
@@ -76,6 +82,11 @@ type LoginModel = LoginRequest;
         cursor: not-allowed;
       }
     }
+    p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
   `,
 })
 export class LoginForm {
@@ -84,7 +95,7 @@ export class LoginForm {
   readonly #loginModelInitialState: LoginModel = {
     email: '',
     password: '',
-    // rememberMe: false,
+    rememberMe: false,
   };
 
   // Signal representing the form model
@@ -106,27 +117,25 @@ export class LoginForm {
     },
   });
 
-  // eslint-disable-next-line no-unused-private-class-members
   async #login(): Promise<void> {
     if (this.loginFieldTree().invalid()) {
-      console.error('LoginFormSignals.login() - Formulario inválido');
+      console.error('[LoginForm] - Formulario inválido');
       return;
     }
     const request = { ...this.loginFieldTree().value() };
-    console.log('LoginFormSignals.login() - request:', request);
+    console.log('[LoginForm] - request:', request);
 
-    // this.#authStore.loginState(request);
+    this.#authStore.loginState(request);
   }
 
   protected resetLogin() {
     this.loginFieldTree().reset(this.#loginModelInitialState);
-    // this.#authStore.clearState();
   }
 
-  protected readonly loginEnd = () => {
-    effect(() => {
-      console.log('response:', this.#authStore.userState());
-      this.loginFieldTree().reset(this.#loginModelInitialState);
-    });
-  };
+  // protected readonly loginEnd = () => {
+  //   effect(() => {
+  //     console.log('Loging end response:', this.#authStore.userState());
+  //     this.loginFieldTree().reset(this.#loginModelInitialState);
+  //   });
+  // };
 }
