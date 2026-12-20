@@ -28,6 +28,7 @@ export interface ProAPIfileDTO {
   surname: string
   gender: string
   website?: string
+  remember_me: boolean
   avatar_url?: string
   updated_at?: Date
 }

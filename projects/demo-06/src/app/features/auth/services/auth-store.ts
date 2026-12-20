@@ -7,7 +7,7 @@ import type { LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } f
 // import { SessionUser, UserFromAPI, UserState } from '../types/user';
 import { UserState } from '../types/user';
 import { environment } from '../../../../environments/environment';
-import { finalize } from 'rxjs';
+import { finalize, map, Observable, of, switchMap } from 'rxjs';
 import { ProfileDTO } from '../types/profile';
 import { UserResponse } from '@supabase/supabase-js';
 // import { HttpResourceRef } from '@angular/common/http';
@@ -70,14 +70,14 @@ export class AuthStore {
         firstName: parsedCredentials?.user?.user_metadata?.['first_name'] ?? '',
         lastName: parsedCredentials?.user?.user_metadata?.['surname'] ?? '',
         gender: parsedCredentials?.user?.user_metadata?.['gender'] ?? '',
+        role: parsedCredentials?.user?.user_metadata?.['role'] ?? 'user',
+        avatar: parsedCredentials?.user?.user_metadata?.['avatar_url'] ?? '',
+        rememberMe: parsedCredentials?.user?.user_metadata?.['remember_me'] ?? false,
         signDate: new Date(parsedCredentials?.user?.last_sign_in_at || ''),
       },
     };
-    const data: LoginRequest = {
-      rememberMe: true,
-    } as unknown as LoginRequest;
 
-    this.#updateState('login', loginResponse, data);
+    this.#updateState('login', loginResponse);
   }
 
   // verifyUser(): Observable<UserState | null> {
@@ -129,7 +129,6 @@ export class AuthStore {
   #updateState(
     after = 'login',
     response: LoginResponse | RegisterResponse,
-    data: LoginRequest | RegisterRequest,
   ): void {
     if (response.error) {
       const error = response.error;
@@ -159,9 +158,9 @@ export class AuthStore {
       firstName: response.info?.firstName ?? '',
       lastName: response.info?.lastName ?? '',
       gender: response.info?.gender ?? '',
-      // image: response.info?.image ?? '',
+      avatar: response.info?.avatar ?? '',
       role: response.info?.role ?? 'user',
-      rememberMe: data.rememberMe ?? false,
+      rememberMe: response.info?.rememberMe ?? false,
       signDate: response.info?.signDate ?? new Date(),
     };
 
@@ -178,7 +177,7 @@ export class AuthStore {
       .login(data)
       .pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: (loginResponse) => this.#updateState('login', loginResponse, data),
+        next: (loginResponse) => this.#updateState('login', loginResponse),
         // error: (error: HttpErrorResponse) => {
         //   console.error('[AuthStore] Error during login:', error);
         //   this.#userState.set(null);
@@ -240,7 +239,7 @@ export class AuthStore {
       .register(data)
       .pipe(takeUntilDestroyed(this.#destroyRef))
       .subscribe({
-        next: (registerResponse) => this.#updateState('register', registerResponse, data),
+        next: (registerResponse) => this.#updateState('register', registerResponse),
         // error: (error) => {
         //   console.error('[AuthStore] Error during registration:', error);
         //   this.#userState.set(null);
@@ -257,7 +256,7 @@ export class AuthStore {
     // this.#user.set(null);
   }
 
-  logout() {
+  logout(isFull = false) {
     const credentials = localStorage.getItem(environment.supabaseLocalStorageKey);
     const hasRememberMe = this.#userState()?.rememberMe ?? false;
     console.log('[AuthStore] Logging out... . RememberMe', this.#userState()?.rememberMe);
@@ -272,7 +271,7 @@ export class AuthStore {
           return;
         }
 
-        if (hasRememberMe) {
+        if (hasRememberMe && !isFull) {
           localStorage.setItem(environment.supabaseLocalStorageKey, credentials ?? '');
         }
         console.log('[AuthStore] Logout response:', response);
@@ -321,11 +320,19 @@ export class AuthStore {
     //   })
   }
 
-  updateProfile(data: ProfileDTO): void {
+  updateProfile(data: ProfileDTO & { file?: File }): void {
     this.#isLoading.set(true);
-    this.#repo
-      .updateUser(data)
-      .pipe(takeUntilDestroyed(this.#destroyRef))
+    this.#uploadAvatar(data.file)
+      .pipe(
+        switchMap((avatarUrl) => {
+          const updatedProfileData: ProfileDTO = {
+            ...data,
+            avatarUrl: avatarUrl ?? data.avatarUrl,
+          };
+          return this.#repo.updateUser(updatedProfileData);
+        }),
+        takeUntilDestroyed(this.#destroyRef),
+      )
       .subscribe({
         next: (response: UserResponse) => {
           if (response.error) {
@@ -334,29 +341,55 @@ export class AuthStore {
             this.#isLoading.set(false);
             return;
           }
-          console.log('[AuthStore] Profile update successful, response:', response);
+          const userMetadata = response.data?.user.user_metadata || {};
+          console.log('[AuthStore] Profile update successful, response:', userMetadata);
           // Actualizar el estado del usuario con la nueva información del perfil
           this.#userState.update((current) => ({
             ...(current as UserState),
-            username: data.username,
-            firstName: data.firstName,
-            lastName: data.surname,
-            gender: data.gender,
-            rememberMe: data.rememberMe,
+            username: userMetadata['username'] ?? current?.username,
+            firstName: userMetadata['first_name'] ?? current?.firstName,
+            lastName: userMetadata['surname'] ?? current?.lastName,
+            gender: userMetadata['gender'] ?? current?.gender,
+            avatar:userMetadata['avatar_url'] ?? current?.avatar,
+            rememberMe: userMetadata['remember_me'] ?? current?.rememberMe,
           }));
           this.#error.set(null);
           this.#isLoading.set(false);
-          this.#repo.refreshSession(this.#userState()?.refreshToken ?? '').subscribe(
-            (response) => {
-              if (response.error) {
-                console.error('[AuthStore] Error refreshing session after profile update:', response.error);
-                this.#error.set(response.error);
-                return;
-              }
-              console.log('[AuthStore] Session refreshed successfully after profile update:', response);
+          this.#router.navigate(['/auth', 'profile']);
+          this.#repo.refreshSession(this.#userState()?.refreshToken ?? '').subscribe((response) => {
+            if (response.error) {
+              console.error(
+                '[AuthStore] Error refreshing session after profile update:',
+                response.error,
+              );
+              this.#error.set(response.error);
+              return;
             }
-          );
+            console.log(
+              '[AuthStore] Session refreshed successfully after profile update:',
+              response,
+            );
+          });
         },
       });
+  }
+
+  #uploadAvatar(file: File | undefined): Observable<string | null> {
+    if (!file) {
+      console.warn('[AuthStore] No file provided for avatar upload.');
+      return of(null);
+    }
+    const userId = this.#userState()?.id;
+    return this.#repo.uploadAvatar(`${userId}/${file.name}`, file).pipe(
+      map((response) => {
+        if (response.error) {
+          console.error('[AuthStore] Error uploading avatar:', response.error);
+          this.#error.set(response.error);
+          return null;
+        }
+        console.log('[AuthStore] Avatar uploaded successfully, response:', response);
+        return response.url;
+      }),
+    );
   }
 }

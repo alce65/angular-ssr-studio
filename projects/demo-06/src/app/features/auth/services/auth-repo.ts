@@ -9,12 +9,14 @@ import {
   AuthOtpResponse,
   AuthResponse,
   AuthTokenResponsePassword,
+  UserResponse,
 } from '@supabase/supabase-js';
 import { ProAPIfileDTO, ProfileDTO } from '../types/profile';
-import { from, map, Observable } from 'rxjs';
+import { from, map, Observable, switchMap } from 'rxjs';
 import {
   LoginAPIRequest,
   LoginAPIResponse,
+  LoginRequest,
   LoginResponse,
   RegisterAPIRequest,
   RegisterAPIResponse,
@@ -67,8 +69,46 @@ export class AuthRepo {
   }
 
   // login (signIn) usando credenciales
-  login(credentials: LoginAPIRequest): Observable<LoginResponse> {
-    return from(this.#supabase.auth.signInWithPassword(credentials)).pipe(
+  login(credentials: LoginRequest): Observable<LoginResponse> {
+    const {
+      rememberMe,
+      ...apiCredentials
+    }: LoginAPIRequest & {
+      rememberMe: boolean;
+    } = credentials;
+    return from(this.#supabase.auth.signInWithPassword(apiCredentials)).pipe(
+
+      // El switchMap() esperará a que termine el update() antes de pasar la respuesta original del login al map().
+      switchMap(async (response) => {
+        if (response.error) {
+          console.error('[AuthRepo.login()] - error:', response.error);
+          return response;
+        }
+        // const { error } = await this.#supabase
+        //   .from('profiles')
+        //   .update({
+        //     remember_me: rememberMe,
+        //   })
+        //   // .select(`username, website, avatar_url`)
+        //   .eq('id', response.data.user?.id)
+        //   .single();
+
+        const newResponse: UserResponse = await this.#supabase.auth.updateUser({
+          data: {
+            remember_me: rememberMe,
+          },
+        });
+
+
+        if (newResponse.error) {
+          console.error('[AuthRepo.login()] - error updating remember_me:', newResponse.error);
+        } else {
+          console.log('[AuthRepo.login()] - remember_me updated successfully:', newResponse.data);
+          response.data.user.user_metadata = newResponse.data.user.user_metadata;
+        }
+
+        return response;
+      }),
       map(
         (response: AuthTokenResponsePassword) =>
           this.#getResponseInfo(response, 'login') as LoginResponse,
@@ -114,8 +154,9 @@ export class AuthRepo {
           firstName: response.data.user?.user_metadata?.['first_name'] ?? '',
           lastName: response.data.user?.user_metadata?.['surname'] ?? '',
           gender: response.data.user?.user_metadata?.['gender'] ?? '',
-          // image: response.data.user?.user_metadata?.['image'] ?? '',
-          // role: response.data.user?.user_metadata?.['role'] ?? 'user',
+          avatar: response.data.user?.user_metadata?.['avatar_url'] ?? '',
+          rememberMe: response.data.user?.user_metadata?.['remember_me'] ?? false,
+          role: response.data.user?.user_metadata?.['role'] ?? 'user',
           signDate: new Date(response.data.user?.last_sign_in_at || ''),
         },
       };
@@ -135,6 +176,8 @@ export class AuthRepo {
           first_name: credentials.firstName,
           surname: credentials.surname,
           gender: credentials.gender,
+          remember_me: credentials.rememberMe,
+          role: 'user', // Asignar un rol predeterminado, por ejemplo, 'user'
         },
       },
     };
@@ -151,6 +194,7 @@ export class AuthRepo {
       surname: profile.surname,
       gender: profile.gender,
       website: profile.website,
+      remember_me: profile.rememberMe,
       avatar_url: profile.avatarUrl,
       updated_at: new Date(),
     };
@@ -166,6 +210,29 @@ export class AuthRepo {
   }
 
   uploadAvatar(filePath: string, file: File) {
-    return this.#supabase.storage.from('avatars').upload(filePath, file);
+    return from(
+      this.#supabase.storage.from('avatars').upload(filePath, file, {
+        upsert: true,
+        contentType: file.type,
+      }),
+    ).pipe(
+      map((response) => {
+        const url = this.#supabase.storage.from('avatars').getPublicUrl(filePath);
+        if (response.error) {
+          console.error('[AuthRepo.uploadAvatar()] - error:', response.error);
+          return {
+            error: new Error(`Error al subir el archivo: ${response.error.message}`, {
+              cause: response.error,
+            }),
+            url: null,
+          };
+        }
+        console.log('[AuthRepo.uploadAvatar()] - response:', response);
+        return {
+          error: null,
+          url: url.data.publicUrl,
+        };
+      }),
+    );
   }
 }

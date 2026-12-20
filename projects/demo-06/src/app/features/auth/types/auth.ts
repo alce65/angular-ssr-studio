@@ -31,11 +31,12 @@ export interface LoginResponse {
     id: string;
     email: string;
     username: string;
-    firstName?: string;
-    lastName?: string;
-    gender?: string;
-    // image?: string;
-    role?: string;
+    firstName: string;
+    lastName: string;
+    gender: string;
+    avatar: string;
+    role: string;
+    rememberMe: boolean;
     signDate: Date;
   };
 }
