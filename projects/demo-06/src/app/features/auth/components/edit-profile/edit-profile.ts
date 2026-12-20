@@ -1,9 +1,10 @@
 import { Toolbar, ToolbarWidget } from '@angular/aria/toolbar';
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, model, signal } from '@angular/core';
 import { FormRoot, FormField, SchemaPathTree, form, required } from '@angular/forms/signals';
 import { CheckBox } from '../../../../core/design/checkbox/checkbox';
 import { RadioButtons } from '../../../../core/design/radio-buttons/radio-buttons';
 import { Input } from '../../../../core/design/input/input';
+import { InputFile } from '../../../../core/design/input-file/input-file';
 import { AuthStore } from '../../services/auth-store';
 import { Router } from '@angular/router';
 
@@ -18,7 +19,7 @@ interface UpdateProfileModel {
 const GENDERS = ['hombre', 'mujer', 'otro', 'no decirlo'];
 
 @Component({
-  imports: [FormRoot, FormField, Input, CheckBox, RadioButtons, Toolbar, ToolbarWidget],
+  imports: [FormRoot, FormField, Input, CheckBox, RadioButtons, InputFile, Toolbar, ToolbarWidget],
   selector: 'alc-edit-profile',
   styleUrls: ['../forms.css'],
   styles: `
@@ -55,7 +56,6 @@ const GENDERS = ['hombre', 'mujer', 'otro', 'no decirlo'];
       margin-top: -1rem;
     }
   `,
-
   template: `
     <form [formRoot]="profileFieldTree">
       <alc-input
@@ -88,31 +88,27 @@ const GENDERS = ['hombre', 'mujer', 'otro', 'no decirlo'];
         [formField]="profileFieldTree.rememberMe"
         aria-disabled="RememberMe"
       />
+      <alc-input-file [(file)]="file" />
 
       <div class="buttons" ngToolbar>
         <button
           type="submit"
           aria-label="Update Profile"
           ngToolbarWidget
-          [disabled]="profileFieldTree().invalid() || !profileFieldTree().dirty()"
+          [disabled]="profileFieldTree().invalid() || (!profileFieldTree().dirty() && file() === null)"
         >
           Guardar
         </button>
         <button
           type="button"
           aria-label="Reset"
-          [disabled]="!profileFieldTree().dirty()"
+          [disabled]="!profileFieldTree().dirty() && file() === null"
           (click)="resetForm()"
           ngToolbarWidget
         >
           Reset
         </button>
-        <button
-          type="button"
-          aria-label="Cancel"
-          (click)="cancelResetForm()"
-          ngToolbarWidget
-        >
+        <button type="button" aria-label="Cancel" (click)="cancelResetForm()" ngToolbarWidget>
           Cancelar
         </button>
       </div>
@@ -123,6 +119,7 @@ export class EditProfile {
   readonly genders = signal(GENDERS);
   readonly #authStore = inject(AuthStore);
   readonly #router = inject(Router);
+  protected readonly file = model<File | null>(null);
 
   readonly #profileModelInitialState: UpdateProfileModel = {
     username: this.#authStore.userState()?.username || '',
@@ -142,7 +139,6 @@ export class EditProfile {
     required(path.firstName, { message: 'El nombre es obligatorio' });
     required(path.surname, { message: 'El apellido es obligatorio' });
     required(path.gender, { message: 'El género es obligatorio' });
-    required(path.rememberMe, { message: 'Debe aceptar la política de privacidad' });
   };
 
   protected readonly profileFieldTree = form(this.#profileModel, this.#profileFormSchema, {
@@ -152,19 +148,30 @@ export class EditProfile {
   });
 
   async #updateProfile(): Promise<void> {
-    this.#authStore.updateProfile(
-      { 
-        id: this.#authStore.userState()?.id || '',
-        ...this.#profileModel() }
-    );
+    const profileData = {
+      id: this.#authStore.userState()?.id || '',
+      ...this.#profileModel(),
+      file: this.file() || undefined,
+    };
+    this.#authStore.updateProfile(profileData);
   }
 
   protected resetForm() {
     this.#profileModel.set(this.#profileModelInitialState);
+    this.file.set(null);
   }
 
   protected cancelResetForm() {
     this.#router.navigate(['/auth', 'profile']);
   }
 
+  protected readonly changeFile = effect(() => {
+    const file = this.file();
+    if (file) {
+      console.log('Archivo seleccionado:', file.name);
+      // Aquí puedes manejar el archivo seleccionado, por ejemplo, subirlo al servidor.
+    } else {
+      console.log('No se ha seleccionado ningún archivo.');
+    }
+  });
 }

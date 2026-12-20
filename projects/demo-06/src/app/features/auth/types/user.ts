@@ -7,7 +7,7 @@ export interface UserState {
   firstName?: string;
   lastName?: string;
   gender?: string;
-  // image?: string;
+  avatar?: string;
   role?: string;
   signDate?: Date;
   rememberMe?: boolean;
