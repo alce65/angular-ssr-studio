@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   imports: [],
   selector: 'alc-home-page',
+  styleUrls: ['../pages.css'],
   styles: `
     :host {
       display: flex;
@@ -11,34 +12,15 @@ import { Component } from '@angular/core';
       justify-content: center;
       min-height: 100%;
     }
-
-    hgroup {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-
-      h1 {
-        margin: 0;
-        font-size: 2rem;
-        font-weight: 600;
-        color: var(--color-primary);
-      }
-
-      p {
-        margin: 0;
-        font-size: 1.2rem;
-        color: var(--color-primary-hot);
-      }
-
-    }
   `,
   template: `
     <hgroup>
-      <h1>Welcome to the Demo 03 DS Home Page</h1>
-      <p>This is the main landing page of the application.</p>
+      <h1>{{ title() }}</h1>
+      <p>{{ description() }}</p>
     </hgroup>
   `,
 })
-export default class HomePage {}
+export default class HomePage {
+  protected readonly title = signal('Bienvenido a Demo 03 DS Home Page');
+  protected readonly description = signal('TEsta es la página principal de la aplicación.');
+}

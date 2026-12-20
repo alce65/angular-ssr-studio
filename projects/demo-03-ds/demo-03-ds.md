@@ -48,4 +48,72 @@ Para mostrar información de errores (Error, HttpError) se incluye también un p
 
 Subir un nuevo commit con el mensaje '[demo-03-ds] Add components and controls'
 
+Para empezar a mostrar los componentes del design system se añaden las páginas DashboardPage y FormPage, que muestran los componentes genéricos y los controles de formulario del design system.
+
 ```shell
+ng g c features/dashboard/dashboard-page --flat --project demo-03-ds
+ng g c features/form/form-page --flat --project demo-03-ds
+```
+
+Se modifican para que funcionen como páginas:
+
+- export default
+- propiedad title()
+- stylesUrl: pages.css
+
+Se añaden las rutas correspondientes en el fichero app-routing.ts
+
+```ts
+export const routes: Routes = [
+  {
+    path: '',
+    redirectTo: 'home',
+    pathMatch: 'full',
+  },
+  {
+    path: 'home',
+    loadComponent: () => import('./features/home/home-page'),
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () => import('./features/dashboard/dashboard-page'),
+    data: {
+      label: 'Dashboard',
+    },
+  },
+  {
+    path: 'form',
+    loadComponent: () => import('./features/form/form-page'),
+    data: {
+      label: 'Form',
+    },
+  },
+  {
+    path: '**',
+    redirectTo: 'home',
+  },
+];
+
+export const MENU_OPTIONS: MenuOption[] = routes
+  .filter((route) => route.data?.['label'])
+  .map((route) => ({
+    label: route.data?.['label'] as string,
+    path: route.path as string,
+  }));
+```
+
+Se incorpora el menu de navegación desde app como proyección de contenido en el header, usando el componente Menu del design system demo-03-ds.
+
+```html
+<alc-header [title]="title()">
+  <alc-logo-coders slot="left" size="2rem" />
+    <alc-menu slot="menu" [options]="menuOptions()" />
+</alc-header>
+```
+
+Subida a Git/GitHub con el mensaje '[demo-03-ds] Add pages and menu'
+
+```shell
+git add .
+git commit -m "[demo-03-ds] Add pages and menu"
+```
