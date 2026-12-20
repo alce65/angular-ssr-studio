@@ -199,3 +199,20 @@ git commit -m "[demo-06] Add initial project"
 - [Angular: Login y Registro de authenticacion con Angular y Supabase](https://www.youtube.com/watch?v=VzySOOTe5jk) video de YouTube de Alonso Nava · IA del 11/12/2023.
 
 - [Autenticación con Supabase - Angular en Firebase Studio #1](https://www.youtube.com/watch?v=IoR7__oNBlI) video de YouTube de Soul Dev del 29/04/2025
+
+## Creación del proyecto demo-03-ds
+
+Elementos del design system para otros proyectos
+
+```shell
+ng g app demo-03-ds --style css --ssr=false -t -s -p alc
+```
+
+Se añade un fichero demo-03-ds.md con la información del proyecto demo-03-ds 
+
+Se añade un nuevo commit con el mensaje '[demo-03-ds] Add initial project'
+
+```shell
+git add .
+git commit -m "[demo-03] Add initial project"
+```
