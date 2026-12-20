@@ -8,6 +8,8 @@ import type { LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } f
 import { UserState } from '../types/user';
 import { environment } from '../../../../environments/environment';
 import { finalize } from 'rxjs';
+import { ProfileDTO } from '../types/profile';
+import { UserResponse } from '@supabase/supabase-js';
 // import { HttpResourceRef } from '@angular/common/http';
 // import { catchError, finalize, map, Observable, of, share } from 'rxjs';
 
@@ -317,5 +319,44 @@ export class AuthStore {
     //     }
     //     console.log('[AuthStore] User profile info from API:', response.data);
     //   })
+  }
+
+  updateProfile(data: ProfileDTO): void {
+    this.#isLoading.set(true);
+    this.#repo
+      .updateUser(data)
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe({
+        next: (response: UserResponse) => {
+          if (response.error) {
+            console.error('[AuthStore] Error during profile update:', response.error);
+            this.#error.set(response.error);
+            this.#isLoading.set(false);
+            return;
+          }
+          console.log('[AuthStore] Profile update successful, response:', response);
+          // Actualizar el estado del usuario con la nueva información del perfil
+          this.#userState.update((current) => ({
+            ...(current as UserState),
+            username: data.username,
+            firstName: data.firstName,
+            lastName: data.surname,
+            gender: data.gender,
+            rememberMe: data.rememberMe,
+          }));
+          this.#error.set(null);
+          this.#isLoading.set(false);
+          this.#repo.refreshSession(this.#userState()?.refreshToken ?? '').subscribe(
+            (response) => {
+              if (response.error) {
+                console.error('[AuthStore] Error refreshing session after profile update:', response.error);
+                this.#error.set(response.error);
+                return;
+              }
+              console.log('[AuthStore] Session refreshed successfully after profile update:', response);
+            }
+          );
+        },
+      });
   }
 }

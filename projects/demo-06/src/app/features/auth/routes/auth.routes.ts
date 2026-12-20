@@ -20,6 +20,11 @@ export const authRoutes: Routes = [
   },
   {
     path: 'profile',
+    redirectTo: 'profile/show',
+    pathMatch: 'full',
+  },
+    {
+    path: 'profile/:type',
     loadComponent: () => import('../pages/profile-page'),
     title: `Perfil | ${environment.title}`,
     // canActivate: [loggedGuard],

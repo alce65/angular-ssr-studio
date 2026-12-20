@@ -7,8 +7,10 @@ import {
   Session,
   AuthChangeEvent,
   AuthOtpResponse,
+  AuthResponse,
+  AuthTokenResponsePassword,
 } from '@supabase/supabase-js';
-import { Profile } from '../types/profile';
+import { ProAPIfileDTO, ProfileDTO } from '../types/profile';
 import { from, map, Observable } from 'rxjs';
 import {
   LoginAPIRequest,
@@ -39,12 +41,19 @@ export class AuthRepo {
     );
   }
 
+  refreshSession(refreshToken: string): Observable<AuthResponse> {
+    return from(
+      this.#supabase.auth.refreshSession({
+        refresh_token: refreshToken || '',
+      }),
+    );
+  }
 
   profile(id: User['id']) {
     return this.#supabase
       .from('profiles')
       .select(`username, website, avatar_url`)
-      .eq('id',  id)
+      .eq('id', id)
       .single();
   }
 
@@ -60,7 +69,10 @@ export class AuthRepo {
   // login (signIn) usando credenciales
   login(credentials: LoginAPIRequest): Observable<LoginResponse> {
     return from(this.#supabase.auth.signInWithPassword(credentials)).pipe(
-      map((response) => this.#getResponseInfo(response, 'login') as LoginResponse),
+      map(
+        (response: AuthTokenResponsePassword) =>
+          this.#getResponseInfo(response, 'login') as LoginResponse,
+      ),
     );
   }
 
@@ -131,12 +143,22 @@ export class AuthRepo {
     );
   }
 
-  updateProfile(profile: Profile) {
-    const update = {
-      ...profile,
+  updateUser(profile: ProfileDTO) {
+    const update: ProAPIfileDTO = {
+      id: profile.id,
+      username: profile.username,
+      first_name: profile.firstName,
+      surname: profile.surname,
+      gender: profile.gender,
+      website: profile.website,
+      avatar_url: profile.avatarUrl,
       updated_at: new Date(),
     };
-    return this.#supabase.from('profiles').upsert(update);
+    return from(
+      this.#supabase.auth.updateUser({
+        data: update,
+      }),
+    );
   }
 
   downLoadImage(path: string) {
