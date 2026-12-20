@@ -27,3 +27,25 @@ Se añade un nuevo commit con el mensaje '[demo-03-ds] Add src from demo-03'
 git add .
 git commit -m "[demo-03-ds] Add src from demo-03"
 ```
+
+## Componentes del design system
+
+Desde otros proyectos se pueden importar los componentes del design system demo-03-ds, ya creados:
+
+- Menu
+- Card
+- Separator
+
+Y los controles de formulario personalizados:
+
+- Input
+- Input-File
+- Checkbox
+- RadioButtons
+- Select
+
+Para mostrar información de errores (Error, HttpError) se incluye también un pipe ShowErrorPipe. 
+
+Subir un nuevo commit con el mensaje '[demo-03-ds] Add components and controls'
+
+```shell
