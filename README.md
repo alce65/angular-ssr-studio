@@ -189,3 +189,13 @@ Se añade un nuevo commit con el mensaje '[demo-06] Add initial project'
 git add .
 git commit -m "[demo-06] Add initial project"
 ```
+
+### Referencias
+
+- [Supabase docs](https://supabase.com/docs/guides/getting-started) Documentación oficial de Supabase.
+
+- [Build a User Management App with Angular](https://supabase.com/docs/guides/getting-started/tutorials/with-angular) Ejemplo con Angular utilizando Supabase y Magic Link.
+
+- [Angular: Login y Registro de authenticacion con Angular y Supabase](https://www.youtube.com/watch?v=VzySOOTe5jk) video de YouTube de Alonso Nava · IA del 11/12/2023.
+
+- [Autenticación con Supabase - Angular en Firebase Studio #1](https://www.youtube.com/watch?v=IoR7__oNBlI) video de YouTube de Soul Dev del 29/04/2025
