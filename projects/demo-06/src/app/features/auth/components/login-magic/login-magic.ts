@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { Toolbar, ToolbarWidget } from '@angular/aria/toolbar';
 import { Input } from '../../../../core/design/input/input';
-import { AuthRepo } from '../../services/auth-repo';
 import { email, form, FormField, FormRoot, required, SchemaPathTree } from '@angular/forms/signals';
+import { AuthStore } from '../../services/auth-store';
 
 interface LoginModel {
   email: string;
@@ -37,7 +37,7 @@ interface LoginModel {
         cursor: not-allowed;
       }
     }
-    p.description {
+    p.description, p.message {
       font-size: 0.9rem;
       color: #666;
       margin-block: 1rem;
@@ -59,11 +59,13 @@ interface LoginModel {
           </button>
         </div>
       </form>
+      <p class="message">{{ message() }}</p>
     </div>
   `,
 })
 export class LoginMagic {
-  readonly #repo = inject(AuthRepo);
+  readonly #store = inject(AuthStore);
+  readonly message = this.#store.message;
 
   readonly #loginModelInitialState: LoginModel = {
     email: '',
@@ -79,26 +81,32 @@ export class LoginMagic {
 
   protected readonly loginFieldTree = form(this.#loginModel, this.#loginFormSchema);
 
-  async onSubmit(): Promise<void> {
+  onSubmit(): void {
     if (this.loginFieldTree().invalid()) {
       console.error('LoginFormSignals.login() - Formulario inválido');
       return;
     }
 
-    try {
-      // this.loading = true;
-      const email = this.loginFieldTree.email().value() as string;
-      console.log(email);
-      const { error } = await this.#repo.loginMagic(email);
-      if (error) throw error;
-      alert('Check your email for the login link!');
-    } catch (error) {
-      if (error instanceof Error) {
-        alert(error.message);
-      }
-    } finally {
-      this.loginFieldTree().reset(this.#loginModelInitialState);
-      // this.loading = false;
-    }
+    const email = this.loginFieldTree.email().value() as string;
+    console.log(email);
+    // this.loading = true;
+    this.#store.loginMagicState(email);
+    this.loginFieldTree().reset(this.#loginModelInitialState);
+
+    // .subscribe({
+    //   next: (response: AuthOtpResponse) => {
+    //     if (response.error) {
+    //       console.error('[LoginMagic] Error during login:', response.error);
+
+    //     } else {
+    //       console.log('[LoginMagic] successful, response:', response);
+
+    //     }
+    //   },
+    //   error: (error: Error) => {
+    //     console.error('[LoginMagic] Unexpected error during login:', error);
+    //     alert(`Unexpected error during loginMagic: ${error.message}`);
+    //   }
+    // });
   }
 }

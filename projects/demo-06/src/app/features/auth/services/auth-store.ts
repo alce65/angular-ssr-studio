@@ -7,6 +7,7 @@ import type { LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } f
 // import { SessionUser, UserFromAPI, UserState } from '../types/user';
 import { UserState } from '../types/user';
 import { environment } from '../../../../environments/environment';
+import { finalize } from 'rxjs';
 // import { HttpResourceRef } from '@angular/common/http';
 // import { catchError, finalize, map, Observable, of, share } from 'rxjs';
 
@@ -21,11 +22,13 @@ export class AuthStore {
   readonly #userState = signal<UserState | null>(null);
   readonly #isLoading = signal<boolean>(false);
   readonly #error = signal<Error | null>(null);
+  readonly #message = signal<string | null>(null);
   // readonly #user = signal<UserFromAPI | null>(null);
 
   readonly userState = this.#userState.asReadonly();
   readonly isLoading = this.#isLoading.asReadonly();
   readonly error = this.#error.asReadonly();
+  readonly message = this.#message.asReadonly();
   // readonly user = this.#user.asReadonly();
 
   // readonly #resource = signal<HttpResourceRef<LoginResponse | undefined> | undefined>(undefined);
@@ -183,6 +186,52 @@ export class AuthStore {
       });
   }
 
+  loginMagicState(email: string): void {
+    this.#isLoading.set(true);
+    this.#repo
+      .loginMagic(email)
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .pipe(
+        finalize(() => {
+          //
+          this.#isLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (response) => {
+          if (response.error) {
+            console.error('[AuthStore] Error during loginMagic:', response.error);
+            //  alert(`Error during loginMagic: ${response.error.message}`);
+            this.#userState.set(null);
+            this.#error.set(response.error);
+            this.#isLoading.set(false);
+          } else {
+            console.log('[AuthStore] LoginMagic successful, response:', response);
+            this.#message.set('Check your email for the login link!');
+            this.#userState.set({
+              id: '',
+              username: '',
+              email: email,
+              accessToken: '',
+              refreshToken: '',
+              firstName: '',
+              lastName: '',
+              gender: '',
+              role: 'user',
+              rememberMe: false,
+              signDate: new Date(),
+            });
+            this.#error.set(null);
+          }
+        },
+        error: (error) => {
+          console.error('[AuthStore] Error during loginMagic:', error);
+          this.#userState.set(null);
+          this.#error.set(error);
+        },
+      });
+  }
+
   registerState(data: RegisterRequest): void {
     this.#isLoading.set(true);
     this.#repo
@@ -239,7 +288,7 @@ export class AuthStore {
           if (user) {
             console.log('[AuthStore] User info from API:', user);
             this.#userState.update((current) => ({
-              ...current as UserState,
+              ...(current as UserState),
               username: user.user_metadata?.['username'] ?? '',
               email: user.email ?? '',
               firstName: user.user_metadata?.['first_name'] ?? '',
@@ -268,7 +317,5 @@ export class AuthStore {
     //     }
     //     console.log('[AuthStore] User profile info from API:', response.data);
     //   })
-  
   }
-
 }

@@ -6,6 +6,7 @@ import {
   User,
   Session,
   AuthChangeEvent,
+  AuthOtpResponse,
 } from '@supabase/supabase-js';
 import { Profile } from '../types/profile';
 import { from, map, Observable } from 'rxjs';
@@ -52,8 +53,8 @@ export class AuthRepo {
   }
 
   // login (signIn) usando OTP / Magic Link
-  loginMagic(email: string) {
-    return this.#supabase.auth.signInWithOtp({ email });
+  loginMagic(email: string): Observable<AuthOtpResponse> {
+    return from(this.#supabase.auth.signInWithOtp({ email }));
   }
 
   // login (signIn) usando credenciales
@@ -64,7 +65,7 @@ export class AuthRepo {
   }
 
   // logout(signOut)
-  logout() {
+  logout(): Observable<{ error: Error | null }> {
     return from(this.#supabase.auth.signOut());
   }
 
