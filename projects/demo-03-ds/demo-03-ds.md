@@ -48,6 +48,8 @@ Para mostrar información de errores (Error, HttpError) se incluye también un p
 
 Subir un nuevo commit con el mensaje '[demo-03-ds] Add components and controls'
 
+## Páginas, menú y enrutamiento
+
 Para empezar a mostrar los componentes del design system se añaden las páginas DashboardPage y FormPage, que muestran los componentes genéricos y los controles de formulario del design system.
 
 ```shell
@@ -116,4 +118,35 @@ Subida a Git/GitHub con el mensaje '[demo-03-ds] Add pages and menu'
 ```shell
 git add .
 git commit -m "[demo-03-ds] Add pages and menu"
+```
+
+## DashboardPage
+
+En la página DashboardPage se muestran los componentes genéricos del design system demo-03-ds, como el componente Card.
+
+En él queremos incluir botones de acción, por lo que añadimos un nuevo componente ButtonGroup y Button, en de design system
+
+```shell
+ng g c core/design/button-group --project demo-03-ds
+ng g c core/design/button --project demo-03-ds
+```
+
+Su uso en la página DashboardPage es el siguiente:
+
+```html
+<alc-button-group>
+  <alc-button [expandButtons]="true" label="Mostrar info" (click)="showInfo()" />
+  <alc-button
+    [expandButtons]="true"
+    label="Otro botón más largo"
+    (click)="showMoreInfo()"
+  />
+</alc-button-group>
+```
+
+Subida a Git/GitHub con el mensaje '[demo-03-ds] Add button group and button'
+
+```shell
+git add .
+git commit -m "[demo-03-ds] Add button group and button"
 ```
