@@ -1,5 +1,5 @@
-import { Component, input, model } from '@angular/core';
-import { FormValueControl, ValidationError } from '@angular/forms/signals';
+import { Component, input, model, output } from '@angular/core';
+import { FieldTree, FormField, FormValueControl, ValidationError } from '@angular/forms/signals';
 
 type SelectOption = string | { value: string; message: string };
 
@@ -7,12 +7,12 @@ type SelectOption = string | { value: string; message: string };
   selector: 'alc-select',
   imports: [],
   template: `
-    <label for="select" class="form-control" >
+    <label for="select" class="form-control">
       <select
         id="select"
         (change)="onSelectChange($event.target)"
         [value]="optionValue(value())"
-        (blur)="touched.set(true)"
+        (blur)="touch.emit()"
         [class.is-valid]="!invalid()"
       >
         <option value=""></option>
@@ -21,13 +21,12 @@ type SelectOption = string | { value: string; message: string };
             {{ optionMessage(option) }}
           </option>
         }
-
       </select>
       <span>{{ label() }}</span>
     </label>
     @if (invalid() && touched()) {
       <p class="error">
-        {{ errors()[0]?.message }}
+        {{ errors()[0]?.message || 'Invalid selection' }}
       </p>
     }
   `,
@@ -78,13 +77,13 @@ type SelectOption = string | { value: string; message: string };
     }
   `,
 })
-export class Select<
-  T extends SelectOption> implements FormValueControl<T> {
+export class Select<T extends SelectOption> implements FormValueControl<T> {
   readonly label = input.required<string>();
   readonly options = input.required<T[]>();
 
   readonly value = model.required<T>();
   readonly touched = model.required<boolean>();
+  readonly touch = output<void>();
   readonly invalid = input.required<boolean>();
   readonly errors = input.required<readonly ValidationError[]>();
 
@@ -98,10 +97,25 @@ export class Select<
 
   protected onSelectChange(target: EventTarget | null) {
     const index = (target as HTMLSelectElement).selectedIndex;
-    const emptyValue = typeof this.value() === 'string'
-      ? ''
-      : { value: '', message: '' };
+    const emptyValue = typeof this.value() === 'string' ? '' : { value: '', message: '' };
 
     this.value.set(this.options()[index - 1] ?? emptyValue);
   }
+}
+
+@Component({
+  imports: [Select, FormField],
+  template: `
+    <alc-select
+      [aria-label]="label()"
+      [label]="label()"
+      [options]="options()"
+      [formField]="formField()"
+    />
+  `,
+})
+export class DynamicSelect {
+  readonly label = input.required<string>();
+  readonly options = input.required<SelectOption[]>();
+  readonly formField = input.required<FieldTree<SelectOption>>();
 }

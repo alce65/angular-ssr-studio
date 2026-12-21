@@ -1,5 +1,5 @@
-import { Component, input, model } from '@angular/core';
-import { FormCheckboxControl, ValidationError } from '@angular/forms/signals';
+import { Component, input, model, output } from '@angular/core';
+import { FieldTree, FormCheckboxControl, FormField, ValidationError } from '@angular/forms/signals';
 
 @Component({
   selector: 'alc-check-box',
@@ -31,6 +31,11 @@ import { FormCheckboxControl, ValidationError } from '@angular/forms/signals';
       position: relative;
     }
 
+    .custom-checkbox input[type='checkbox']:focus-visible + .check-mark,
+    .custom-checkbox input[type='checkbox']:focus + .check-mark {
+      outline: 2px solid var(--color-primary);
+    }
+
     .custom-checkbox input[type='checkbox']:checked + .check-mark {
       background-color: var(--color-secondary);
       border-color: var(--color-tertiary-hot);
@@ -57,9 +62,11 @@ import { FormCheckboxControl, ValidationError } from '@angular/forms/signals';
         [id]="id()"
         [checked]="checked()"
         (change)="checked.set(!checked())"
-        (blur)="touched.set(true)"
+        (blur)="touch.emit()"
       />
-      <span class="check-mark"></span>
+      <span class="check-mark" role="checkbox" 
+      [aria-label]="label()"
+      [aria-checked]="checked()"></span>
       <span class="label-text">{{ label() }}</span>
     </label>
     @if (invalid() && touched()) {
@@ -72,13 +79,23 @@ import { FormCheckboxControl, ValidationError } from '@angular/forms/signals';
 export class CheckBox implements FormCheckboxControl {
   readonly label = input.required<string>();
   readonly id = input<string>(this.generateId());
-  
+
   readonly checked = model.required<boolean>();
   readonly errors = input([] as readonly ValidationError[]);
   readonly invalid = input(false);
   readonly touched = model(false);
+  readonly touch = output<void>();
 
   generateId() {
     return `checkbox-${Math.random().toString(36).slice(2, 9)}`;
   }
+}
+
+@Component({
+  imports: [CheckBox, FormField],
+  template: ` <alc-check-box [label]="label()" [formField]="formField()" /> `,
+})
+export class DynamicCheckBox {
+  readonly label = input.required<string>();
+  readonly formField = input.required<FieldTree<boolean>>();
 }

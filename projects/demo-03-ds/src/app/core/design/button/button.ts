@@ -31,7 +31,7 @@ import { Component, input } from '@angular/core';
         transition: all 0.3s ease-in-out;
       }
 
-      &: [aria-disabled= 'true'] {
+      &[aria-disabled='true'] {
         background-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
         /*  opacity: 0.3; */
         cursor: not-allowed;
@@ -39,12 +39,21 @@ import { Component, input } from '@angular/core';
     }
   `,
   template: `
-    <button ngToolbarWidget [aria-label]="label()" [class.expand]="expandButtons()">
+    <button
+      ngToolbarWidget
+      [aria-label]="label()"
+      [aria-disabled]="disabled()"
+      [type]="type()"
+      [class.expand]="expandButtons()"
+      [disabled]="disabled()"
+    >
       {{ label() }}
     </button>
   `,
 })
 export class Button {
   public readonly label = input('Sample Button');
+  public readonly type = input('button');
   public readonly expandButtons = input(false);
+  public readonly disabled = input(false);
 }

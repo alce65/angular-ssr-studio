@@ -1,5 +1,5 @@
-import { Component, input, model } from '@angular/core';
-import { FormValueControl, ValidationError } from '@angular/forms/signals';
+import { Component, input, model, output } from '@angular/core';
+import { FieldTree, FormField, FormValueControl, ValidationError } from '@angular/forms/signals';
 
 @Component({
   imports: [],
@@ -24,7 +24,8 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
       border-block-end: 2px solid var(--color-primary);
       border-radius: 4px;
 
-      &:focus-visible {
+      &:focus-visible,
+      &:focus {
         outline: var(--color-primary) auto 1px;
         background-color: var(--color-background);
       }
@@ -34,19 +35,20 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
       font-size: 0.8rem;
       color: var(--color-primary);
       margin-bottom: 0.2rem;
-      position: relative;
-      top: -2rem;
+      position: absolute;
+      top: 1.6rem;
     }
 
     input:focus-visible + span,
     input:not(:placeholder-shown) + span {
       color: var(--color-primary-hot);
-      top: -4rem;
+      top: -0.2rem;
     }
 
     .error {
       color: var(--color-tertiary);
       font-size: 0.8rem;
+      margin-block-start: 0.5rem;
     }
     .eye-icon {
       position: absolute;
@@ -74,10 +76,11 @@ import { FormValueControl, ValidationError } from '@angular/forms/signals';
         // Required by CSS
         placeholder=" "
         [type]="type()"
+        [autocomplete]="autocomplete()"
         [id]="id()"
         [value]="value()"
         (input)="value.set($event.target.value)"
-        (blur)="touched.set(true)"
+        (blur)="touch.emit()"
       />
       <span>{{ label() }}</span>
       <button type="button" class="eye-icon"
@@ -95,10 +98,12 @@ export class Input implements FormValueControl<string> {
   readonly type = model('test');
   readonly eyeIcon = input<boolean>(false);
   readonly label = input.required<string>();
+  readonly autocomplete = input<string>('off');
   readonly id = input<string>(this.generateId());
 
   readonly value = model.required<string>();
   readonly touched = model.required<boolean>();
+  readonly touch = output<void>();
   readonly invalid = input.required<boolean>();
   readonly errors = input.required<readonly ValidationError[]>();
 
@@ -109,4 +114,22 @@ export class Input implements FormValueControl<string> {
   togglePasswordVisibility() {
     this.type.set(this.type() === 'password' ? 'text' : 'password');
   }
+}
+
+@Component({
+  imports: [Input, FormField],
+  template: `
+    <alc-input
+      [label]="label()"
+      [type]="type()"
+      [autocomplete]="autocomplete()"
+      [formField]="formField()"
+    />
+  `,
+})
+export class DynamicInput {
+  readonly label = input.required<string>();
+  readonly type = input.required<string>();
+  readonly autocomplete = input<string>('off');
+  readonly formField = input.required<FieldTree<string>>();
 }

@@ -1,6 +1,6 @@
 import { TitleCasePipe } from '@angular/common';
-import { Component, input, model } from '@angular/core';
-import { FormValueControl, ValidationError } from '@angular/forms/signals';
+import { Component, input, model, output } from '@angular/core';
+import { FieldTree, FormField, FormValueControl, ValidationError } from '@angular/forms/signals';
 
 type SelectOption = string | { value: string; message: string };
 
@@ -18,7 +18,7 @@ type SelectOption = string | { value: string; message: string };
             [value]="optionValue(item)"
             [checked]="optionValue(value()) === optionValue(item)"
             (change)="value.set(item)"
-            (blur)="touched.set(true)"
+            (blur)="touch.emit()"
           />
           <span>{{ optionMessage(item) | titlecase }}</span>
         </label>
@@ -26,7 +26,7 @@ type SelectOption = string | { value: string; message: string };
     </fieldset>
     @if (invalid() && touched()) {
       <p class="error">
-        {{ errors()[0].message }}
+        {{ errors()[0]?.message || 'Invalid selection' }}
       </p>
     }
   `,
@@ -65,6 +65,12 @@ type SelectOption = string | { value: string; message: string };
         opacity: 0;
         position: absolute;
         right: 0;
+
+        &:focus-visible + span,
+        &:focus + span {
+          outline: 2px solid var(--color-primary);
+        }
+
         &:checked + span {
           background: var(--color-secondary);
           border-color: var(--color-tertiary-hot);
@@ -85,6 +91,7 @@ export class RadioButtons<T extends SelectOption> implements FormValueControl<T>
 
   readonly value = model.required<T>();
   readonly touched = model.required<boolean>();
+  readonly touch = output<void>();
   readonly invalid = input.required<boolean>();
   readonly errors = input.required<readonly ValidationError[]>();
 
@@ -95,4 +102,21 @@ export class RadioButtons<T extends SelectOption> implements FormValueControl<T>
   protected optionMessage(option: SelectOption): string {
     return typeof option === 'string' ? option : option.message;
   }
+}
+
+@Component({
+  imports: [RadioButtons, FormField],
+  template: `
+    <alc-radio-buttons
+      [aria-label]="legend()"
+      [legend]="legend()"
+      [options]="options()"
+      [formField]="formField()"
+    />
+  `,
+})
+export class DynamicRadioButtons {
+  readonly legend = input.required<string>();
+  readonly options = input.required<SelectOption[]>();
+  readonly formField = input.required<FieldTree<SelectOption>>();
 }

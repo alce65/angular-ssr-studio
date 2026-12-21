@@ -150,3 +150,152 @@ Subida a Git/GitHub con el mensaje '[demo-03-ds] Add button group and button'
 git add .
 git commit -m "[demo-03-ds] Add button group and button"
 ```
+
+## FormPage
+
+Añadimos un nuevo componente del design CreateForm, que permite crear formularios dinámicos a partir de un objeto JSON que describe los campos del formulario.
+
+```shell
+ng g c core/design/create-form --project demo-03-ds
+```
+
+Actualizamos algunos detalles de los controles de formulario del design system.
+
+- el uso correcto del blur en los custom controls basados en signals
+- el estilado del estado focus() para mejorar la accesibilidad
+- la gestión de los mensajes de error cuando se utilizan objetos de datos maestros en lugar de strings
+- la emisión de eventos en los botones no submit
+- el ajuste de tamaños de los toolbars según un parámetro
+
+Además, en todos ellos, es necesario incorporar una segunda version del componente, que denominamos "versión dinámica", para que puedan ser usados en el componente CreateForm.
+
+Por ejemplo, en el caso del input, el componente DynamicInput es el siguiente:
+
+```ts
+@Component({
+  imports: [Input, FormField],
+  template: `
+    <alc-input
+      [label]="label()"
+      [type]="type()"
+      [autocomplete]="autocomplete()"
+      [formField]="formField()"
+    />
+  `,
+})
+export class DynamicInput {
+  readonly label = input.required<string>();
+  readonly type = input.required<string>();
+  readonly autocomplete = input<string>('off');
+  readonly formField = input.required<FieldTree<string>>();
+}
+```
+
+En el componente create-form:
+
+Se recibe un array con la descripción de los campos del formulario, y se genera dinámicamente el formulario usando el componente DynamicInput y otros componentes dinámicos según el tipo de control.
+
+Gracias a estro componentes dinámicos se puede usar la directiva ngComponentOutlet y ngComponentOutletInputs, pasando los imputs necesarios, incluido el formField correspondiente a cada control.
+
+```html
+<form [formRoot]="loginFieldTree()">
+  @for (item of formStructure(); track item.name) {
+    <ng-container
+      [ngComponentOutlet]="item.component"
+      [ngComponentOutletInputs]="{
+        ...('legend' in item ? { legend: item.legend } : {}),
+        ...('autocomplete' in item ? { autocomplete: item.autocomplete } : {}),
+        ...('options' in item ? { options: item.options } : {}),
+        ...('label' in item ? { label: item.label } : {}),
+        ...('type' in item ? { type: item.type } : {}),
+        formField: item.formField,
+      }"
+    >
+    </ng-container>
+  }
+  <alc-button-group>
+    <alc-button
+      [type]="'submit'"
+      [label]="submitLabel()"
+      [disabled]="loginFieldTree()().invalid()"
+    />
+    <alc-button [label]="resetLabel()" type="reset" 
+    [disabled]="!loginFieldTree()().dirty"
+    (click)="resetEvent.emit()" />
+  </alc-button-group>
+</form>
+```
+
+Finalmente, la página FormPage usa el componente CreateForm para generar un formulario dinámico a partir de un objeto JSON que describe los campos del formulario.
+
+```ts
+protected readonly formStructure: FormStructureItem[] = [
+    {
+      name: 'sampleInput',
+      label: 'Sample Input',
+      type: 'text',
+      autocomplete: 'name',
+      component: DynamicInput,
+      formField: this.loginFieldTree.sampleInput,
+    },
+    {
+      name: 'sampleCheckbox',
+      label: 'Sample Checkbox',
+      component: DynamicCheckBox,
+      formField: this.loginFieldTree.sampleCheckbox,
+    },
+    {
+      name: 'sampleRadioButtons',
+      legend: 'Sample Radio Buttons',
+      options: ['Option 1', 'Option 2', 'Option 3'],
+      component: DynamicRadioButtons,
+      formField: this.loginFieldTree.sampleRadioButtons, // Assuming you want to bind it to sampleInput for demonstration
+    },
+    {
+      name: 'masterRadioButtons',
+      legend: 'Master Radio Buttons',
+      options: [
+        { value: 'option1', message: 'Master 1' },
+        { value: 'option2', message: 'Master 2' },
+        { value: 'option3', message: 'Master 3' },
+      ],
+      component: DynamicRadioButtons,
+      formField: this.loginFieldTree.masterRadioButtons, // Assuming you want to bind it to sampleInput for demonstration
+    },
+    {
+      name: 'sampleSelect',
+      label: 'Sample Select',
+      options: ['Option 1', 'Option 2', 'Option 3'],
+      component: DynamicSelect,
+      formField: this.loginFieldTree.sampleSelect, // Assuming you want to bind it to sampleInput for demonstration
+    },
+    {
+      name: 'masterSelect',
+      label: 'Master Select',
+      options: [
+        { value: 'option1', message: 'Master 1' },
+        { value: 'option2', message: 'Master 2' },
+        { value: 'option3', message: 'Master 3' },
+      ],
+      component: DynamicSelect,
+      formField: this.loginFieldTree.masterSelect, // Assuming you want to bind it to sampleInput for demonstration
+    },
+  ];
+```
+
+El FieldTree se genera como en cualquier otro formulario basado en signals, y se pasa al componente CreateForm como input.
+
+```html
+<alc-create-form 
+  [formStructure]="formStructure" 
+  [loginFieldTree]="loginFieldTree" 
+  (resetEvent)="resetForm()"
+/>
+```
+
+Subir un nuevo commit con el mensaje '[demo-03-ds] Add create-form component and form page'
+
+```shell
+git add .
+git commit -m "[demo-03-ds] Add create-form component and form page"
+```
