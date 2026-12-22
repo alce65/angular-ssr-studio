@@ -299,3 +299,276 @@ Subir un nuevo commit con el mensaje '[demo-03-ds] Add create-form component and
 git add .
 git commit -m "[demo-03-ds] Add create-form component and form page"
 ```
+
+## Componentes Dialog y Modal
+
+Se añaden nuevos componentes Dialog y Modal, que permite nmostrar diálogos y modales con contenido dinámico.
+
+```shell
+ng g c core/design/dialog --project demo-03-ds
+ng g c core/design/modal --project demo-03-ds
+```
+
+En ambos se aprovecha la etiqueta nativa de html **dialog**, que incluye la propiedad `open` y los métodos `showModal()` y `close()`.
+
+El **dialog** incluye un signalModel boolean `isOpen` para controlar su visibilidad asociándolo al atributo `open` del elemento `dialog`. Los handlers de los eventos click de los botones se encargan de actualizar el estado del signalModel. Ademas en caso de confirmación se actualiza el signalModel `hasConfirmed` a true.
+
+```html
+<dialog [open]="isOpen()">
+  ...
+  <alc-button-group>
+    <alc-button (click)="close()" [label]="'Cancelar'" />
+    <alc-button (click)="close(true)" [label]="'Confirmar'" />
+  </alc-button-group>
+</dialog>
+```
+
+```ts
+export class Dialog {
+  readonly isOpen = model(true);
+  readonly hasConfirmed = model(false);
+
+  close(isConfirmed = false) {
+    if (isConfirmed) {
+      this.hasConfirmed.set(true);
+    }
+    this.isOpen.set(false);
+  }
+}
+```
+
+El **modal** incluye un signalModel boolean para controlar su visibilidad, y se añade un efecto para 
+- abrirlo mediante el método showModal(), responsable de centrarlo en la pantalla cuando se abre añadiendo por detrás una capa de fondo (backdrop) que impide la interacción con el resto de la página hasta que se cierre el modal.
+- cerrarlo mediante el método close(), que actualiza el signalModel `isOpen` a false, y elimina la capa de fondo (backdrop) que se añadió al abrirlo.
+
+```html
+<dialog #dialogElement>
+  ...
+  <alc-button-group>
+    <alc-button (click)="close()" [label]="'Cancelar'" />
+    <alc-button (click)="close(true)" [label]="'Confirmar'" />
+  </alc-button-group>
+</dialog>
+```
+```ts
+export class Modal {
+  readonly isOpen = model(false);
+  readonly hasConfirmed = model(false);
+  private readonly dialogElement =
+    viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
+
+  constructor() {
+    effect(() => {
+      const dialog = this.dialogElement().nativeElement;
+
+      if (this.isOpen() && !dialog.open) {
+        dialog.showModal();
+      }
+      else if (!this.isOpen() && dialog.open) {
+        dialog.close();
+      }
+    });
+  }
+
+  close(isConfirmed = false) {
+    if (isConfirmed) {
+      this.hasConfirmed.set(true);
+    }
+    this.isOpen.set(false); // Dispara el efecto
+  }
+}
+```
+
+### Uso del modal y el dialog desde home-page
+
+En una primera implementación, en la página **home-page** es renderizan directamente los **componentes modal y dialog**, recibiendo como doble binding un signalModel que se corresponde con el que existe en los componentes modal y dialog, para controlar su visibilidad. La proyección de contenido mostrara cualquier contenido incluido al consumir los componentes.
+
+```html
+  <alc-dialog [(isOpen)]="openDialog" [(hasConfirmed)]="hasConfirmed">
+    ...
+  </alc-dialog>
+
+  <alc-modal [(isOpen)]="openModal" [(hasConfirmed)]="hasConfirmed">
+    ...
+  </alc-modal>
+```
+
+Inicialmente, el modal y el dialog no se ven, porque sus signalModels `isOpen` tienen el valor false que reciben desde home page. Sin embargo SI están renderizados en el DOM. 
+
+Se añade un botón que abre el modal y otro que cierra el modal, usando los signalModels `isOpen` y `hasConfirmed` del modal.
+
+```html
+  <alc-button-group>
+    <alc-button #dialogButton (click)="showDialog()" [label]="'Abrir Dialog'" />
+    <alc-button #modalButton (click)="showModal()" [label]="'Abrir Modal'" />
+  </alc-button-group>
+
+  @if(hasConfirmed()) {
+    <p>¡Has confirmado la acción!</p>
+  }
+```
+
+El párrafo condicional se muestra cuando el usuario confirma la acción en el modal o dialog, porque el signalModel `hasConfirmed` se actualiza a true.
+
+PAra evitar que se rendericen al cargar la página, se puede utilizar @defer, para que el modal y el dialog no se rendericen hasta que se invoquen por vez primera.
+
+```html
+  @defer (on interaction(dialogButton)) {
+    <alc-dialog [(isOpen)]="openDialog" [(hasConfirmed)]="hasConfirmed">
+      ...
+    </alc-dialog>
+  }
+
+  @defer (on interaction(modalButton)) {
+    <alc-modal [(isOpen)]="openModal" [(hasConfirmed)]="hasConfirmed">
+      ...
+    </alc-modal>
+  }
+```
+
+En el componente se definebn los signal models `openModal`, `openDialog` y `hasConfirmed`, y los métodos `showDialog()` y `showModal()` que actualizan los signalModels correspondientes para abrir el modal o dialog.
+
+```ts
+  protected readonly openModal = model(false);
+  protected readonly openDialog = model(false);
+  protected readonly hasConfirmed = model(false);
+
+  protected showDialog() {
+    this.openDialog.set(true);
+    this.hasConfirmed.set(false);
+  }
+  
+  protected showModal() {
+    this.openModal.set(true);
+    this.hasConfirmed.set(false);
+  }
+```
+
+### Uso del modal y el dialog desde dashboard-page
+
+En la página **dashboard-page** se muestra una implementación más avanzada del modal y el dialog, usando creación dinámico de componentes para que modal o dialog no aparezcan en el DOM hasta que son invocados por vez primera. 
+
+En el template solo aparecen los botones y los containers para el modal y el dialog, 
+
+```html
+   <alc-button-group>
+    <alc-button label="Mostrar info" (click)="showDialog()" />
+    <alc-button label="Mostrar info en un modal" (click)="showModal()"
+    />
+  </alc-button-group>
+  ...
+  <ng-container [ngComponentOutlet]="confirmDialog()" #dialogRef="ngComponentOutlet" />
+  <ng-container [ngComponentOutlet]="confirmModal()" #modalRef="ngComponentOutlet" />
+```
+
+En el componente se definen los signalModels `confirmDialog` y `confirmModal`, que inicialmente son null. Cuando se invoca por primera vez el método `showDialog()` o `showModal()`, se importa dinámicamente el componente Dialog o Modal, y se asigna al signalModel correspondiente. Esto provoca que el componente se renderice en el DOM.
+
+Veamos la gestión inicial del dialog
+
+```ts
+  private readonly dialogOutlet = viewChild<NgComponentOutlet<Dialog>>('dialogRef');
+  protected confirmDialog = signal<Type<Dialog> | null>(null);
+
+  async showDialog() {
+    console.log('Mostrando información en un dialog');
+    const dialog = this.dialogOutlet()?.componentInstance;
+    console.log('Dialog component loaded:', this.confirmDialog);
+
+    if (dialog) {
+      dialog.isOpen.set(true);
+      return;
+    }
+
+    const { Dialog } = await import('../../core/design/dialog/dialog');
+    this.confirmDialog.set(Dialog);
+  }
+```  
+
+La respuesta al cambio en el estado de confirmación cuando el modelSignal `hasConfirmed` se actualiza a true, es algo más compleja.
+
+En el dashboard, añade afterNextRender, inject e Injector a los imports
+
+```ts
+  readonly #injector = inject(Injector);
+```
+
+`afterNextRender()` permite esperar a que exista la instancia del componente dinámico antes de suscribirse. La suscripción se realiza una sola vez y para ello es necesario proporcionar el injector, ya que el método afterNextRender() se ejecuta en el contexto de inyección del componente padre 
+```ts
+    afterNextRender(() => {
+    this.dialogOutlet()?.componentInstance?.hasConfirmed.subscribe(
+      confirmed => this.hasConfirmed.set(confirmed)
+    );
+  }, { injector: this.injector });
+```
+
+En la comprobación de que ya existe el componente dinámico, se puede actualizar el signalModel `hasConfirmed` a false, tanto en al componente página como en el componente dinámico (Dialog o Modal), para que no se muestre el mensaje de confirmación hasta que el usuario confirme la acción en el modal o dialog.
+
+```ts
+  if (dialog) {
+    this.hasConfirmed.set(false);
+    dialog.hasConfirmed.set(false);   
+    dialog.isOpen.set(true);
+    return;
+  }
+```
+
+#### Contenido de los diálogos y modales
+
+Puedes aprovechar el <ng-content> que ya tienes en Dialog mediante ngComponentOutletContent.
+
+1. En la plantilla del dashboard
+Define el contenido que quieres proyectar:
+
+```html
+<ng-template #dialogTemplate>
+  <h2>Confirmación</h2>
+  <p>¿Deseas continuar con esta operación?</p>
+</ng-template>
+```
+
+Y modifica el outlet:
+
+```html
+<ng-container
+  [ngComponentOutlet]="confirmDialog()"
+  [ngComponentOutletContent]="dialogContent()"
+  #dialogRef="ngComponentOutlet"
+/>
+```
+
+2. En la clase del dashboard
+
+Importa ViewContainerRef y TemplateRef desde @angular/core.
+
+```ts
+private readonly vcr = inject(ViewContainerRef);
+
+private readonly dialogTemplate =
+  viewChild.required<TemplateRef<unknown>>('dialogTemplate');
+
+protected readonly dialogContent = signal<Node[][]>([]);
+```
+
+1. En showDialog()
+
+Genera el contenido antes de crear el componente dinámico:
+
+```ts
+const { Dialog } = await import('../../core/design/dialog/dialog');
+
+const view = this.vcr.createEmbeddedView(this.dialogTemplate());
+this.dialogContent.set([view.rootNodes]);
+
+this.confirmDialog.set(Dialog);
+```
+
+El array exterior representa los distintos espacios de proyección (ng-content). Como tu diálogo tiene uno solo, basta con [view.rootNodes].
+
+Puedes conservar íntegro el código de Dialog.
+
+Subida a Git/GitHub con el mensaje '[demo-03-ds] Add dialog and modal components'
+
+```shell
+git add .
+git commit -m "[demo-03-ds] Add dialog and modal components"
+```
