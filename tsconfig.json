@@ -62,6 +62,12 @@
     },
     {
       "path": "./projects/demo-03-ds/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/demo-03-rwd/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/demo-03-rwd/tsconfig.spec.json"
     }
   ]
 }

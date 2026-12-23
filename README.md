@@ -15,14 +15,28 @@ Posibles ejercicios / talleres sobre SSR para cursos de Angular
 
 - [Complete Guide for Server-Side Rendering (SSR) in Angular](https://www.angulararchitects.io/blog/guide-for-ssr/) Artículo de Alexander Thalhammer en Angular Architects Blog del 23-03-2025 sobre SSR con Angular. 
  
-- [Cómo combinar SSR, CSR y Prerender en un solo proyecto Angular](https://www.youtube.com/watch?v=BJz-Sskpg-g) video de nicobytes en YouTube del 01-04-2026
+- [Cómo combinar SSR, CSR y Prerender en un solo proyecto Angular](https://www.youtube.com/watch?v=BJz-Sskpg-g) video de **nicobytes** en YouTube del 01-04-2026
+  Diferencias entre SSR, CSR y Prerender (Static). Posibilidad de definición de cada tipo a nivel de ruta (server routing). Ejemplo con un e-commerce ya creado al inicio del vídeo.
 
-- [Angular 17 con SSR de cero a despliegue con nginx con i18n](https://www.youtube.com/watch?v=PqzCxBp0auc) video en YouTube de Programación en español el 20-5-2024
-- [#CSR, #SSR y #SSG: qué son y cuándo usarlos](https://www.youtube.com/watch?v=3_Yc-Pu86wA&t=4s) video en YouTube de Programación en español el 27-11-2023
 
-- [Angular Server Side Rendering en Español #ssr #angular17](https://www.youtube.com/watch?v=pTLRdBPGz74) video en YouTube de Domini Code el 9-02-2024
+  [ToDo]: Seguir por aquí....
 
-- [Aprende Server Side Rendering en Angular - SSR Angular 17](https://www.youtube.com/watch?v=ft-1ZdF0b0A) video en YouTube de Kevin Davila el 12-01-2024. Ejemplo con un todo list obtenido de un API REST (JsonPlaceholder).
+- [Angular 17 con SSR de cero a despliegue con nginx con i18n](https://www.youtube.com/watch?v=PqzCxBp0auc) video en YouTube de **Programación en español** el 20-5-2024
+  Ejemplo de una internacionalización con traducciones a español e inglés utilizando la librería `@ngx-translate/core`. Se crea un proyecto con SSR con un selector de idionma y un mensaje ennapp que aparece en el idioma adecuado. Se despliega en un servidor nginx a partir de un repositorio de GitHub. Se utiliza un template de GitHub action ya creado y un servidor propio con ssh configurado para conectar a el.
+- [#CSR, #SSR y #SSG: qué son y cuándo usarlos](https://www.youtube.com/watch?v=3_Yc-Pu86wA&t=4s) video en YouTube de **Programación en español** el 27-11-2023
+  Revisión de los conceptos principales en las 3 diferentes formas de renderizado de una app Angular. Sin ejemplo de código. 
+
+- [Angular Server Side Rendering en Español #ssr #angular17](https://www.youtube.com/watch?v=pTLRdBPGz74) video en YouTube de **Domini Code** el 9-02-2024
+  Instalación de una app con SSR en Angular 17. Descripción de los ficheros generados en SSR. Servicio de datos a la API de [FakeStoreAPI](https://fakestoreapi.com/). Ejemplo de una lista de productos. Sin Auth. Comprobación de la carga de la app con SSR en el cófdigo inicila de la página y en la pestaña de red del inspector de elementos del navegador. 
+- [Hidratación NO destructiva Angular 17 con SSG (Hydration graduating)](https://www.youtube.com/watch?v=s_WIGgV1krg&list=PL_9MDdjVuFjFUgQu_JDAWfiROWzLbzbdD&index=10) video en YouTube de Domini Code el 10-02-2024
+  Concepto de hidratación. Apicación con la lista de productos. Sin el provider `provideClientHydration()` no se hidrata la app y no se puede interactuar con ella. Con la rede lenta en las herramientas de desarrollo del navegador se puede ver que la app se renderiza una segunda vez después de un parpadeo de pantalla (flick). Se evita este efecto gracias a la hidratación no destructiva. Medidas de Web Vitals en LightHouse. Sin el provider `provideClientHydration()` empeoran las métricas. Se puede configurar en el provider el cache de las peticiones: por defecto es para Get y se puede añadir para otros métodos HTTP
+- [Angular 17: Explorando los Hooks AfterRender & AfterNextRende](https://www.youtube.com/watch?v=t9xGaG4w9Hc&list=PL_9MDdjVuFjFUgQu_JDAWfiROWzLbzbdD&index=11) video en YouTube de Domini Code el 11-02-2024. 
+  Nuevos hooks(métodos) del ciclo de vida de los componentes. Permiten código que depende del navegador y del DOM, como por ejemplo el uso de Windows, localStorage, document, etc. Sustituyen el uso del token de inyección PLATFORM_ID y las funcione isPlatformBrowser() y isPlatformServer() para determinar donde se esta ejecutando el código. 
+- [¿Cómo hacer deploy de SSR en VERCEL?](https://www.youtube.com/watch?v=xuy6ioIPUeU&list=PL_9MDdjVuFjFUgQu_JDAWfiROWzLbzbdD&index=12) 
+  Revisión: ventajas del SSR. Opciones de despliegue: Amazon AWS, Cloudflare, Vercel... Crear un build de la aplicación. Install Vercel CLI. Login desde el CLI. Despliegue de la build local desde el CLI. Web vitals en LightHouse. 
+
+- [Aprende Server Side Rendering en Angular - SSR Angular 17](https://www.youtube.com/watch?v=ft-1ZdF0b0A) video en YouTube de **Kevin Davila** el 12-01-2024. 
+  Características del SSR. Ventajas del SSR. Creación de un proyecto con SSR. Características del proyecto. Ficheros de configuración. Hidratación no destructiva: `provideClientHydration()`. Ejemplo con un todo list obtenido de un API REST de [JsonPlaceholder](https://jsonplaceholder.typicode.com/]) directamente en app. Mensajes por consola en servidor (ng serve) y cliente (browser), Datos en la pestaña de red del inspector de elementos del navegador. Vista previa del HTML recibido en el navegador. Ejecución de los ciclos de vida en servidor y navegador: mensajes por consola. Request a la API solo en el servidor. Hidratación en el cliente. Código exclusivo en el cliente. Hooks AfterRender y AfterNextRender. 
 
 ## Instalación del workspace
 
@@ -214,5 +228,22 @@ Se añade un nuevo commit con el mensaje '[demo-03-ds] Add initial project'
 
 ```shell
 git add .
-git commit -m "[demo-03] Add initial project"
+git commit -m "[demo-03-ds] Add initial project"
+```
+
+## Creación del proyecto demo-03-rwd
+
+Elementos del design system para otros proyectos
+
+```shell
+ng g app demo-03-rwd --style css --ssr=false -t -s -p alc
+```
+
+Se añade un fichero demo-03-ds.rwd con la información del proyecto demo-03-ds 
+
+Se añade un nuevo commit con el mensaje '[demo-03-ds] Add initial project'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add initial project"
 ```
