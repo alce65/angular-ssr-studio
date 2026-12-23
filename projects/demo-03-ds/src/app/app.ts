@@ -27,7 +27,6 @@ import { Menu } from './core/design/menu/menu';
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 1rem;
       position: relative;
     }
     .wide {
