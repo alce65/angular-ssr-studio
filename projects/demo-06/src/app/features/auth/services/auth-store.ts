@@ -57,6 +57,11 @@ export class AuthStore {
       console.log('[AuthStore] Invalid credentials found in localStorage.');
       return;
     }
+    if(parsedCredentials?.user?.user_metadata?.['remember_me'] !== true) {
+      console.log('[AuthStore] User has not opted to be remembered. Clearing credentials from localStorage.');
+      localStorage.removeItem(storageKey);
+      return;
+    }
     console.log('[AuthStore] Credentials found in localStorage. User is logged in.');
     // Aquí podrías actualizar el estado del usuario si es necesario
     const loginResponse: LoginResponse = {
@@ -140,7 +145,7 @@ export class AuthStore {
       return;
     }
 
-    if (!response.info) {
+    if (!response.info || Object.keys(response.info).length === 0) {
       console.warn(`[AuthStore] No info available in ${after} response.`);
       this.#userState.set(null);
       this.#error.set(null);

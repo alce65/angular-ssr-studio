@@ -51,7 +51,7 @@ type LoginModel = LoginRequest;
       </div>
     </form>
     <p>
-      Usuario de prueba: <span>weyic95010@gogoanim.com</span>
+      Usuario de prueba: <span>sowabi5599@obcma.com</span>
       <br />
       Contraseña: 123456
     </p>

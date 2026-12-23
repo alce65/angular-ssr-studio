@@ -225,7 +225,7 @@ Subida a Git/GitHub con el commit '[demo-06] Adjust login logic'
 
 ## Preparación en Supabase
 
-Para que el registro incluya los campos de nombre, apellido y género, se añaden estos campos a la tabla `profiles` en Supabase.
+Para que el registro incluya los campos de nombre, apellido, género..., se añaden estos campos a la tabla `profiles` en Supabase.
 
 ```sql
 -- 1. Eliminar trigger y función previos
@@ -274,7 +274,10 @@ returns trigger
 set search_path = ''
 as $$
 begin
-  insert into public.profiles (id, username, first_name, surname, gender, remember_me, role, avatar_url, website)
+   insert into public.profiles (
+    id, username, first_name, surname, gender,
+    role, remember_me, avatar_url, website
+  )
   values (
     new.id,
     coalesce(
@@ -284,8 +287,8 @@ begin
     new.raw_user_meta_data->>'first_name',
     new.raw_user_meta_data->>'surname',
     new.raw_user_meta_data->>'gender',
-    new.raw_user_meta_data->>'remember_me',
-    new.raw_user_meta_data->>'role',
+    coalesce(new.raw_user_meta_data->>'role', 'user'),
+    coalesce((new.raw_user_meta_data->>'remember_me')::boolean, false),
     new.raw_user_meta_data->>'avatar_url',
     new.raw_user_meta_data->>'website'
   );
@@ -328,11 +331,9 @@ using (
   and storage.allow_only_operation('object.upload')
 );
 
-
-# Source - https://stackoverflow.com/a/79655074
-# Posted by Zaman Rajpoot
-# Retrieved 2026-12-20, License - CC BY-SA 4.0
-
+-- Source - https://stackoverflow.com/a/79655074
+-- Posted by Zaman Rajpoot
+-- Retrieved 2026-12-20, License - CC BY-SA 4.0
 drop policy if exists "Allow authenticated users to view bucket" ON storage.buckets;
 CREATE POLICY "Allow authenticated users to view bucket" ON storage.buckets FOR SELECT TO authenticated USING (true);
 

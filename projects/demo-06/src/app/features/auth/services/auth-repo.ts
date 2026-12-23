@@ -136,7 +136,7 @@ export class AuthRepo {
       if (!response.data.session) {
         // Proceso de registro sin sesión
         // e.g. está habilitada la necesidad de verificar el correo electrónico antes de iniciar sesión
-        console.warn(`[AuthRepo.${mapFrom}()] - No session data available in response.`);
+        console.log(`[AuthRepo.${mapFrom}()] - No session data available in response.`);
         return {
           error: null,
           info: {},

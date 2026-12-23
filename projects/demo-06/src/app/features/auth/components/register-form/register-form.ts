@@ -14,18 +14,45 @@ import { Toolbar, ToolbarWidget } from '@angular/aria/toolbar';
 import { Input } from '../../../../core/design/input/input';
 import { RadioButtons } from '../../../../core/design/radio-buttons/radio-buttons';
 import { CheckBox } from '../../../../core/design/checkbox/checkbox';
+import { environment } from '../../../../../environments/environment';
+import { ShowErrorPipe } from '../../../../core/pipes/show-error-pipe';
 
 type RegisterModel = RegisterRequest;
 
 const GENDERS = ['hombre', 'mujer', 'otro', 'no decirlo'];
 
+let INITIAL_REGISTER_MODEL: RegisterModel;
+if (environment.production) {
+  INITIAL_REGISTER_MODEL = {
+    email: '',
+    password: '',
+    username: '',
+    firstName: '',
+    surname: '',
+    gender: '',
+    rememberMe: false,
+    isOk: false,
+  };
+} else {
+  INITIAL_REGISTER_MODEL = {
+    email: 'sowabi5599@obcma.com',
+    password: '123456',
+    username: 'erni',
+    firstName: 'Ernestina',
+    surname: 'Pérez López',
+    gender: 'otro',
+    rememberMe: true,
+    isOk: true,
+  };
+}
+
 @Component({
-  imports: [FormRoot, FormField, Input, CheckBox, RadioButtons, Toolbar, ToolbarWidget],
+  imports: [FormRoot, FormField, Input, CheckBox, RadioButtons, Toolbar, ToolbarWidget, ShowErrorPipe],
   selector: 'alc-register-form',
   styleUrls: ['../forms.css'],
   styles: `
     form {
-      gap: .5rem;
+      gap: 0.5rem;
     }
     ul.error {
       list-style: none;
@@ -55,6 +82,11 @@ const GENDERS = ['hombre', 'mujer', 'otro', 'no decirlo'];
       font-size: 0.8rem;
       color: #666;
       margin-top: -1rem;
+    }
+    .error {
+      color: red;
+      font-size: 0.9rem;
+      margin-top: 1rem;
     }
   `,
   template: `
@@ -127,22 +159,18 @@ const GENDERS = ['hombre', 'mujer', 'otro', 'no decirlo'];
         </button>
       </div>
     </form>
+    @if (authStore.error()) {
+      <p class="error">
+        {{ authStore.error()  | showError }}
+      </p>
+    }
   `,
 })
 export class RegisterForm {
-  readonly #authStore = inject(AuthStore);
+  protected readonly authStore = inject(AuthStore);
   readonly genders = signal(GENDERS);
 
-  readonly #registerModelInitialState: RegisterModel = {
-    email: '',
-    password: '',
-    username: '',
-    firstName: '',
-    surname: '',
-    gender: '',
-    rememberMe: false,
-    isOk: false,
-  };
+  readonly #registerModelInitialState: RegisterModel = INITIAL_REGISTER_MODEL;
 
   // Signal representing the form model
   readonly #registerModel = signal<RegisterModel>(this.#registerModelInitialState);
@@ -176,7 +204,7 @@ export class RegisterForm {
         this.registerFieldTree().value().email.split('@')[0],
     };
     console.log('[RegisterForm] - request:', request);
-    this.#authStore.registerState(request);
+    this.authStore.registerState(request);
   }
 
   protected resetRegister() {
