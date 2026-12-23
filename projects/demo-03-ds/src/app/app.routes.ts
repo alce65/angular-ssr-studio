@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { MenuOption } from './core/types/menu.option';
+import { provideCloudinaryLoader } from '@angular/common';
 
 export const routes: Routes = [
   {
@@ -10,6 +11,16 @@ export const routes: Routes = [
   {
     path: 'home',
     loadComponent: () => import('./features/home/home-page'),
+  },
+  {
+    path: 'images',
+    loadComponent: () => import('./features/images/images-page'),
+    data: {
+      label: 'Images',
+    },
+    providers: [
+       provideCloudinaryLoader('https://res.cloudinary.com/dip7gfqzk/')
+    ]
   },
   {
     path: 'dashboard',

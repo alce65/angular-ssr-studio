@@ -572,3 +572,110 @@ Subida a Git/GitHub con el mensaje '[demo-03-ds] Add dialog and modal components
 git add .
 git commit -m "[demo-03-ds] Add dialog and modal components"
 ```
+
+## Imágenes
+
+En la página Home se muestra una imagen que se marca como prioritaria para su carga.
+
+Usamos la directiva `ngOptimizedImage` para optimizar la carga de imágenes en el proyecto demo-03-ds. Esta directiva permite cargar imágenes de manera eficiente, mejorando el rendimiento y la experiencia del usuario.
+
+```ts
+  <div class="image-container">
+    <img
+      [ngSrc]="image().url"
+      [alt]="image().alt"
+      [width]="image().intrinsicWidth"
+      [height]="image().intrinsicHeight"
+      priority
+    />
+  </div>
+```
+
+La directiva nos obliga a proporcionar el ancho y alto de la imagen, para que pueda calcular correctamente el espacio que ocupará en la página antes de que se cargue. Esto evita el reflujo de la página y mejora la experiencia del usuario. Si la imagen es responsive y cambia de tamaño según el dispositivo, debemos proporcionar los valores de ancho y alto de la imagen en su tamaño original (intrinsic), y la directiva se encargará de escalarla correctamente.
+
+### Nueva página ImagesPage
+
+Añadimos una nueva página ImagesPage para mostrar losuna serie de imágenes.
+
+```shell
+ng g c features/images/images-page --flat --project demo-03-ds
+```
+
+Se modifican para que funcionen como páginas:
+
+- export default
+- propiedad title()
+- stylesUrl: pages.css
+
+Se añaden las rutas correspondientes en el fichero app-routing.ts
+
+En el provider de la ruta se añade `provideCloudinaryLoader('https://res.cloudinary.com/dip7gfqzk/')` para que la directiva `ngOptimizedImage` pueda cargar las imágenes desde Cloudinary.
+
+```ts
+  {
+    path: 'images',
+    loadComponent: () => import('./features/images/images-page'),
+    data: {
+      label: 'Images',
+    },
+    providers: [
+       provideCloudinaryLoader('https://res.cloudinary.com/dip7gfqzk/')
+    ]
+  }
+```
+
+En la página añadimos una imagen desde Cloudinary:
+
+```html
+<img
+  [ngSrc]="image().url"
+  [alt]="image().alt"
+  [width]="image().intrinsicWidth"
+  [height]="image().intrinsicHeight"
+  priority
+/>
+```
+
+El resultado en el navegador es el siguiente:
+
+```html
+<img 
+  _ngcontent-ng-c960366814="" 
+  alt="Mujer extravagante con un perrito en brazos" 
+  width="624" 
+  height="416" 
+  priority="" 
+  loading="eager" 
+  fetchpriority="high" 
+  decoding="sync" 
+  ng-img="true" 
+  src="https://res.cloudinary.com/dip7gfqzk/image/upload/f_auto,q_auto/main-sample.png" 
+  srcset="https://res.cloudinary.com/dip7gfqzk/image/upload/f_auto,q_auto,w_624,h_416/main-sample.png 1x, https://res.cloudinary.com/dip7gfqzk/image/upload/f_auto,q_auto,w_1248,h_832/main-sample.png 2x">
+```
+
+Por defecto se definen 2 srcset, uno para 1x y otro para 2x, con el tamaño original de la imagen y la mitad del tamaño original. El segundo se utilizaría en pantallas retina o de alta densidad de píxeles. 
+
+1x: 624 x 416 43.3 kb
+2x: 1248 x 832 189 kb
+
+
+Añadimos por css un contenedor para la imagen:
+
+```css
+.image-container {
+  width: 80%;
+  margin: 0 auto;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+```
+
+Subida a Git/GitHub con el mensaje '[demo-03-ds] Add images page'
+
+```shell
+git add .
+git commit -m "[demo-03-ds] Add images page"
+```
