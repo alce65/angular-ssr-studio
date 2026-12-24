@@ -18,9 +18,7 @@ import { Component, signal } from '@angular/core';
     <hgroup>
       <h1>{{ title() }}</h1>
       <p>{{ description() }}</p>
-    </hgroup>
-
-    
+    </hgroup>    
   `,
 })
 export default class HomePage {
