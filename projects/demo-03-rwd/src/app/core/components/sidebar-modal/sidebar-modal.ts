@@ -20,32 +20,50 @@ import { Component, effect, ElementRef, model, viewChild } from '@angular/core';
           </svg>
         </button>
       </div>
-      <ng-content />
+      <button class="content" (click)="close()">
+        <ng-content />
+      </button>
     </dialog>
   `,
   styles: `
     .header {
       display: flex;
       justify-content: flex-end;
-      button {
-        background: none;
-        border: none;
-        cursor: pointer;
-        color: var(--color-primary);
-      }
+      margin-block-end: 1rem;
+    }
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-primary);
     }
 
     dialog {
       border: none;
       border-radius: 0.5rem;
       padding: 3rem;
-      width: 100%;
-      max-width: 400px;
+      width: 50%;
+      min-width: 240px;
       margin: 0;
       height: 100%;
       max-height: 100%;
       color: var(--color-primary);
       background-color: var(--color-background-primary);
+      opacity: 0;
+      translate: -100% 0;
+      transition: all 0.4s ease-in-out allow-discrete;
+
+      &[open] {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      @starting-style {
+        &[open] {
+          opacity: 0;
+          translate: -100% 0;
+        }
+      }
     }
   `,
 })

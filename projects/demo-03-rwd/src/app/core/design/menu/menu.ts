@@ -29,6 +29,13 @@ import { MenuOption } from '../../types/menu.option';
         color: inherit;
         text-decoration: none;
         font-weight: bold;
+        display: inline-block;
+        transition: transform 0.3s ease-in-out;
+      }
+
+      a:hover {
+        transform: scale(1.1);
+        transition: transform 0.3s ease-in-out;
       }
 
       .active {

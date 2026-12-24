@@ -55,7 +55,7 @@ import { Separator } from '../../design/separator/separator';
 
     .left-side {
       display: flex;
-      gap: 1rem;
+      gap: 2rem;
       align-items: center;
       a {
         text-decoration: none;
