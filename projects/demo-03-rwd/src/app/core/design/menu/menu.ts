@@ -22,6 +22,10 @@ import { MenuOption } from '../../types/menu.option';
         gap: 0.5rem;
         a {
           font-size: 1.8rem;
+          
+          @media (width >= 1024px) {
+            font-size: 1.4rem;
+          }
         }
       }
 

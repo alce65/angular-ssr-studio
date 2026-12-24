@@ -7,9 +7,10 @@ import { Socials } from './core/components/socials/socials';
 import { MENU_OPTIONS, MENU_OPTIONS_MOBILE } from './app.routes';
 import { Menu } from './core/design/menu/menu';
 import { MenuMobile } from './core/components/menu-mobile/menu-mobile';
+import { SidebarFixed } from './core/components/sidebar-fixed/sidebar-fixed';
 
 @Component({
-  imports: [RouterOutlet, Header, Menu, MenuMobile, Footer, Socials, LogoCoders],
+  imports: [RouterOutlet, Header, Menu, MenuMobile, Footer, Socials, LogoCoders, SidebarFixed],
   selector: 'alc-root',
   styles: `
     :host {
@@ -31,6 +32,13 @@ import { MenuMobile } from './core/components/menu-mobile/menu-mobile';
       position: relative;
     }
     .wide {
+      @media (min-width: 1024px) {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+    alc-menu-mobile {
       align-self: stretch;
       margin-inline: 5rem;
     }
@@ -41,10 +49,15 @@ import { MenuMobile } from './core/components/menu-mobile/menu-mobile';
       <alc-menu slot="menu" [options]="menuOptions()" />
       <alc-menu-mobile slot="menu-mobile" [options]="menuOptionsMobile()" [size]="'2rem'" />
     </alc-header>
-    <!-- <alc-separator /> -->
-    <main class="container">
-      <router-outlet />
-    </main>
+
+    <div class="wide">
+      <alc-sidebar-fixed>
+        <alc-menu [options]="menuOptions()" [vertical]="true" />
+      </alc-sidebar-fixed>
+      <main class="container">
+        <router-outlet />
+      </main>
+    </div>
 
     <alc-footer>
       <alc-socials slot="socials" />

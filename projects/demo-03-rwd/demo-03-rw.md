@@ -249,3 +249,55 @@ Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add menu m
 git add .
 git commit -m "[demo-03-rwd] Add menu mobile and sidebar modal"
 ```
+
+### Sidebar fixed en desktop (1024 px o más)
+
+Para pantallas de 1024 px o más, usamos un sidebar fijo a la izquierda de la pantalla.
+
+Creamos el correspondiente componente alc-sidebar-fixed:
+
+```shell
+ng g c core/components/sidebar-fixed --project demo-03-rwd
+```
+
+En el definimos un slot para proyectar un menu y usamos media queries para que solo se muestre en pantallas de 1024 px o más.
+
+```html
+  <ng-content></ng-content>
+```
+
+```css
+  :host {
+    display: none;
+
+    @media (min-width: 1024px) {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      width: 15rem;
+      padding: 1rem 0;
+      background-color: var(--color-background-primary);
+      color: var(--color-primary-hot);
+    }
+  }
+```
+
+En app añadimos el componente alc-sidebar-fixed y proyectamos el menu correspondiente en su interior:
+
+```html
+    <div class="wide">
+      <alc-sidebar-fixed>
+        <alc-menu [options]="menuOptions()" [vertical]="true" />
+      </alc-sidebar-fixed>
+      <main class="container">
+        <router-outlet />
+      </main>
+    </div>
+```
+
+Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add sidebar fixed'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add sidebar fixed"

@@ -12,7 +12,7 @@ import { Separator } from '../../design/separator/separator';
           <ng-content select="[slot='left']"></ng-content>
           <h2>{{ title() }}</h2>
         </a>
-        <div class="desktop">
+        <div class="middle-desktop">
           <ng-content select="[slot='menu']" />
         </div>
       </div>
@@ -115,10 +115,13 @@ import { Separator } from '../../design/separator/separator';
       }
     }
 
-    .desktop {
+    .middle-desktop {
       display: none;
       @media (width >= 640px) {
         display: block;
+      }
+      @media (width >= 1024px) {
+        display: none;
       }
     }
 
