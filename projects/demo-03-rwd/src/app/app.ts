@@ -4,11 +4,12 @@ import { Header } from './core/components/header/header';
 import { Footer } from './core/components/footer/footer';
 import { LogoCoders } from './core/components/logo-coders/logo-coders';
 import { Socials } from './core/components/socials/socials';
-import { MENU_OPTIONS } from './app.routes';
+import { MENU_OPTIONS, MENU_OPTIONS_MOBILE } from './app.routes';
 import { Menu } from './core/design/menu/menu';
+import { MenuMobile } from './core/components/menu-mobile/menu-mobile';
 
 @Component({
-  imports: [RouterOutlet, Header, Menu, Footer, Socials, LogoCoders],
+  imports: [RouterOutlet, Header, Menu, MenuMobile, Footer, Socials, LogoCoders],
   selector: 'alc-root',
   styles: `
     :host {
@@ -37,7 +38,8 @@ import { Menu } from './core/design/menu/menu';
   template: `
     <alc-header [title]="title()">
       <alc-logo-coders slot="left" size="2rem" />
-        <alc-menu slot="menu" [options]="menuOptions()" />
+      <alc-menu slot="menu" [options]="menuOptions()" />
+      <alc-menu-mobile slot="menu-mobile" [options]="menuOptionsMobile()" [size]="'2rem'" />
     </alc-header>
     <!-- <alc-separator /> -->
     <main class="container">
@@ -52,4 +54,5 @@ import { Menu } from './core/design/menu/menu';
 export class App {
   protected readonly title = signal('Demo-03-rwd');
   protected readonly menuOptions = signal(MENU_OPTIONS);
+  protected readonly menuOptionsMobile = signal(MENU_OPTIONS_MOBILE);
 }

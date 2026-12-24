@@ -63,10 +63,189 @@ Otros elementos copiados o similares a los del proyecto anterior
 
 Se sustituye 'demo 03-ds' por 'demo 03-rwd' en los ficheros en los que aparezca (index.html, app.ts, home-page)
 
-Se añade un nuevo commit con el mensaje '[demo-03-ds] Add other src files from demo-03'
+Se añade un nuevo commit con el mensaje '[demo-03-rwd] Add other src files from demo-03'
 
 ```shell
 git add .
-git commit -m "[demo-03-ds] Add src from demo-03"
+git commit -m "[demo-03-rwd] Add src from demo-03"
 ```
 
+Se añade una nueva página, para poder probar la navegación, mediante el comando:
+
+```shell
+ng g c features/about/about-page --flat --project demo-03-rwd
+```
+
+Se ajustan las características de las páginas:
+
+- export default
+- propiedad title()
+- stylesUrl: pages.css
+
+Se añaden las rutas correspondientes en el fichero app-routing.ts
+
+Se añaden los environments de desarrollo y producción, con las propiedades production y title del proyecto demo-03-rwd
+
+```shell
+ng g environments --project demo-03-rwd
+```
+
+Se añade un nuevo commit con el mensaje '[demo-03-rwd] Add about page and environments'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add about page and environments"
+```
+
+## Nuevos componentes del design system
+
+Añadimos componentes para 
+
+- el icono para el menu en el modo mobile (burger menu) 
+- el sidebar para el menu en el modo mobile cuando el usuario pulsa el icono del menu.
+
+
+````shell
+ng g c src/core/components/menu-mobile --flat --project demo-03-rwd
+ng g c src/core/components/sidebar-modal --flat --project demo-03-rwd
+````
+
+###  Menu mobile
+
+El menu mobile lo mostramos en el header y tiene dos partes:
+
+- el icono del menu, que se muestra en el header
+- el componente del sidebar que se muestra cuando el usuario pulsa el icono del menu
+
+```html
+  <nav>
+    <button id="menu-icon" (click)="openMenu()">
+      <svg>...</svg>
+    </button>
+  </nav>
+  <alc-side-bar [(isOpen)]="isOpen">
+    <alc-menu [options]="options()" [vertical]="true" />
+  </alc-side-bar>
+```
+
+En el componente se definen
+
+- propiedad isOpen, que es un signalModel de tipo booleano, 
+- propiedad options, que es un input de tipo MenuOption[] y es requerida
+
+```ts
+export class MenuMobile {
+  protected readonly isOpen = model(false);
+  public readonly options = input.required<MenuOption[]>();
+  public readonly size = input('3rem');
+
+  openMenu() {
+    this.isOpen.set(true);
+  }
+}
+```
+
+El handler del icono cambia a true la signalModel isOpen.
+
+La signalModel isOpen se pasa al componente alc-side-bar mediante property binding, para que el sidebar se muestre cuando isOpen es true.
+
+El componente alc-menu se proyecta dentro del sidebar y recibe las opciones del menu mediante property binding y el atributo vertical en true.
+
+### Sidebar modal
+
+Es una variación de modal que ya tenemos en el design system, pero 
+
+- se muestra desde el lateral de la pantalla y no desde el centro.
+- tiene un icono de cerrar en la parte superior derecha, que permite cerrar el sidebar modal.
+- recibe como proyección de contenido un componente alc-menu, que es el menu del sidebar.
+
+```html
+  <dialog #dialog>
+    <div class="header">
+      <button (click)="close()" title="Cerrar" aria-label="Cerrar modal">
+    <svg>...</svg>
+      </button>
+    </div>
+    <ng-content />
+  </dialog>
+```
+
+El componente 
+
+- tiene una signalModel isOpen, de tipo booleano.
+- un viewChild para el elemento dialog del template, que nos permite abrir y cerrar el modal desde el código.
+- un efecto que se ejecuta cuando cambia el valor de isOpen, para abrir o cerrar el modal según corresponda, con los métodos showModal() y close() nativos del elemento dialog.
+
+```ts
+export class SidebarModal {
+  readonly isOpen = model(false);
+  protected readonly dialogElementRef = viewChild<ElementRef<HTMLDialogElement>>('dialog');
+  constructor() {
+    effect(() => {
+      if (this.isOpen()) {
+        this.dialogElementRef()?.nativeElement.showModal();
+      } else {
+        this.dialogElementRef()?.nativeElement.close();
+      }
+    });
+  }
+
+  close() {
+    this.isOpen.set(false);
+  }
+}
+```
+
+### Header y App
+
+En el header tenemos dos slots que reciben contenido orrespondiente a los menús y se muestran según el tamaño de la pantalla utilizando media queries: 
+
+```html
+...
+<div class="desktop">
+  <ng-content select="[slot='menu']" />
+</div>
+...
+<div class="mobile">
+  <ng-content select="[slot='menu-mobile']" />
+</div>
+```
+
+```css
+.desktop {
+  display: none;
+  @media (width >= 640px) {
+    display: block;
+  }
+}
+
+.mobile {
+  @media (width >= 640px) {
+    display: none;
+  }
+}
+```
+
+En el app se proyectan los menús correspondientes en cada slot:
+
+```html
+ <alc-header [title]="title()">
+  <alc-logo-coders slot="left" size="2rem" />
+  <alc-menu slot="menu" [options]="menuOptions()" />
+  <alc-menu-mobile slot="menu-mobile" [options]="menuOptionsMobile()" [size]="'2rem'" />
+</alc-header>
+```
+
+En el componente app se definen las opciones de los menús, que son diferentes para desktop y mobile. Ambas viene generadas por el fichero de rutas
+
+```ts
+  protected readonly menuOptions = signal(MENU_OPTIONS);
+  protected readonly menuOptionsMobile = signal(MENU_OPTIONS_MOBILE);
+```
+
+Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add menu mobile and sidebar modal'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add menu mobile and sidebar modal"
+```

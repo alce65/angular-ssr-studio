@@ -2,7 +2,6 @@ import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Separator } from '../../design/separator/separator';
 
-
 @Component({
   selector: 'alc-header',
   imports: [RouterLink, Separator],
@@ -13,7 +12,9 @@ import { Separator } from '../../design/separator/separator';
           <ng-content select="[slot='left']"></ng-content>
           <h2>{{ title() }}</h2>
         </a>
-        <ng-content select="[slot='menu']" />
+        <div class="desktop">
+          <ng-content select="[slot='menu']" />
+        </div>
       </div>
 
       <div class="right-side">
@@ -22,10 +23,15 @@ import { Separator } from '../../design/separator/separator';
           <!-- <alc-user />
           <p>{{ authStore.userState()?.username }}</p> -->
         </div>
+        <div class="mobile">
+          <ng-content select="[slot='menu-mobile']" />
+        </div>
+
         <div class="system-icons">
           <!-- <alc-toggle /> -->
         </div>
       </div>
+
       <div class="bottom-row">
         <div class="second-line">
           <!-- <alc-search /> -->
@@ -41,7 +47,8 @@ import { Separator } from '../../design/separator/separator';
     }
 
     header {
-      padding: 1rem 2rem;
+      /* padding: 1rem 2rem; */
+      padding: 1rem;
       display: grid;
       grid-template-columns: minmax(auto, max-content) 1fr minmax(auto, max-content);
     }
@@ -80,7 +87,7 @@ import { Separator } from '../../design/separator/separator';
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 0.5rem;
+      /* gap: 0.5rem; */
 
       .user-icons {
         display: flex;
@@ -105,6 +112,19 @@ import { Separator } from '../../design/separator/separator';
         justify-content: space-between;
         align-items: center;
         gap: 1rem;
+      }
+    }
+
+    .desktop {
+      display: none;
+      @media (width >= 640px) {
+        display: block;
+      }
+    }
+
+    .mobile {
+      @media (width >= 640px) {
+        display: none;
       }
     }
   `,

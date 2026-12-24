@@ -19,6 +19,7 @@ import { MenuOption } from '../../types/menu.option';
 
       .vertical {
         flex-direction: column;
+        gap: 0.5rem;
         a {
           font-size: 1.8rem;
         }
@@ -41,7 +42,7 @@ import { MenuOption } from '../../types/menu.option';
   `,
   template: `
     <nav>
-      <menu>
+      <menu [class.vertical]="vertical()">
         @for (option of options(); track option.label) {
           <li>
             <a [routerLink]="option.path" [routerLinkActive]="'active'">{{ option.label }}</a>
@@ -53,4 +54,5 @@ import { MenuOption } from '../../types/menu.option';
 })
 export class Menu {
   readonly options = input.required<MenuOption[]>();
+  readonly vertical = input(false);
 }
