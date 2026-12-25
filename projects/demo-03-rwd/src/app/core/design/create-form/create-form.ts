@@ -53,7 +53,6 @@ export type FormStructureItem = InputItem | CheckBoxItem | RadioButtonsItem | Se
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      width: 80vw;
       max-width: 400px;
     }
   `,
@@ -79,7 +78,7 @@ export type FormStructureItem = InputItem | CheckBoxItem | RadioButtonsItem | Se
           [label]="submitLabel()"
           [disabled]="loginFieldTree()().invalid()"
         />
-        <alc-button [label]="resetLabel()" type="reset" 
+        <alc-button [label]="resetLabel()" type="reset"
         [disabled]="!loginFieldTree()().dirty"
         (click)="resetEvent.emit()" />
       </alc-button-group>

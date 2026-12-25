@@ -365,3 +365,81 @@ Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add dashbo
 git add .
 git commit -m "[demo-03-rwd] Add dashboard page with responsive components"
 ```
+
+## Formulario responsive
+
+Añadimos la página form-page, copiada desde demo-03-ds.
+
+En ella se usan componentes del design system que ya hemos copiado desde demo-03-ds.
+
+- CreateForm
+- Input
+- Select
+- RadioButtons
+- Checkbox
+- ButtonGroup
+- Button
+
+Para que el formulario sea responsive, necesitamos un ajuste en el tamaño mínimo definido en el body, para que no aplique incorrectamente en el momento en que aparece la barra de scroll vertical en la pantalla. Por ello, cambiamos el valor de min-width en el body de 360px a un valor calculado
+
+```css
+body {
+  min-width: calc(360px - (100vw - 100%));
+}
+```
+
+Además, en el componente CreateForm, el ancho del formulario no se indica en vw, sino en porcentaje, para que se ajuste al tamaño de la pantalla.
+
+```css
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 400px;
+  }
+```
+
+Creamos un nuevo componente para mostrar información pre-formateada cuando estemos en desarrollo, para poder ver el valor del formulario en tiempo real. 
+
+```shell
+ng g c core/design/pre --project demo-03-rwd
+```
+
+Recibirá un input requerido de tipo object y mostrará su valor en formato JSON, usando el pipe JsonPipe de Angular.
+
+```ts
+@Component({
+  imports: [JsonPipe],
+
+  selector: 'alc-pre',
+  styles: `
+    pre {
+      background-color: var(--gray-100);
+      padding: 1rem;
+      border-radius: 10px;
+      text-indent: -2rem;
+    }
+  `,
+  template: `
+    <pre>
+     {{ object() | json }}
+    </pre>
+  `,
+})
+export class Pre {
+  public readonly object = input.required<object>();
+}
+```
+
+En el componente form-page, añadimos el componente alc-pre y le pasamos como input el valor del formulario, para que se muestre en tiempo real.
+
+```html
+  <alc-pre [object]="loginFieldTree().value()" />
+```
+
+Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add form page with responsive components'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add form page with responsive components"
+```

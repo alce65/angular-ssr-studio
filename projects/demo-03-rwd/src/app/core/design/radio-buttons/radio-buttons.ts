@@ -37,8 +37,8 @@ type SelectOption = string | { value: string; message: string };
       margin-bottom: 1rem;
       border-radius: 0.5rem;
       display: flex;
-      gap: 1rem;
       flex-wrap: wrap;
+      gap: 1rem;
       justify-content: space-around;
     }
 
@@ -51,6 +51,7 @@ type SelectOption = string | { value: string; message: string };
       appearance: none;
       -webkit-appearance: none;
       -moz-appearance: none;
+      display: flex;
 
       span {
         color: color-mix(in srgb, var(--color-primary) 85%, transparent);

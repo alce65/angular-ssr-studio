@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
-import { DynamicCheckBox } from '../../../core/design/checkbox/checkbox';
 
 @Component({
-  imports: [DynamicCheckBox],
+  imports: [],
   selector: 'alc-sidebar-fixed',
   styles: `
     :host {

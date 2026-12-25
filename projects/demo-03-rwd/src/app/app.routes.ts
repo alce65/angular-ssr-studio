@@ -22,6 +22,14 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'form',
+    loadComponent: () => import('./features/form/form-page'),
+    title: 'Form | ' + environment.title,
+    data: {
+      label: 'Form',
+    },
+  },
+  {
     path: 'about',
     loadComponent: () => import('./features/about/about-page'),
     title: 'About | ' + environment.title,
