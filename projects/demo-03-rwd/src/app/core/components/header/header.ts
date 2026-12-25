@@ -1,10 +1,12 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Separator } from '../../design/separator/separator';
+import { User } from '../user/user';
+import { AuthStore } from '../../../features/auth/services/auth-store';
 
 @Component({
   selector: 'alc-header',
-  imports: [RouterLink, Separator],
+  imports: [RouterLink, Separator, User],
   template: `
     <header class="container">
       <div class="left-side">
@@ -18,13 +20,13 @@ import { Separator } from '../../design/separator/separator';
       </div>
 
       <div class="right-side">
-        <div class="user-icons">
-          <!-- User Icons -->
-          <!-- <alc-user />
-          <p>{{ authStore.userState()?.username }}</p> -->
-        </div>
         <div class="mobile">
           <ng-content select="[slot='menu-mobile']" />
+        </div>
+        <div class="user-icons">
+          <!-- User Icons -->
+          <alc-user />
+          <p>{{ user() }}</p>
         </div>
 
         <div class="system-icons">
@@ -85,9 +87,15 @@ import { Separator } from '../../design/separator/separator';
     .right-side {
       min-width: 5rem;
       display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      /*
       flex-direction: column;
       align-items: flex-end;
-      /* gap: 0.5rem; */
+
+      gap: 0.5rem;
+
+      */
 
       .user-icons {
         display: flex;
@@ -134,5 +142,6 @@ import { Separator } from '../../design/separator/separator';
 })
 export class Header {
   readonly title = input.required<string>();
-  // readonly authStore = inject(AuthStore);
+  readonly authStore = inject(AuthStore);
+  readonly user = computed<string | undefined>(() => this.authStore.userState()?.username);
 }

@@ -38,10 +38,10 @@ import { SidebarFixed } from './core/components/sidebar-fixed/sidebar-fixed';
         justify-content: center;
       }
     }
-    alc-menu-mobile {
+   /*  alc-menu-mobile {
       align-self: stretch;
       margin-inline: 5rem;
-    }
+    } */
   `,
   template: `
     <alc-header [title]="title()">

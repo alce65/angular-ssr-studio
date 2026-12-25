@@ -41,7 +41,7 @@ import { Component, effect, ElementRef, model, viewChild } from '@angular/core';
     dialog {
       border: none;
       border-radius: 0.5rem;
-      padding: 3rem;
+      padding: 3rem 2rem;
       width: 50%;
       min-width: 240px;
       margin: 0;

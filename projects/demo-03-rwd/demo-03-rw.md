@@ -443,3 +443,60 @@ Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add form p
 git add .
 git commit -m "[demo-03-rwd] Add form page with responsive components"
 ```
+
+## Auth feature
+
+## Auth store and user icon 
+
+Creamos un servicio AuthStore para gestionar el estado de autenticación del usuario, con las propiedades isLoading, error y user.
+
+```shell
+ng g s features/auth/services/auth-store --project demo-03-rwd
+```
+
+De momento nos limitamos a definir las propiedades privadas de tipo signal que representan el estado de la autenticación, y sus correspondientes propiedades públicas de tipo signal de solo lectura que exponen el estado de autenticación.
+
+```ts
+interface User  {
+  id: number;
+  username: string;
+};
+
+@Service()
+export class AuthStore {
+  readonly #isLoading = signal(false);
+  readonly #user = signal<User | null>(null);
+  readonly #error = signal<Error | null>(null);
+
+  public readonly isLoading = this.#isLoading.asReadonly();
+  public readonly user = this.#user.asReadonly();
+  public readonly error = this.#error.asReadonly();
+}
+```
+
+Añadimos en el core el componente user que copiamos desde otros proyectos.
+
+En el componente Header, añadimos el componente alc-user y mostramos el nombre del usuario autenticado, usando la propiedad user del AuthStore.
+
+```html
+  <div class="user-icons">
+    <!-- User Icons -->
+    <alc-user />
+    <p>{{ user() }}</p>
+  </div>
+```
+
+```ts
+  readonly user = computed(() => this.authStore.user()?.username ?? 'Guest');
+```
+
+Probando un usuario desde el código, podemos ver como se muestra el nombre del usuario en el header, junto con los iconos para el perfil y el logout.
+
+Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add auth store and user icon'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add auth store and user icon"
+```
+
+
