@@ -605,3 +605,13 @@ git add .
 git commit -m "[demo-03-rwd] Add login, register and profile pages"
 git push
 ```
+Nota: Eliminamos la carpeta _resources_ del proyecto a nivel de Git/Github:
+
+- la añadimos a .gitignore
+- eliminamos del control de versiones con el comando:
+
+```shell
+git rm -r --cached _resources
+git add .
+git commit -m "Removed _resources now referenced in .gitignore"
+```
