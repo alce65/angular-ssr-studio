@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { MenuOption } from './core/types/menu.option';
 import { environment } from '../environments/environment';
+import { provideCloudinaryLoader } from '@angular/common';
 
 export const routes: Routes = [
   {
@@ -28,6 +29,15 @@ export const routes: Routes = [
     data: {
       label: 'Form',
     },
+  },
+  {
+    path: 'lands',
+    loadChildren: () => import('./features/lands/routes/lands.routes'),
+    title: 'Lands | ' + environment.title,
+    data: {
+      label: 'Lands',
+    },
+    providers: [provideCloudinaryLoader(environment.imagesUrl)],
   },
   {
     path: 'about',

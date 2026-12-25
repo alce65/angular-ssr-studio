@@ -1,5 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, signal } from '@angular/core';
+import { ImageInfo } from '../../core/types/image';
 
 @Component({
   imports: [NgOptimizedImage],
@@ -45,7 +46,7 @@ import { Component, signal } from '@angular/core';
 export default class AboutPage {
   protected readonly title = signal('Acerca de Demo 03 RWD Home Page');
   protected readonly description = signal('Aplicación demo de Responsive Web Design.');
-  protected readonly image = signal({
+  protected readonly image = signal<ImageInfo>({
     url: '/angular-advanced.webp',
     alt: 'Presentación de Angular Avanzado',
     intrinsicWidth: 1024,

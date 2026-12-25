@@ -1,4 +1,26 @@
-## Demo-03-rwd - Responsive Web Design
+# Demo-03-rwd - Responsive Web Design
+
+- [Demo-03-rwd - Responsive Web Design](#demo-03-rwd---responsive-web-design)
+  - [Introducción](#introducción)
+  - [Página About inicial](#página-about-inicial)
+  - [Nuevos componentes del design system](#nuevos-componentes-del-design-system)
+    - [Menu mobile](#menu-mobile)
+    - [Sidebar modal](#sidebar-modal)
+  - [Cambios en el layout](#cambios-en-el-layout)
+    - [Header y App](#header-y-app)
+    - [Sidebar fixed en desktop (1024 px o más)](#sidebar-fixed-en-desktop-1024-px-o-más)
+  - [About page: Imagen responsive](#about-page-imagen-responsive)
+  - [Dashboard page](#dashboard-page)
+  - [Formulario responsive](#formulario-responsive)
+  - [Auth feature](#auth-feature)
+    - [Auth store and user icon](#auth-store-and-user-icon)
+    - [Login, Register \& Profile pages](#login-register--profile-pages)
+  - [Lands feature: imágenes](#lands-feature-imágenes)
+    - [Lands page](#lands-page)
+    - [Details page](#details-page)
+
+
+## Introducción
 
 Elementos del design system para otros proyectos
 
@@ -69,6 +91,8 @@ Se añade un nuevo commit con el mensaje '[demo-03-rwd] Add other src files from
 git add .
 git commit -m "[demo-03-rwd] Add src from demo-03"
 ```
+
+## Página About inicial
 
 Se añade una nueva página, para poder probar la navegación, mediante el comando:
 
@@ -196,9 +220,11 @@ export class SidebarModal {
 }
 ```
 
+## Cambios en el layout
+
 ### Header y App
 
-En el header tenemos dos slots que reciben contenido orrespondiente a los menús y se muestran según el tamaño de la pantalla utilizando media queries: 
+En el header tenemos dos slots que reciben contenido correspondiente a los menús y se muestran según el tamaño de la pantalla utilizando media queries: 
 
 ```html
 ...
@@ -303,7 +329,7 @@ git add .
 git commit -m "[demo-03-rwd] Add sidebar fixed"
 ```
 
-## Imagen responsive
+## About page: Imagen responsive
 
 En la página about-page añadimos una imagen responsive, usando el componente NgOptimizedImage de Angular.
 
@@ -446,7 +472,7 @@ git commit -m "[demo-03-rwd] Add form page with responsive components"
 
 ## Auth feature
 
-## Auth store and user icon 
+### Auth store and user icon 
 
 Creamos un servicio AuthStore para gestionar el estado de autenticación del usuario, con las propiedades isLoading, error y user.
 
@@ -501,7 +527,7 @@ git add .
 git commit -m "[demo-03-rwd] Add auth store and user icon"
 ```
 
-## Login, Register & Profile pages
+### Login, Register & Profile pages
 
 Desde proyectos anteriores, copiamos en feature/auth las páginas de login, register y profile, junto con sus correspondientes rutas, que registramos como loadChildren en el fichero app.routes.ts 
 
@@ -605,6 +631,9 @@ git add .
 git commit -m "[demo-03-rwd] Add login, register and profile pages"
 git push
 ```
+
+## Lands feature: imágenes
+
 Nota: Eliminamos la carpeta _resources_ del proyecto a nivel de Git/Github:
 
 - la añadimos a .gitignore
@@ -614,4 +643,124 @@ Nota: Eliminamos la carpeta _resources_ del proyecto a nivel de Git/Github:
 git rm -r --cached _resources
 git add .
 git commit -m "Removed _resources now referenced in .gitignore"
+```
+
+Añadimos una nueva página **lands-page**, que muestra imágenes de paisajes (lands) y otra **details-page**, para mostrar una sola imagen, permitiendo navegar entre ellas con botones next y previous 
+
+```shell
+ng g c features/lands/pages/lands-page --flat --project demo-03-rwd
+ng g c features/lands/pages/detail-page --flat --project demo-03-rwd
+```
+
+Se ajustan las características de las páginas:
+
+- export default
+- propiedad title()
+- stylesUrl: pages.css
+
+Se añaden la rutas correspondientes en el fichero app-routing.ts, y las rutas hijas en el fichero **lands.routes.ts**, con parámetros en el caso de la segunda página, para poder mostrar la imagen correspondiente según el id que se pase en la ruta.
+
+En la ruta se añade el provider de Cloudinary, para que el componente NgOptimizedImage pueda cargar las imágenes desde la url de Cloudinary definida en los environments.
+
+```ts
+    providers: [provideCloudinaryLoader(environment.imagesUrl)],
+```
+
+En los **environments** añadimos la propiedad imagesUrl con la url de cloudinary donde se encuentran las imágenes de paisajes.
+
+```ts
+  imagesUrl: 'https://res.cloudinary.com/dip7gfqzk/'
+```
+
+Para disponer de las imágenes de paisajes, las subimos a Cloudinary y obtenemos la url de cada imagen. Creamos un fichero **images-data.ts** que contiene un array de objetos con la información de cada imagen, de acuerdo con el **interface** definido.
+
+```ts
+export interface ImageInfo {
+  id?: number;
+  url: string;
+  alt: string;
+  intrinsicWidth: number;
+  intrinsicHeight: number;
+}
+```
+
+### Lands page
+
+En la página lands-page, mostramos todas las imágenes de paisajes en un grid, usando el componente NgOptimizedImage de Angular para que las imágenes sean responsive y se carguen de forma optimizada.
+
+```html
+<section aria-label="Imágenes">
+  <div class="image-container">
+    @for (image of images(); track image.id) {
+      <a [routerLink]="['/lands', image.id]" [title]="image.alt">
+        <img
+          [ngSrc]="'lands/' + image.url"
+          [alt]="image.alt"
+          [width]="image.intrinsicWidth"
+          [height]="image.intrinsicHeight"
+          sizes="80vw, (min-width: 764px) 35vw, (min-width: 1024px) 25vw, (min-width: 1318px) 20vw"
+        />
+      </a>
+    }
+  </div>
+</section>
+```
+```ts
+  protected readonly images = signal<ImageInfo[]>(IMAGES_INFO);
+```
+
+El css define un grid que se adapta al tamaño de la pantalla gracias a la propiedad `repeat(auto-fit, minmax(300px, 1fr))`, sin necesidad de media queries.
+
+```css
+    .image-container {
+      display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      justify-items: center;
+      align-items: center;
+    }
+```
+
+### Details page
+
+Nota: como indica Angular, debemos añadir en el index.html la precarga de las imágenes que se van a mostrar:
+
+```html
+<link rel="preconnect" href="https://res.cloudinary.com">
+```
+
+En esta página mostramos una sola imagen de paisaje, según el id que se pase en la ruta. El componente define
+
+- un parameter de tipo signal para el id de la imagen, que se obtiene de la ruta mediante el provider `withComponentInputBindings()`
+- una signal con el array de imágenes, que se obtiene del fichero images-data.ts
+- una signalComputed con la imagen actual, que se obtiene buscando en el array de imágenes la que tiene el id correspondiente.
+- el título de la imagen actual, que se muestra en el header de la página y en el atributo title del elemento img.
+
+
+```ts
+  readonly id = input<string>();
+  protected readonly images = signal<ImageInfo[]>(IMAGES_INFO);
+  protected readonly image = computed<ImageInfo>(
+    () =>
+      this.images().find((image) => image.id?.toString() === this.id()) || {
+        ...IMAGE_DEFAULT,
+      },
+  );
+  protected readonly title = computed(() => this.image()?.alt);
+  protected readonly description = signal(
+    'Página de detalle de imágenes de paisajes (lands) para Responsive Web Design',
+  );
+```
+```html
+<hgroup>
+  <h1>{{ title() }}</h1>
+  <p>{{ description() }}</p>
+</hgroup>
+```
+
+Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add lands and initial details pages'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add lands and details pages"
 ```
