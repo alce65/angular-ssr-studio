@@ -8,7 +8,7 @@ import { Component, input } from '@angular/core';
   styles: `
     :host:has(.expand) {
       display: block;
-      flex: 1;
+      flex: 1 1 auto;
     }
 
     [ngToolbarWidget].expand {
@@ -16,14 +16,19 @@ import { Component, input } from '@angular/core';
     }
 
     [ngToolbarWidget] {
-      font-size: 1rem;
+   font-size: 1rem;
+        padding: 0.5rem 1rem;
       color: var(--color-background);
       background-color: var(--color-primary);
-      padding: 0.5rem 1rem;
       border: none;
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.3s ease-in-out;
+
+      @media (width >= 640px) {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+      }
 
       &:hover {
         background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);

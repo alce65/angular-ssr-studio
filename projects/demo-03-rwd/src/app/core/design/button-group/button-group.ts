@@ -7,6 +7,7 @@ import { Component } from '@angular/core';
   styles: `
     :host {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       gap: 1rem;
     }

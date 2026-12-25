@@ -14,12 +14,17 @@ import { Button } from '../button/button';
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      max-width: 60%;
       position: fixed;
       top: 10%;
-      left: 50%;
-      transform: translate(-50%, -50%);
       z-index: 1000;
+      min-width: 300px;
+      max-width: 60%;
+      
+      @media (width >= 640px) {
+        max-width: 50%;
+        left: 50%;
+        transform: translate(-50%, -30%);
+      }
     }
   `,
   template: `
@@ -32,7 +37,7 @@ import { Button } from '../button/button';
         <p>Are you sure you want to perform this action?</p>
       }
 
-      
+
     <alc-button-group>
       <alc-button (click)="close()" [label]="'Cancelar'" />
       <alc-button (click)="close(true)" [label]="'Confirmar'" />

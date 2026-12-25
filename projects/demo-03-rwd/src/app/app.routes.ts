@@ -14,6 +14,14 @@ export const routes: Routes = [
     title: 'Home | ' + environment.title,
   },
   {
+    path: 'dashboard',
+    loadComponent: () => import('./features/dashboard/dashboard-page'),
+    title: 'Dashboard | ' + environment.title,
+    data: {
+      label: 'Dashboard',
+    },
+  },
+  {
     path: 'about',
     loadComponent: () => import('./features/about/about-page'),
     title: 'About | ' + environment.title,

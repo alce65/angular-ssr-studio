@@ -301,3 +301,67 @@ Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add sideba
 ```shell
 git add .
 git commit -m "[demo-03-rwd] Add sidebar fixed"
+```
+
+## Imagen responsive
+
+En la página about-page añadimos una imagen responsive, usando el componente NgOptimizedImage de Angular.
+
+```ts
+  protected readonly image = signal({
+    url: '/angular-advanced.webp',
+    alt: 'Presentación de Angular Avanzado',
+    intrinsicWidth: 1024,
+    intrinsicHeight: 1024,
+  });
+```
+
+```html
+    <div class="image-container">
+      <img
+        [ngSrc]="image().url"
+        [alt]="image().alt"
+        [width]="image().intrinsicWidth"
+        [height]="image().intrinsicHeight"
+        priority
+      />
+    </div>
+```
+
+```css
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 600px;
+      object-fit: cover;
+    }
+```
+
+Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add responsive image in about-page'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add responsive image in about-page"
+```
+
+## Dashboard page
+
+Incorporamos la página dashboard-page desde el proyecto demo-03-ds, para probar la navegación entre páginas y el diseño responsive. Añadimos la ruta correspondiente en el fichero app.routes.ts.
+
+En ella se incluyen componentes del design system que ya hemos copiado desde demo-03-ds.
+
+- Card
+- ButtonGroup
+- Button
+- Dialog
+- Modal
+
+Los cuatro últimos componentes los hemos modificado para que sean responsive, añadiendo media queries en sus estilos.
+
+Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add dashboard page with responsive components'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add dashboard page with responsive components"
+```
