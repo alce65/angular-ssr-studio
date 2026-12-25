@@ -467,10 +467,12 @@ export class AuthStore {
   readonly #isLoading = signal(false);
   readonly #user = signal<User | null>(null);
   readonly #error = signal<Error | null>(null);
+   readonly #hasRegisterPending = signal(false);
 
   public readonly isLoading = this.#isLoading.asReadonly();
   public readonly user = this.#user.asReadonly();
   public readonly error = this.#error.asReadonly();
+  public readonly hasRegisterPending = this.#hasRegisterPending.asReadonly();
 }
 ```
 
@@ -499,4 +501,107 @@ git add .
 git commit -m "[demo-03-rwd] Add auth store and user icon"
 ```
 
+## Login, Register & Profile pages
 
+Desde proyectos anteriores, copiamos en feature/auth las páginas de login, register y profile, junto con sus correspondientes rutas, que registramos como loadChildren en el fichero app.routes.ts 
+
+En el **servicio AuthStore**, añadimos los métodos login, register, logout y completeRegister, que actualizan el estado de autenticación del usuario.
+
+De momento no tienen funcionalidad real, solo modifican los estados con cierto retardo para simular la interacción con un backend.
+
+```ts
+  login() {
+    console.log('[AuthStore] login()');
+    this.#isLoading.set(true);
+    setTimeout(() => {
+      this.#userState.set(USER_DEMO);
+      this.#isLoading.set(false);
+      this.router.navigate(['/home']);
+    }, 500);
+  }
+
+  logout() {
+    console.log('[AuthStore] logout()');
+    this.#isLoading.set(true);
+    setTimeout(() => {
+      this.#userState.set(null);
+      this.#isLoading.set(false);
+      this.router.navigate(['/home']);
+    }, 500);
+  }
+
+  register() {
+    console.log('[AuthStore] register()');
+    this.#isLoading.set(true);
+    setTimeout(() => {
+      this.#isLoading.set(false);
+      this.#hasRegisterPending.set(true);
+    }, 500);
+  }
+
+  completeRegister() {
+    console.log('[AuthStore] completeRegister()');
+    this.#hasRegisterPending.set(false);
+  }
+```
+
+Las **rutas** incluyen la posibilidad de recibir parámetros, por lo que la configuración de las rutas en app.config.ts incluye en la definición del provider la función `withComponentInputBindings()` para que los parámetros de la ruta se pasen como inputs a los componentes de las páginas.
+
+La rutas de login distingue por parameters entre login y logout y podría diferenciar entre distintos tipos de login, como email-password, google, facebook, etc.
+
+La ruta de profile distingue entre show y edit, para mostrar el perfil o editarlo.
+
+```ts
+export const authRoutes: Routes = [
+  {
+    path: 'login',
+    redirectTo: 'login/on',
+    pathMatch: 'full',
+  },
+  {
+    path: 'login/:type',
+    title: `User | ${environment.title}`,
+    loadComponent: () => import('../pages/login-page'),
+  },
+  {
+    path: 'register',
+    title: `Registro | ${environment.title}`,
+    loadComponent: () => import('../pages/register-page'),
+  },
+  {
+    path: 'profile',
+    redirectTo: 'profile/show',
+    pathMatch: 'full',
+  },
+    {
+    path: 'profile/:type',
+    loadComponent: () => import('../pages/profile-page'),
+    title: `Perfil | ${environment.title}`,
+    // canActivate: [loggedGuard],
+  },
+];
+```
+
+La **página de login**, según el parámetro que reciba, muestra 
+
+- un botón para simular el login y 
+- otro para simular el logout, 
+ 
+Ambos que llaman a los métodos correspondientes del AuthStore.
+
+La **página de register** muestra un botón para simular el registro, que llama al método register del AuthStore y muestra un modal de información cuando el registro es exitoso. Al cerrarse el modal, se llama al método
+
+La **página del perfil** muestra el nombre del usuario autenticado y 
+
+- un botón para simular la edición del perfil, que navega a la ruta profile/edit
+- un botón para simular que se guardan los campos editados del perfil, que navega de regreso a la ruta profile/show
+
+Se completa así la navegación entre los elemento, sin ninguna funcionalidad real de backend, pero con la estructura de rutas y páginas que nos permitirá añadir en el futuro los componentes de formularios y las interacciones con el backend a traves de un nuevo servicio auth-repo.
+
+Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add login, register and profile pages'
+
+```shell
+git add .
+git commit -m "[demo-03-rwd] Add login, register and profile pages"
+git push
+```

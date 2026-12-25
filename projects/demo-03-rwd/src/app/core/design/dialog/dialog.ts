@@ -1,4 +1,4 @@
-import { Component, model } from '@angular/core';
+import { Component, input, model } from '@angular/core';
 import { ButtonGroup } from '../button-group/button-group';
 import { Button } from '../button/button';
 
@@ -19,7 +19,7 @@ import { Button } from '../button/button';
       z-index: 1000;
       min-width: 300px;
       max-width: 60%;
-      
+
       @media (width >= 640px) {
         max-width: 50%;
         left: 50%;
@@ -37,16 +37,21 @@ import { Button } from '../button/button';
         <p>Are you sure you want to perform this action?</p>
       }
 
-
-    <alc-button-group>
-      <alc-button (click)="close()" [label]="'Cancelar'" />
-      <alc-button (click)="close(true)" [label]="'Confirmar'" />
-    </alc-button-group>
-
+      @if (type() === 'confirm') {
+        <alc-button-group>
+          <alc-button (click)="close()" [label]="'Cancelar'" />
+          <alc-button (click)="close(true)" [label]="'Confirmar'" />
+        </alc-button-group>
+      } @else {
+        <alc-button-group>
+          <alc-button (click)="close(true)" [label]="'Continuar'" />
+        </alc-button-group>
+      }
     </dialog>
   `,
 })
 export class Dialog {
+  readonly type = input('confirm');
   readonly isOpen = model(true);
   readonly hasConfirmed = model(false);
 

@@ -1,4 +1,4 @@
-import { Component, effect, ElementRef, model, viewChild } from '@angular/core';
+import { Component, effect, ElementRef, input, model, viewChild } from '@angular/core';
 import { ButtonGroup } from '../button-group/button-group';
 import { Button } from '../button/button';
 
@@ -38,14 +38,21 @@ import { Button } from '../button/button';
       @if (!ref.children.length) {
         <p>Are you sure you want to perform this action?</p>
       }
-      <alc-button-group>
-        <alc-button (click)="close()" [label]="'Cancelar'" />
-        <alc-button (click)="close(true)" [label]="'Confirmar'" />
-      </alc-button-group>
+      @if (type() === 'confirm') {
+        <alc-button-group>
+          <alc-button (click)="close()" [label]="'Cancelar'" />
+          <alc-button (click)="close(true)" [label]="'Confirmar'" />
+        </alc-button-group>
+      } @else {
+        <alc-button-group>
+          <alc-button (click)="close(true)" [label]="'Continuar'" />
+        </alc-button-group>
+      }
     </dialog>
   `,
 })
 export class Modal {
+  readonly type = input('confirm');
   readonly isOpen = model(false);
   readonly hasConfirmed = model(false);
   private readonly dialogElementRef =

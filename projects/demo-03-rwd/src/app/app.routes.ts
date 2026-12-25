@@ -37,7 +37,10 @@ export const routes: Routes = [
       label: 'About',
     },
   },
-
+  {
+    path: 'auth',
+    loadChildren: () => import('./features/auth/routes/auth.routes'),
+  },
   {
     path: '**',
     redirectTo: 'home',
