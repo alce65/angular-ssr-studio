@@ -3,6 +3,7 @@
 - [Demo-03-rwd - Responsive Web Design](#demo-03-rwd---responsive-web-design)
   - [Referencias](#referencias)
   - [Introducción](#introducción)
+  - [Inicio](#inicio)
   - [Página About inicial](#página-about-inicial)
   - [Nuevos componentes del design system](#nuevos-componentes-del-design-system)
     - [Menu mobile](#menu-mobile)
@@ -32,6 +33,29 @@
 - [Transiciones de animación en RUTAS en Angular 17 (withViewTransitions)](https://www.youtube.com/watch?v=FZJRMRWs7jc&list=PL_9MDdjVuFjFUgQu_JDAWfiROWzLbzbdD&index=7) video en YouTube de Dominicode del 07/02/2024. Explicación de la nueva API de transiciones de animación entre rutas en Angular 17.
 
 ## Introducción
+
+En los siguientes elementos de angular se afronta el aprendizaje de los siguientes conceptos:
+
+- Rutas y rutas anidadas (loadChildren)
+- Componentes funcionando com páginas
+- Instalación y uso de environments
+- Concepto de design system y reutilización de componentes entre proyectos
+- Responsive Web Design (RWD) y media queries
+- Icono de menu (burger menu) y sidebar modal para el menu en mobile: uso de componentes proyectados y property binding con modelSignals
+- Cambios en el layout/header para mostrar distintos menús según el tamaño de la pantalla: burger menu en mobile, menu en el header en tablet y sidebar fijo en desktop
+- Imágenes responsive con la nueva directiva NgOptimizedImage de Angular 15. Ejemplo cou una imagen en la página about-page
+- Proyección de contenido en el componente Card
+- Dialog y Modal responsive, con media queries. Botones de confirmación y cancelación en el modal, con property binding de modelSignals para controlar la apertura y cierre del modal.
+- Custom controls para los formularios basados en signals, con validación de campos y control de errores. 
+- Creación de formularios automatizada con el componente CreateForm, que recibe un objeto de configuración y genera los campos del formulario de forma automática.
+- Uso de servicios para gestionar el estado de la aplicación, con signals y computedSignals. Ejemplo con el servicio AuthStore para gestionar el estado de autenticación del usuario.
+- Creación de rutas con parámetros, para poder mostrar distintas páginas según el parámetro que se pase en la ruta. Ejemplo con las páginas login, register y profile en la feature auth.
+- Simulación de login y logout, registro y edición de perfil, con navegación entre las páginas correspondientes. No se implementa ninguna funcionalidad real de backend.
+- Multiples imágenes responsive en un grid, con navegación a una página de detalle para cada imagen. Ejemplo con imágenes de paisajes (lands) en la feature lands.
+- Creación de un componente carrusel para navegar entre las imágenes de la feature lands, con botones next y previous y navegación circular entre las imágenes.
+- Uso de la nueva API de transiciones de animación entre rutas en Angular 17, con la función withViewTransitions() y los pseudo-elementos ::view-transition-old() y ::view-transition-new() para aplicar animaciones a los elementos que están siendo reemplazados y a los que están siendo añadidos en la transición de vista.
+
+## Inicio
 
 Elementos del design system para otros proyectos
 
@@ -118,6 +142,25 @@ Se ajustan las características de las páginas:
 - stylesUrl: pages.css
 
 Se añaden las rutas correspondientes en el fichero app-routing.ts
+
+```ts
+export const routes: Routes = [
+  {
+    path: '',
+    redirectTo: 'home',
+    pathMatch: 'full',
+  },
+  {
+    path: 'home',
+    loadComponent: () => import('./features/home/home-page'),
+    title: 'Home'
+  },
+  {
+    path: 'about',
+    loadComponent: () => import('./features/about/about-page'),
+    title: 'About'
+  }
+```
 
 Se añaden los environments de desarrollo y producción, con las propiedades production y title del proyecto demo-03-rwd
 
