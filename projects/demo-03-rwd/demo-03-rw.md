@@ -1,6 +1,7 @@
 # Demo-03-rwd - Responsive Web Design
 
 - [Demo-03-rwd - Responsive Web Design](#demo-03-rwd---responsive-web-design)
+  - [Referencias](#referencias)
   - [Introducción](#introducción)
   - [Página About inicial](#página-about-inicial)
   - [Nuevos componentes del design system](#nuevos-componentes-del-design-system)
@@ -18,7 +19,17 @@
   - [Lands feature: imágenes](#lands-feature-imágenes)
     - [Lands page](#lands-page)
     - [Details page](#details-page)
+    - [Componente carrusel](#componente-carrusel)
 
+## Referencias
+
+- [Angular 15: Responsive Images with NgOptimizedImage, provideHttpClient, Directive Composition API](https://www.youtube.com/watch?v=4Mkm0Z9RGR0) video en YouTube de **Rainer Hahnekamp** del 8/02/2023, Exhaustivo análisis practico de la nueva directiva NgOptimizedImage...
+
+- [Introduction to NgOptimizedImage: Enhancing Performance and UX in Angular - Sonu Kapoor, GDE](https://www.youtube.com/watch?v=M_Rihr8zRnQ) video en YouTube de **Angular Love** del 08/07/2025. Exhaustiva revisión teórica de la nueva directiva NgOptimizedImage.
+
+- [Effortless Image Optimization with OptimizedImage — Gérôme Grignon, Frontend Software Engineer](https://www.youtube.com/watch?v=dpR6WngPNzg) video en YouTube de **Angular Love** del 20/12/2024
+
+- [Transiciones de animación en RUTAS en Angular 17 (withViewTransitions)](https://www.youtube.com/watch?v=FZJRMRWs7jc&list=PL_9MDdjVuFjFUgQu_JDAWfiROWzLbzbdD&index=7) video en YouTube de Dominicode del 07/02/2024. Explicación de la nueva API de transiciones de animación entre rutas en Angular 17.
 
 ## Introducción
 
@@ -763,4 +774,163 @@ Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add lands 
 ```shell
 git add .
 git commit -m "[demo-03-rwd] Add lands and details pages"
+```
+
+### Componente carrusel
+
+Creamos un nuevo componente **alc-carousel**, que recibe como input un array de imágenes y permite navegar entre ellas con botones next y previous.
+
+```shell
+ng g c core/design/carousel --project demo-03-rwd
+```
+
+Como inputs, el componente recibe el id de la imagen que se va a mostrar y el array de imágenes, que son requeridos. Y como property computada, establece la imagen actual que se va a mostrar, que se obtiene buscando en el array de imágenes la que tiene el id correspondiente.
+
+```ts
+  readonly id = input.required<string>();
+  readonly images = input.required<ImageInfo[]>();
+
+  protected readonly image = computed<ImageInfo | undefined>(() =>
+    this.images()?.find((image) => image.id?.toString() === this.id()),
+  );
+```
+
+La imagen se nuestra con la etiqueta img y la directiva NgOptimizedImage de Angular, para que sea responsive y se cargue de forma optimizada, usando el provider de Cloudinary el que definimos en las rutas de la feature lands.
+
+```html
+  <img
+    [ngSrc]="'lands/' + image()?.url"
+    [alt]="image()?.alt"
+    [width]="image()?.intrinsicWidth"
+    [height]="image()?.intrinsicHeight"
+    sizes="80vw"
+    priority
+  />
+```
+Se añade un elemento de navegación con dos botones para navegar entre las imágenes, con rutas construidas en base a los computedSignals next() y previous() del componente.
+
+```html
+  <nav class="carousel-nav">
+    <button 
+      [routerLink]="['/lands', previousImage()?.id]"
+      title="Imagen anterior" aria-label="Imagen anterior">
+      <svg>...</svg>
+    </button>
+    <button 
+      [routerLink]="['/lands', nextImage()?.id]"
+      title="Imagen siguiente" aria-label="Imagen siguiente">
+      <svg>...</svg>
+    </button>
+  </nav>
+```
+
+Las computed Signals permiten recorrer las imagenes de forma circular, de manera que cuando llegamos a la última imagen, el botón next nos lleva a la primera, y cuando estamos en la primera imagen, el botón previous nos lleva a la última.
+
+```ts
+  protected readonly previousImage = computed<ImageInfo>(() => {
+    const currentIndex = this.images()?.findIndex((image) => image.id?.toString() === this.id());
+    const previousIndex = currentIndex > 0 ? currentIndex - 1 : this.images()?.length - 1;
+    return this.images()[previousIndex];
+  });
+
+  protected readonly nextImage = computed<ImageInfo>(() => {
+    const currentIndex = this.images()?.findIndex((image) => image.id?.toString() === this.id());
+    const nextIndex = currentIndex < this.images().length - 1 ? currentIndex + 1 : 0;
+    return this.images()[nextIndex];
+  });
+```
+
+Finalmente se añaden animaciones en las transiciones de páginas, tanto para el carrusel como para la navegación entre el resto de las páginas
+
+En el fichero de configuración podemos activar en las rutas el uso de view transitions, añadiendo la función `withViewTransitions()` en el provider de la ruta.
+
+```ts
+    providers: [
+      ... 
+      provideRouter(routes, withComponentInputBinding(), withViewTransitions()),
+    ],
+``` 
+
+Siempre en el fichero de estilos globales, debemos:
+
+- crear una animación, que podemos definir con ayuda de herramientas de css como [WebCode.Tools](https://webcode.tools/css-generator/keyframe-animation/)
+- aplicarla a determinados selectores, gracias a los pseudo-elementos `::view-transition-old()` y `::view-transition-new()`, que nos permiten aplicar estilos a los elementos que están siendo reemplazados y a los que están siendo añadidos en la transición de vista.
+
+Para las imágenes del carrusel, aplicamos una animación de scale y swirl (remolino), que hace que la imagen actual desaparezca reduciendo su tamaño y la nueva aparezca girando en un remolino.
+
+```css
+.carrusel img {
+  view-transition-name: swirl-img;
+}
+
+::view-transition-old(swirl-img) {
+  animation: scale .5s ease 0s 1 normal forwards;
+}
+
+::view-transition-new(swirl-img) {
+  animation: swirl 1s ease 0s 1 normal forwards;
+}
+
+@keyframes swirl {
+  0% {
+    opacity: 0;
+    transform: rotate(-540deg) scale(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes scale {
+	0% {
+    transform: scale(1);
+	}
+  
+	100% {
+    transform: scale(0);
+	}
+}
+```
+
+A nivel de todas las rutas añadimos otra tansición de fade, que hace que la página actual desaparezca y la nueva aparezca con un efecto de desvanecimiento.
+
+```css
+::view-transition-old(root) {
+  animation: exit 0.5s ease-in-out 0s 1 forwards;
+}
+
+::view-transition-new(root) {
+  animation: fadeIn 1s ease-in-out 0s 1 forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes exit {
+  from {
+    opacity: 1;
+    /* transform: scale(1); */
+  }
+  to {
+    opacity: 0;
+    /* transform: scale(0.1); */
+  }
+}
+```
+
+Subimos a GitHub los cambios realizados con el mensaje '[demo-03-rwd] Add carousel component and view transitions'
+
+```shell
+add.
+git commit -m "[demo-03-rwd] Add carousel component and view transitions"
 ```
