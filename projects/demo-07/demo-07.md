@@ -229,3 +229,163 @@ Subimos los cambios a GitHub con el mensaje '[demo-07] Add Google Maps to locati
 git add .
 git commit -m "[demo-07] Add Google Maps to locations page"
 ```
+
+### Stores
+
+Creamos los elementos necesarios para trabajar con los datos de las tiendas (stores)
+
+- el tipo de dato Store, con las propiedades necesarias para mostrar la información de cada tienda en el mapa y en la lista
+- un servicio StoresRepo, que devuelve un array de stores, con los datos de cada tienda
+- un json stores.json, con los datos de cada tienda, que se cargan en el servicio StoresRepo, que hemos obtenido para poder probar la aplicación, y que en un proyecto real se obtendrían de un backend
+
+```shell
+ng g s features/locations/services/stores-repo --project demo-07
+ng g i features/locations/types/store --project demo-07
+ng g cl features/locations/data/stores --project demo-07
+```
+
+Los interfaces
+
+```ts
+export interface Store {
+  id: string;
+  type: string;
+  name: string;
+  address: Address;
+  coordinates: Coordinates;
+}
+
+interface Coordinates {
+  lat: number;
+  lng: number;
+}
+
+interface Address {
+  streetAddressLine1: string;
+  streetAddressLine2: string | null;
+  streetAddressLine3: string | null;
+  city: string;
+  countrySubdivisionCode: string;
+  countryCode: string;
+  postalCode: string;
+  countyCode: null;
+}
+```
+
+El servicio, con su método getStores() que devuelve un ResourceRef de un array de stores, cargados desde el json stores.json:
+
+```ts
+@Service()
+export class StoresRepo {
+
+  getStores(): ResourceRef<Store[] | undefined> {
+    const stores$: Observable<Store[]> = of(STORES).pipe(delay(1000));
+    return rxResource<Store[], unknown>({
+      stream: () => stores$
+    });
+  }
+}
+```
+
+Subimos los cambios a GitHub con el mensaje '[demo-07] Add stores repo and stores data'
+
+```shell
+git add .
+git commit -m "[demo-07] Add stores repo and stores data"
+```
+
+### Lista de stores
+
+Creamos un nuevo componente del design system, <list> que recibe como parámetro un array de items y el componente para cada item, y los muestra en una lista, con scroll si es necesario.
+
+```shell
+ng g c core/design/list --project demo-07
+```
+
+Por cada iteración sustituye su ng-container por cada elemento del array recibido pasándole como contexto el item de la iteración
+
+```html
+<ul>
+  @for (item of data(); track $index) {
+    <li><ng-container 
+      [ngComponentOutlet]="component()" 
+      [ngComponentOutletInputs]="{ item: item }">
+    </ng-container></li>
+  }
+</ul>
+```
+```ts
+export class List<T> {
+  readonly data = input.required<T[]>();
+  readonly component = input.required<Type<unknown>>();
+}
+```
+
+Para mostrar la lista de stores en la página locations-page, añadimos un componente <stores-list> que recibe como parámetro el array de stores y un componente <store-item> que muestra la información de cada store, y los muestra en una lista, usando el componente <list> del design system.
+
+```shell
+ng g c features/locations/components/stores-list --project demo-07
+ng g c features/locations/components/store-item --project demo-07
+```
+
+En el componente <store-item> se recibe como parámetro el item de la iteración, que es un store.
+
+```ts
+readonly store = input.required<Store>({
+    alias: 'item',
+  });
+```
+
+Se usa como alias 'item' para poder usarlo en el template como store() que es más descriptivo, mientras que al usar el componente desde la lista genérica del design system,se le pasa la información como item
+
+Se muestra su información:
+
+```html
+<hgroup>
+  <h3>{{ store().name }}</h3>
+  <p>{{ store().type === 'store' ? 'S' : '0' }}</p>
+</hgroup>
+<section>
+  @let address = store().address;
+  @if (address.streetAddressLine1) {
+    <small>{{ store().address.streetAddressLine1 }}</small>
+  }
+  @if (address.streetAddressLine2) {
+    <small>{{ store().address.streetAddressLine2 }}</small>
+  }
+  @if (address.streetAddressLine3) {
+    <small>{{ store().address.streetAddressLine3 }}</small>
+  }
+  <small>
+    {{ store().address.city }}, {{ store().address.countrySubdivisionCode }}
+    {{ store().address.postalCode }}
+  </small>
+</section>
+```
+
+En el componente <stores-list> se recibe como parámetro el resource del array de stores 
+
+- se gestionan sus estados (loading, error, success) y se muestra un mensaje de carga o error según corresponda.
+- cuando ya se dispone del array de stores se pasa al componente <list> del design system, junto con el componente <store-item> que muestra la información de cada store.
+
+```ts
+  readonly storesResource = input.required<ResourceRef<Store[]>>();
+  readonly component = StoreItem;
+```
+
+```html
+  @if (storesResource()?.isLoading()) {
+    <p>Cargando tiendas...</p>
+  } @else if (storesResource()?.error()) {
+    <p>Error al cargar las tiendas: {{ storesResource()?.error() }}</p>
+  } @else {
+    <alc-list [data]="storesResource()?.value()" [component]="component"> </alc-list>
+  }
+```
+
+Subimos los cambios a GitHub con el mensaje '[demo-07] Add stores list and store item components'
+
+```shell
+git add .
+git commit -m "[demo-07] Add stores list and store item components"
+```

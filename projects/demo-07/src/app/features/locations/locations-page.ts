@@ -1,10 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { GoogleMap } from '@angular/google-maps';
+import { StoresList } from './components/stores-list/stores-list';
+import { StoresRepo } from './services/stores-repo';
 
 const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379 };
 
 @Component({
-  imports: [GoogleMap],
+  imports: [GoogleMap, StoresList],
   selector: 'alc-locations-page',
   styleUrls: ['../pages.css'],
   styles: `
@@ -16,7 +18,6 @@ const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379
       justify-content: center;
       min-height: 100%;
       width: 100%;
-      height: 80vh;
     }
     .main-container {
       display: flex;
@@ -26,8 +27,14 @@ const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379
       justify-content: center;
       width: 100%;
     }
-    .map-container,
+
     .list-container {
+      width: 100%;
+      min-height: 400px;
+      max-width: 800px;
+      background-color: var(--gray-100);
+    }
+    .map-container {  
       width: 100%;
       height: 400px;
       max-width: 800px;
@@ -40,12 +47,13 @@ const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379
         display: grid;
         grid-template-columns: minmax(250px, 1fr) 2fr;
         gap: 1rem;
-        height: 100%;
+        height: 80vh;
       }
       .map-container,
       .list-container {
         height: 100%;
       }
+
     }
   `,
   template: `
@@ -56,7 +64,7 @@ const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379
 
     <div class="main-container">
       <section class="list-container">
-        <p>Lista de localizaciones</p>
+        <alc-stores-list [storesResource]="storesResource" />
       </section>
       <section class="map-container">
         <google-map height="100%" width="100%" [center]="center()" [zoom]="zoom()" />
@@ -65,6 +73,10 @@ const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379
   `,
 })
 export default class LocationsPage {
+
+  readonly storesRepo = inject(StoresRepo);
+   public readonly storesResource = this.storesRepo.getStores(); 
+
   protected readonly title = signal('Localizaciones - Demo 07');
   protected readonly description = signal('Integración de Google Maps en una aplicación');
 
