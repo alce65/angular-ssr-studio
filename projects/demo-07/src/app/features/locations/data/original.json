@@ -1,0 +1,4134 @@
+{
+    "data": [
+        {
+            "id": "1025436",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "57512-291639",
+                "name": "Montera 8",
+                "address": {
+                    "streetAddressLine1": "C\/ Montera 8",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "23:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.417819999999999,
+                    "lng": -3.7027299999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:30:00",
+                    "opensIn": null,
+                    "closesIn": "8:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1044163",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "18256-308290",
+                "name": "Madrid ECI Preciados",
+                "address": {
+                    "streetAddressLine1": "Calle de Preciados 3",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "11:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": false,
+                        "open24Hours": false,
+                        "openTime": "00:00:00",
+                        "closeTime": "00:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.417659999999998,
+                    "lng": -3.7048399999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "11:00:00",
+                    "closeTime": "21:00:00",
+                    "opensIn": null,
+                    "closesIn": "6:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2209",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "40417-86961",
+                "name": "Arenal",
+                "address": {
+                    "streetAddressLine1": "14 Arenal Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "915212902",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.417149999999999,
+                    "lng": -3.7060200000000001
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:30:00",
+                    "opensIn": null,
+                    "closesIn": "8:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1054661",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "83424-313059",
+                "name": "Madrid Plaza Santa Cruz 6",
+                "address": {
+                    "streetAddressLine1": "Plaza Santa Cruz 6 Madrid",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28012",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.415329999999997,
+                    "lng": -3.7056399999999998
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1032982",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "68511-303550",
+                "name": "Madrid Calle Montera 38",
+                "address": {
+                    "streetAddressLine1": "Calle de la Montera 38",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.419249999999998,
+                    "lng": -3.7017000000000002
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2178",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "40410-83446",
+                "name": "Alcala",
+                "address": {
+                    "streetAddressLine1": "1 2 Alcala Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28014",
+                    "countyCode": null
+                },
+                "phoneNumber": "912758111",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "23:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.417900000000003,
+                    "lng": -3.6994799999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "22:30:00",
+                    "opensIn": null,
+                    "closesIn": "8:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2188",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "40422-94806",
+                "name": "Gran Via 30",
+                "address": {
+                    "streetAddressLine1": "30 Gran Via Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "912758161",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "23:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:30:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "23:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.420250000000003,
+                    "lng": -3.70262
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "23:00:00",
+                    "opensIn": null,
+                    "closesIn": "8:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1018287",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "51737-279249",
+                "name": "Preciados 27",
+                "address": {
+                    "streetAddressLine1": "27 Preciados Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.419530000000002,
+                    "lng": -3.70628
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1014765",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "29775-255320",
+                "name": "Plaza de San Miguel",
+                "address": {
+                    "streetAddressLine1": "5 Ciudad Rodrigo Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28012",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:30:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.415759999999999,
+                    "lng": -3.70851
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:30:00",
+                    "opensIn": null,
+                    "closesIn": "8:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1050680",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "78810-308861",
+                "name": "Madrid Gran Via 46",
+                "address": {
+                    "streetAddressLine1": "C Gran Via 46 28013 Madrid",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:30:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "23:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.420499999999997,
+                    "lng": -3.7060399999999998
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "22:30:00",
+                    "opensIn": null,
+                    "closesIn": "8:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1022451",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "57010-291028",
+                "name": "Room Mate Oscar Sbux",
+                "address": {
+                    "streetAddressLine1": "12 Pedro Zerolo Square",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28004",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.420769999999997,
+                    "lng": -3.6989800000000002
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1022459",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "55703-289558",
+                "name": "Teatro Real",
+                "address": {
+                    "streetAddressLine1": "Isabel II Square",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.418489999999998,
+                    "lng": -3.7105399999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2208",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "40427-95781",
+                "name": "Gran Via 58",
+                "address": {
+                    "streetAddressLine1": "58 Gran Via",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "915411582",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.421880000000002,
+                    "lng": -3.7080700000000002
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2242",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "40402-128944",
+                "name": "Palace",
+                "address": {
+                    "streetAddressLine1": "5 Canovas del Castillo Square",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28005",
+                    "countyCode": null
+                },
+                "phoneNumber": "912752185",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:30:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.414990000000003,
+                    "lng": -3.69503
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:30:00",
+                    "opensIn": null,
+                    "closesIn": "8:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2186",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "40430-96482",
+                "name": "Fuencarral 43",
+                "address": {
+                    "streetAddressLine1": "43 Fuencarral Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28004",
+                    "countyCode": null
+                },
+                "phoneNumber": "912758102",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.423050000000003,
+                    "lng": -3.7007099999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2198",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "40421-86960",
+                "name": "Plaza Espana",
+                "address": {
+                    "streetAddressLine1": "Plaza Espana Square",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28013",
+                    "countyCode": null
+                },
+                "phoneNumber": "912752352",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "23:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.423259999999999,
+                    "lng": -3.7107100000000002
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2224",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "32060-105168",
+                "name": "Reina Sofia",
+                "address": {
+                    "streetAddressLine1": "4 Doctor Drumen Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28012",
+                    "countyCode": null
+                },
+                "phoneNumber": "912752481",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:30:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.409050000000001,
+                    "lng": -3.6930499999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "21:30:00",
+                    "opensIn": null,
+                    "closesIn": "7:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1017928",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "40436-275330",
+                "name": "Genova 27",
+                "address": {
+                    "streetAddressLine1": "27 Genova Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28004",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.425989999999999,
+                    "lng": -3.6922999999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "21:00:00",
+                    "opensIn": null,
+                    "closesIn": "6:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2179",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "40428-95911",
+                "name": "Principe Pio",
+                "address": {
+                    "streetAddressLine1": "Principe Pio Shopping Center",
+                    "streetAddressLine2": "2 Paseo la Florida",
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28008",
+                    "countyCode": null
+                },
+                "phoneNumber": "915420835",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.421610000000001,
+                    "lng": -3.7199300000000002
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "09:30:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2210",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "32345-115929",
+                "name": "Princesa 40",
+                "address": {
+                    "streetAddressLine1": "40 Princesa Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28008",
+                    "countyCode": null
+                },
+                "phoneNumber": "912758082",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.429319999999997,
+                    "lng": -3.7150799999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1054660",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "83423-313060",
+                "name": "Madrid Serrano 41",
+                "address": {
+                    "streetAddressLine1": "calle Serrano 41 Madrid 28001",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28001",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.428519999999999,
+                    "lng": -3.68757
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "21:30:00",
+                    "opensIn": null,
+                    "closesIn": "7:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1019986",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "53005-284012",
+                "name": "Quevedo",
+                "address": {
+                    "streetAddressLine1": "9 Quevedo circle",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28015",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.433529999999998,
+                    "lng": -3.7038500000000001
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "09:00:00",
+                    "closeTime": "21:00:00",
+                    "opensIn": null,
+                    "closesIn": "6:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1015817",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "48110-261509",
+                "name": "Velazquez 32",
+                "address": {
+                    "streetAddressLine1": "32 Velazquez Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28001",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.424939999999999,
+                    "lng": -3.6839400000000002
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "21:30:00",
+                    "opensIn": null,
+                    "closesIn": "7:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1055652",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "84371-314092",
+                "name": "Madrid Menendez Pelayo 45",
+                "address": {
+                    "streetAddressLine1": "Menendez Pelayo 45 Madrid 28009",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28009",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "DR",
+                        "name": "Redeem Rewards"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.417340000000003,
+                    "lng": -3.6781600000000001
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1055861",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "84737-314430",
+                "name": "Madrid Goya 73",
+                "address": {
+                    "streetAddressLine1": "Calle Goya 73 Madrid 28001",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28001",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.425089999999997,
+                    "lng": -3.6789000000000001
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1018288",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "52339-281525",
+                "name": "Serrano 100",
+                "address": {
+                    "streetAddressLine1": "100 Serrano Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28006",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:30:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:30:00",
+                        "closeTime": "21:30:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.43365,
+                    "lng": -3.6863000000000001
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:30:00",
+                    "closeTime": "21:30:00",
+                    "opensIn": null,
+                    "closesIn": "7:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2217",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "32533-107812",
+                "name": "Juan Bravo 16",
+                "address": {
+                    "streetAddressLine1": "16 Juan Bravo Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28006",
+                    "countyCode": null
+                },
+                "phoneNumber": "912751472",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.432729999999999,
+                    "lng": -3.6834699999999998
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "21:00:00",
+                    "opensIn": null,
+                    "closesIn": "6:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2170",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "31501-103703",
+                "name": "Conde Penalver",
+                "address": {
+                    "streetAddressLine1": "Conde Pe alver 10",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28006",
+                    "countyCode": null
+                },
+                "phoneNumber": "912756101",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:30:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.42624,
+                    "lng": -3.67543
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1053079",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "81905-311345",
+                "name": "Madrid Felipe II",
+                "address": {
+                    "streetAddressLine1": "Avenida de Felipe II 15 Madrid 28009",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28009",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.424289999999999,
+                    "lng": -3.6737099999999998
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1052214",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "80992-310265",
+                "name": "Madrid Cea Bermudez 63",
+                "address": {
+                    "streetAddressLine1": "Calle Cea Bermudez 63 Madrid",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28003",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.438940000000002,
+                    "lng": -3.7161400000000002
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "21:00:00",
+                    "opensIn": null,
+                    "closesIn": "6:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1019649",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "51187-277587",
+                "name": "C.C. Plaza Rio 2",
+                "address": {
+                    "streetAddressLine1": "Antonio Lopez 109",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28026",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.391869999999997,
+                    "lng": -3.7015099999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "09:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1033554",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "25437-305061",
+                "name": "Madrid ECI Castellana",
+                "address": {
+                    "streetAddressLine1": "Paseo de la Castellana 75 (El corte Ingles de Castellana)",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28003",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": false,
+                        "open24Hours": false,
+                        "openTime": "00:00:00",
+                        "closeTime": "00:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.446660000000001,
+                    "lng": -3.69428
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "10:00:00",
+                    "closeTime": "21:00:00",
+                    "opensIn": null,
+                    "closesIn": "6:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "8765100",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "87651-317577",
+                "name": "Madrid Santiago Bernabeu",
+                "address": {
+                    "streetAddressLine1": "Av. de Concha Espina, 1, Chamartin, 28036, Madrid",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28036",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "08:30:00",
+                        "closeTime": "23:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "16",
+                        "name": "In Store"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.45243,
+                    "lng": -3.6867999999999999
+                },
+                "isOrderingAllowed": false,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "08:30:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2192",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "30712-99808",
+                "name": "Padre Damian",
+                "address": {
+                    "streetAddressLine1": "29 Padre Damian Street",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28036",
+                    "countyCode": null
+                },
+                "phoneNumber": "912759081",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.459460239999999,
+                    "lng": -3.6856390800000001
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "07:30:00",
+                    "closeTime": "21:00:00",
+                    "opensIn": null,
+                    "closesIn": "6:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2215",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "32471-108694",
+                "name": "Islazul",
+                "address": {
+                    "streetAddressLine1": "Islazul Shopping Center",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28054",
+                    "countyCode": null
+                },
+                "phoneNumber": "918362005",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": false,
+                        "open24Hours": false,
+                        "openTime": "00:00:00",
+                        "closeTime": "00:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "10:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.363990000000001,
+                    "lng": -3.7374299999999998
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "10:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "1043251",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "70825-305741",
+                "name": "Madrid Torre Caleido",
+                "address": {
+                    "streetAddressLine1": "P de la Castellana 259 28046 Madrid",
+                    "streetAddressLine2": null,
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "M",
+                    "countryCode": "ES",
+                    "postalCode": "28046",
+                    "countyCode": null
+                },
+                "phoneNumber": "",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "21:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "07:30:00",
+                        "closeTime": "18:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": false,
+                        "open24Hours": false,
+                        "openTime": "00:00:00",
+                        "closeTime": "00:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "21:30:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.476700000000001,
+                    "lng": -3.68791
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "09:00:00",
+                    "closeTime": "21:30:00",
+                    "opensIn": null,
+                    "closesIn": "7:11:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2240",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "31119-103943",
+                "name": "La Vaguada",
+                "address": {
+                    "streetAddressLine1": "La Vaguada Shopping Center",
+                    "streetAddressLine2": "36 Monforte Lemos Avenue",
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28029",
+                    "countyCode": null
+                },
+                "phoneNumber": "9127595489",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.479990000000001,
+                    "lng": -3.7068099999999999
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "09:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        },
+        {
+            "id": "2216",
+            "type": "store",
+            "attributes": {
+                "storeNumber": "32472-115925",
+                "name": "Dreams",
+                "address": {
+                    "streetAddressLine1": "Palacio del Hielo Shopping Center",
+                    "streetAddressLine2": "77 Silvano Street",
+                    "streetAddressLine3": null,
+                    "city": "Madrid",
+                    "countrySubdivisionCode": "MD",
+                    "countryCode": "ES",
+                    "postalCode": "28043",
+                    "countyCode": null
+                },
+                "phoneNumber": "912759256",
+                "isOpen": true,
+                "open24x7": null,
+                "openHours": [
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-27T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-28T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-29T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:30:00",
+                        "closeTime": "22:00:00",
+                        "date": "2026-12-30T00:00:00.0000000",
+                        "holidayCode": null
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:30:00",
+                        "closeTime": "19:00:00",
+                        "date": "2026-12-31T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "12:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-01T00:00:00.0000000",
+                        "holidayCode": "HO"
+                    },
+                    {
+                        "open": true,
+                        "open24Hours": false,
+                        "openTime": "09:00:00",
+                        "closeTime": "22:00:00",
+                        "date": "2027-01-02T00:00:00.0000000",
+                        "holidayCode": null
+                    }
+                ],
+                "features": [
+                    {
+                        "code": "WF",
+                        "name": "Wireless Hot-Spot"
+                    },
+                    {
+                        "code": "WA",
+                        "name": "Oven - Warmed Food"
+                    },
+                    {
+                        "code": "XO",
+                        "name": "Mobile Order and Pay"
+                    }
+                ],
+                "coordinates": {
+                    "lat": 40.463059999999999,
+                    "lng": -3.63761
+                },
+                "isOrderingAllowed": true,
+                "todayHours": {
+                    "open": true,
+                    "open24Hours": false,
+                    "openAsOfLocalTime": true,
+                    "openTime": "09:00:00",
+                    "closeTime": "22:00:00",
+                    "opensIn": null,
+                    "closesIn": "7:41:42",
+                    "localTime": "2026-12-27T14:18:17.8161156"
+                },
+                "timeZoneInfo": {
+                    "currentTimeOffset": 60,
+                    "windowsTimeZoneId": "Romance Standard Time",
+                    "olsonTimeZoneId": "GMT+01:00 Europe\/Madrid"
+                }
+            }
+        }
+    ]
+}
