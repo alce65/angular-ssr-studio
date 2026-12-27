@@ -119,3 +119,58 @@ Se añade un nuevo commit con el mensaje '[demo-07] Add locations page'
 git add .
 git commit -m "[demo-07] Add locations page"
 ```
+
+## Google Maps
+
+Obtenemos un clave de API de Google Maps en la plataforma de [Google Cloud - Maps](https://console.cloud.google.com/google/maps-apis/), y la guardamos en el fichero .env. 
+
+Guardamos la clave de API en el archivo .env en la raíz usando el prefijo obligatorio NG_APP_
+
+```env
+NG_APP_GOOGLE_MAPS_API_KEY=<YOUR_API_KEY>
+```
+
+Para poder usar .env en Angular, añadimos la librería @ngx-env/builder, que integra dotenv en el proceso de construcción de Angular y los tipos de node
+
+```shell
+ng add @ngx-env/builder --project demo-07cls
+```
+
+Este comando instalará la dependencia necesaria, ajustará los builders de la aplicación y generará los tipos de entorno dentro de env.d.ts. Este fichero debe moverse a la carpeta src del proyecto y en el mismo añadimos la variable creada para la clave de API de Google Maps, con el prefijo obligatorio NG_APP_, y su tipo de dato string:
+
+```ts
+  readonly NG_APP_GOOGLE_MAPS_API_KEY: string;
+```
+
+Detalles en [Managing environment variables in Angular apps](https://dev.to/dimeloper/managing-environment-variables-in-angular-apps-14gn)
+
+
+La incorporamos en el proyecto demo-07, en los ficheros de environment.ts y environment.prod.ts, para poder usarla en el código de la aplicación, con import.meta.env.NG_APP_API_URL o usando process.env.NG_APP_API_URL según la versión de Angular.
+
+```ts
+// environment.ts
+export const environment = {
+  production: false,
+  googleMapsApiKey: import.meta.env.NG_APP_GOOGLE_MAPS_API_KEY
+};
+
+// environment.prod.ts
+export const environment = {
+  production: true,
+  googleMapsApiKey: import.meta.env.NG_APP_GOOGLE_MAPS_API_KEY
+};
+```
+
+Instalamos el módulo de Google Maps para Angular, @angular/google-maps
+
+```shell
+ng add @angular/google-maps
+## en este caso equivale a npm install @angular/google-maps
+```
+
+Subimos los cambios a GitHub con el mensaje '[demo-07] Add Google Maps API key'
+
+```shell
+git add .
+git commit -m "[demo-07] Add Google Maps API key"
+```
