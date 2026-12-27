@@ -122,7 +122,9 @@ git commit -m "[demo-07] Add locations page"
 
 ## Google Maps
 
-Obtenemos un clave de API de Google Maps en la plataforma de [Google Cloud - Maps](https://console.cloud.google.com/google/maps-apis/), y la guardamos en el fichero .env. 
+### Clave de API de Google Maps y entorno de Angular
+
+Obtenemos una clave de API de Google Maps en la plataforma de [Google Cloud - Maps](https://console.cloud.google.com/google/maps-apis/), y la guardamos en el fichero .env. 
 
 Guardamos la clave de API en el archivo .env en la raíz usando el prefijo obligatorio NG_APP_
 
@@ -161,6 +163,8 @@ export const environment = {
 };
 ```
 
+### Librerías de Google Maps para Angular
+
 Instalamos el módulo de Google Maps para Angular, @angular/google-maps
 
 ```shell
@@ -168,9 +172,60 @@ ng add @angular/google-maps
 ## en este caso equivale a npm install @angular/google-maps
 ```
 
-Subimos los cambios a GitHub con el mensaje '[demo-07] Add Google Maps API key'
+Instalamos la librería de Google Maps Loader para poder usar los mapas en Angular Studio, @googlemaps/js-api-loader
+
+```shell
+npm install @googlemaps/js-api-loader
+```
+
+Subimos los cambios a GitHub con el mensaje '[demo-07] Add Google Maps API key and libraries'
 
 ```shell
 git add .
-git commit -m "[demo-07] Add Google Maps API key"
+git commit -m "[demo-07] Add Google Maps API key and libraries"
+```
+
+### Configuración y uso de Google Maps en Angular Studio
+
+En el fichero main.ts, añadimos la configuración de Google Maps, usando la clave de API guardada en el fichero .env y el entorno de Angular:
+
+```ts
+import { environment } from './environments/environment';
+import { setOptions } from '@googlemaps/js-api-loader';
+
+setOptions({
+  key: environment.googleMapsApiKey,
+  v: 'weekly',
+  language: 'es',
+  region: 'ES',
+});
+```
+
+De esta forma NO es necesario añadir la librería de Google Maps en el index.html, ya que se carga automáticamente al iniciar la aplicación de Angular.
+
+Para comprobar que funciona correctamente, añadimos un mapa de Google Maps en la página locations-page, usando el componente <google-map> de @angular/google-maps.
+
+```html
+ <google-map height="100%" width="100%" [center]="center()" [zoom]="zoom()" />
+ ```
+
+Como ejemplo, añadimos un mapa centrado en Madrid, con zoom 12 y un marcador en la misma posición:
+
+ ```ts
+import { GoogleMap } from '@angular/google-maps';
+
+const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379 };
+
+export default class LocationsPage {
+  ...
+  protected readonly center = signal< google.maps.LatLngLiteral>(MADRID_COORDS);
+  protected readonly zoom = signal(12);
+}
+```
+
+Subimos los cambios a GitHub con el mensaje '[demo-07] Add Google Maps to locations page'
+
+```shell
+git add .
+git commit -m "[demo-07] Add Google Maps to locations page"
 ```
