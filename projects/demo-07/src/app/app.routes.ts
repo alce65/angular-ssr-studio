@@ -14,6 +14,14 @@ export const routes: Routes = [
     title: 'Home | ' + environment.title,
   },
   {
+    path: 'locations',
+    loadComponent: () => import('./features/locations/locations-page'),
+    title: 'Locations | ' + environment.title,
+    data: {
+      label: 'Localizaciones',
+    },
+  },
+  {
     path: 'about',
     loadComponent: () => import('./features/about/about-page'),
     title: 'About | ' + environment.title,
