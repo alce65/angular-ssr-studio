@@ -1,12 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
-import { GoogleMap } from '@angular/google-maps';
+import { Component, signal } from '@angular/core';
 import { StoresList } from './components/stores-list/stores-list';
-import { StoresRepo } from './services/stores-repo';
+import { StoresMap } from './components/stores-map/stores-map';
+
 
 const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379 };
 
 @Component({
-  imports: [GoogleMap, StoresList],
+  imports: [StoresList, StoresMap],
   selector: 'alc-locations-page',
   styleUrls: ['../pages.css'],
   styles: `
@@ -34,7 +34,7 @@ const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379
       max-width: 800px;
       background-color: var(--gray-100);
     }
-    .map-container {  
+    .map-container {
       width: 100%;
       height: 400px;
       max-width: 800px;
@@ -53,7 +53,6 @@ const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379
       .list-container {
         height: 100%;
       }
-
     }
   `,
   template: `
@@ -64,22 +63,18 @@ const MADRID_COORDS: google.maps.LatLngLiteral = { lat: 40.416775, lng: -3.70379
 
     <div class="main-container">
       <section class="list-container">
-        <alc-stores-list [storesResource]="storesResource" />
+        <alc-stores-list />
       </section>
       <section class="map-container">
-        <google-map height="100%" width="100%" [center]="center()" [zoom]="zoom()" />
+        <alc-stores-map [initialCenter]="center()" />
       </section>
     </div>
   `,
 })
 export default class LocationsPage {
 
-  readonly storesRepo = inject(StoresRepo);
-   public readonly storesResource = this.storesRepo.getStores(); 
-
   protected readonly title = signal('Localizaciones - Demo 07');
   protected readonly description = signal('Integración de Google Maps en una aplicación');
+  protected readonly center = signal<google.maps.LatLngLiteral>(MADRID_COORDS);
 
-  protected readonly center = signal< google.maps.LatLngLiteral>(MADRID_COORDS);
-  protected readonly zoom = signal(12);
-}
+  }

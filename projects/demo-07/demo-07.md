@@ -287,6 +287,20 @@ export class StoresRepo {
 }
 ```
 
+La versión más parecida a la consulta de una API sería usando directamente httpResource
+
+- contra el fichero JSON 
+- siempre que este estuviera en al carpeta public
+- No permitiría añadir el delay de forma sencilla 
+  
+ ```ts 
+getStoresMockApi() {
+  return httpResource<Store[]>(() => './stores.json', {
+    defaultValue: [],
+  });
+}
+```
+
 Subimos los cambios a GitHub con el mensaje '[demo-07] Add stores repo and stores data'
 
 ```shell
@@ -296,7 +310,9 @@ git commit -m "[demo-07] Add stores repo and stores data"
 
 ### Lista de stores
 
-Creamos un nuevo componente del design system, <list> que recibe como parámetro un array de items y el componente para cada item, y los muestra en una lista, con scroll si es necesario.
+#### Componente List del design system
+
+Creamos un nuevo **componente List** del design system, <list> que recibe como parámetro un array de items y el componente para cada item, y los muestra en una lista, con scroll si es necesario.
 
 ```shell
 ng g c core/design/list --project demo-07
@@ -320,6 +336,8 @@ export class List<T> {
   readonly component = input.required<Type<unknown>>();
 }
 ```
+
+#### Componente StoreItem
 
 Para mostrar la lista de stores en la página locations-page, añadimos un componente <stores-list> que recibe como parámetro el array de stores y un componente <store-item> que muestra la información de cada store, y los muestra en una lista, usando el componente <list> del design system.
 
@@ -363,6 +381,8 @@ Se muestra su información:
 </section>
 ```
 
+#### Componente StoresList
+
 En el componente <stores-list> se recibe como parámetro el resource del array de stores 
 
 - se gestionan sus estados (loading, error, success) y se muestra un mensaje de carga o error según corresponda.
@@ -388,4 +408,294 @@ Subimos los cambios a GitHub con el mensaje '[demo-07] Add stores list and store
 ```shell
 git add .
 git commit -m "[demo-07] Add stores list and store item components"
+```
+
+### CurrentStore como estado compartido
+
+#### Servicio de estado compartido
+
+Para gestionar el store actual, creamos un **servicio de estado** compartido, `CurrentStoreService`, que permite establecer y obtener el store actual.  
+
+```shell
+ng g s features/locations/services/stores-state --project demo-07
+```
+
+Se limita a incorporar 
+
+- un ResourceRef de la lista de stores, que se obtiene del servicio StoresRepo y se expone como readonly (`storesResource`).
+- un signal que contiene el store actual, expuesto como readonly (`currentStore`) y un método para establecer el store actual.
+
+```ts
+@Service()
+export class StoresState {
+  readonly #storesRepo = inject(StoresRepo);
+  readonly #storesResource = this.#storesRepo.getStores();
+  readonly #currentStore = signal<Store | null>(null);
+
+  public readonly storesResource = this.#storesResource.asReadonly();
+  public readonly currentStore = this.#currentStore.asReadonly();
+
+  setCurrentStore(store: Store | null) {
+    console.log('StoresState: setCurrentStore', store);
+    this.#currentStore.set(store);
+  }
+}
+```
+
+#### Cambios en los componentes StoreItem
+
+El componente **StoreItem** 
+
+- tiene una señal computada isCurrentStore que indica si el store del item es es store seleccionado como currentStore en el servicio StoresState
+- puede usar este valor para aplicar una clase CSS 'selected' al elemento de la lista si es el store actual
+
+```ts
+  readonly isCurrentStore = computed(() => 
+    this.#state.currentStore()?.id === this.store()?.id);
+```
+
+- define al manejador de eventos click en el host del componente, para que se ejecute cuando se haga clic en cualquier parte del componente.
+
+```ts
+@Component({
+host: {
+    '(click)': 'changeCurrentStore();',
+  },
+```
+
+- cuando se hace clic en el elemento de la lista llama al método `setCurrentStore` del servicio StoresState pasando como parámetro el store correspondiente.
+
+```ts
+  changeCurrentStore() {
+    console.log('StoreItem: changeCurrentStore', this.store());
+    this.#state.setCurrentStore(this.store());
+  }
+```
+
+#### Cambios en los componentes StoresList
+
+El componente **StoresList** obtiene directamente del servicio StoresState el Resouurce de los stores y el store actual
+
+```ts
+  readonly storesResource = this.#state.storesResource;
+  readonly #currentStore = this.#storesState.currentStore;
+```
+
+En el hook afterRenderEffect se suscribe a los cambios del store actual (currentStore), y cuando cambia el store actual, llama al método `setSelectedIndex` del componente <list> para actualizar la lista y hacer scroll hasta el elemento correspondiente.
+
+```ts
+  readonly list = viewChild(List);
+
+  constructor() {
+    afterRenderEffect(() => {
+      console.log('StoresList: scrollList', this.#currentStore());
+      if (!this.#currentStore()) {
+        return;
+      }
+      console.log('StoresList: scrollList', this.#storesState.currentStore());
+
+      const index = this.storesResource
+        .value()
+        .findIndex((store) => store.id === this.#currentStore()!.id);
+
+      if (index !== -1) {
+        this.list()?.setSelectedIndex(index);
+      }
+    });
+  }
+```
+
+#### Cambios en el componente List
+
+El componente **List** del design system incorpora un método para responder al elemento seleccionado, `setSelectedIndex(index: number)`, que:
+
+- hace scroll hasta él
+- actualiza la signal selectedIndex al index del elemento seleccionado
+
+
+```ts
+  private readonly items = viewChildren<ElementRef<HTMLLIElement>>('itemRef');
+
+  setSelectedIndex(index: number) {
+    this.selectedIndex.set(index);
+    const item = this.items()[index]?.nativeElement;
+    item.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+    });
+  }
+```
+
+En el template aplica la clase CSS 'selected' al elemento con ese index
+
+```html
+<li #itemRef [class.selected]="$index === selectedIndex()">
+```
+
+#### Cambios en la página LocationsPage
+
+La página **locations-page** se limita a mostrar los componentes <stores-list> y <stores-map>, sin pasarles parámetros sobre los stores, ya que ambos obtienen la información del servicio StoresState. El segundo de ellos le pasa al store-map el centro del mapa, que es el store actual si existe, o Madrid si no hay store seleccionado.
+
+```ts
+ protected readonly center = signal<google.maps.LatLngLiteral>(MADRID_COORDS);
+```
+
+#### Componente StoresMap
+
+Para el mapa de Google Maps, se añade un nuevo componente StoresMap:
+
+```shell
+ng g c features/locations/components/stores-map --project demo-07
+```
+
+- Se definen las opciones del mapa, con el centro, el zoom y el ID de Mapa creado en la plataforma de Google Maps, y se pasa al componente <google-map> como parámetro [options].
+
+```ts
+  protected readonly mapOptions = computed<google.maps.MapOptions>(() => {
+    return {
+      center: this.center(),
+      zoom: 15,
+      mapId: '2bb898aee4dea790ea5cdbe4',
+    };
+  });
+```
+
+- Se utiliza el componente <google-map> de @angular/google-maps 
+
+```html
+<google-map height="100%" width="100%" [options]="mapOptions()">
+</google-map>
+```
+
+- Se definen las opciones de los marcadores, de momento con un icono genérico por defecto, sobre el que se puede hacer clic y que no se puede desplazar
+
+```ts
+  protected readonly advancedMarkerOptions: google.maps.marker.AdvancedMarkerElementOptions = {
+    // icon: {
+    //   url: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png',
+    //   scaledSize: new google.maps.Size(30, 30),
+    // },
+    gmpDraggable: false,
+    gmpClickable: true,
+  };
+```
+
+- De forma declarativa, se itera sobre el array de stores y se crea un marcador para cada uno de ellos, usando el componente <map-advanced-marker> de @angular/google-maps, pasando como parámetros la posición y las opciones del marcador.
+
+```html
+  @let stores = storesResource.value() || [];
+  @for (store of stores; track store.id) {
+    <map-advanced-marker
+      [position]="store.coordinates"
+      [options]="advancedMarkerOptions"
+      (mapClick)="onMarkerClick(store)"
+      >
+    </map-advanced-marker>
+  }
+```
+
+El método onMarkerClick se ejecuta cuando se hace clic en un marcador.
+
+En ese método se utiliza el servicio StoresState para establecer el store actual
+
+```ts
+  onMarkerClick(store: Store) {
+    this.#storesState.setCurrentStore(store);
+    console.log('Click => current store:', this.#storesState.currentStore());
+  }
+```
+
+Para centrar el mapa en el store actual, 
+
+- se renombre el input como `initialCenter` para indicar que es el centro inicial del mapa, y no se actualiza cuando cambia el store actual
+- se crea una señal computada `center` que devuelve las coordenadas del store actual si existe, o el centro inicial si no hay store seleccionado 
+
+```ts
+  protected readonly currentStore = this.#storesState.currentStore;
+  readonly initialCenter = input.required<google.maps.LatLngLiteral>();
+
+  readonly center = computed<google.maps.LatLngLiteral>(() => {
+    if (this.currentStore()) {
+      return this.currentStore()!.coordinates;
+    }
+    return this.initialCenter();
+  });
+```
+
+Para cambiar el aspecto del marcador del store actual, en el HTML se añade un content en las propiedades del marcador, apuntando al método setMarkerContent(store) que devuelve un elemento HTML con el contenido del marcador, que puede ser un icono diferente para el store actual.
+
+```html
+  <map-advanced-marker
+    [position]="store.coordinates"
+    [options]="advancedMarkerOptions"
+    [content]="setMarkerContent(store)"
+    (mapClick)="onMarkerClick(store)"
+  />
+```
+```ts
+  protected setMarkerContent(store: Store) {
+    if (this.currentStore()?.id === store.id) {
+      const flag = 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2_hdpi.png';
+      const img = document.createElement('img');
+      img.src = flag;
+      img.style.width = '3rem';
+      img.style.height = '3rem';
+      img.style.objectFit = 'cover';
+      img.style.borderRadius = '50%';
+      img.style.border = '2px solid #4285F4';
+      img.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.5)';
+      return img;
+    }
+    return null;
+  }
+```
+
+Añadimos una ventana de información que aparece asociada al marcador activo, cuando se haga click en el o se haya seleccionado en la lista.
+
+Usamos el componente <map-info-window> de @angular/google-maps, que se incluye de forma declarativa en el <google-map> y muestra el nombre del store actual.
+
+```html
+  <google-map ...>
+      ...
+    <map-info-window>
+      <h3>{{ currentStore()?.name }}</h3>
+    </map-info-window>
+  </google-map>
+```
+
+Desde el componente se derinen referencias a los elementos del mapa y de la ventana de información, usando viewChild y viewChildren, para poder abrir la ventana de información asociada al marcador activo.
+
+```ts
+  protected readonly mapRef = viewChild<GoogleMap>(GoogleMap);
+  protected readonly infoWindowRef = viewChild.required<MapInfoWindow>(MapInfoWindow);
+  protected readonly markerRefList = viewChildren<MapAdvancedMarker>(MapAdvancedMarker);
+```
+
+Para que la info aparezca asociada al marcador activo, en el hook afterRenderEffect se comprueba si hay un store actual y se abre la ventana de información asociada al marcador correspondiente.
+
+```ts
+afterRenderEffect(() => {
+  if (!this.currentStore()) {
+    return
+  }
+  console.log('Change Marker Info');
+
+  const index = this.storesResource
+    .value()
+    ?.findIndex((store) => store.id === this.currentStore()?.id);
+  const marker = this.markerRefList()[index];
+  console.log(marker);
+  if (marker) {
+    this.infoWindowRef().open(marker);
+  }
+});
+```
+
+En lugar de definir de forma declarativa el contenido, podríamos incluir el contenido como 3º argumento de open(), en forma de string o de Element.
+
+Subimos los cambios a GitHub con el mensaje '[demo-07] Add stores map component'
+
+```shell
+git add .
+git commit -m "[demo-07] Add state service and stores map component"
 ```
