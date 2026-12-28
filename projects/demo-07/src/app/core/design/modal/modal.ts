@@ -1,4 +1,11 @@
-import { Component, effect, ElementRef, input, model, viewChild } from '@angular/core';
+import {
+  afterRenderEffect,
+  Component,
+  ElementRef,
+  input,
+  model,
+  viewChild,
+} from '@angular/core';
 import { ButtonGroup } from '../button-group/button-group';
 import { Button } from '../button/button';
 
@@ -6,6 +13,16 @@ import { Button } from '../button/button';
   imports: [ButtonGroup, Button],
   selector: 'alc-modal',
   styles: `
+    :host {
+      --max-width: 60%;
+    }
+    :host(.full) {
+      --max-width: 100%;
+    }
+    :host(.full) dialog[open] {
+      width: 100%;
+    }
+
     dialog[open] {
       background-color: white;
       border: 1px solid #ccc;
@@ -15,7 +32,7 @@ import { Button } from '../button/button';
       flex-direction: column;
       gap: 1rem;
       min-width: 300px;
-      max-width: 60%;
+      max-width: var(--max-width);
     }
     dialog[open]::backdrop {
       background-color: rgba(0, 0, 0, 0.73);
@@ -43,6 +60,8 @@ import { Button } from '../button/button';
           <alc-button (click)="close()" [label]="'Cancelar'" />
           <alc-button (click)="close(true)" [label]="'Confirmar'" />
         </alc-button-group>
+      } @else if (type() === 'full') {
+        <!-- Sin botones -->
       } @else {
         <alc-button-group>
           <alc-button (click)="close(true)" [label]="'Continuar'" />
@@ -50,6 +69,9 @@ import { Button } from '../button/button';
       }
     </dialog>
   `,
+  host: {
+    '[class.full]': 'type() === "full"',
+  },
 })
 export class Modal {
   readonly type = input('confirm');
@@ -59,7 +81,7 @@ export class Modal {
     viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
 
   constructor() {
-    effect(() => {
+    afterRenderEffect(() => {
       const dialog = this.dialogElementRef().nativeElement;
 
       if (this.isOpen() && !dialog.open) {

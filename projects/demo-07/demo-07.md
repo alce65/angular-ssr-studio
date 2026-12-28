@@ -699,3 +699,79 @@ Subimos los cambios a GitHub con el mensaje '[demo-07] Add stores map component'
 git add .
 git commit -m "[demo-07] Add state service and stores map component"
 ```
+
+### Últimos detalles
+
+A partir del incorporado en google maps, se puede añadir un botón de pantaslla coompletea para la versión mobile de la lista de stores
+
+Creamos el componente <fullscreen-button>
+
+```shell
+ng g c features/locations/components/full-screen-button --project demo-07
+```
+
+```html
+  <button
+    draggable="false"
+    aria-label="Cambiar a la vista en pantalla completa"
+    title="Cambiar a la vista en pantalla completa"
+    type="button"
+    aria-pressed="false"
+  >
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <path fill="currentColor"...>
+    </svg>
+  </button>
+```
+
+El componente se incorpora en la página locations-page, y se muestra solo en mobile, con posición absoluta en la esquina superior derecha del mapa.
+
+```html
+  <alc-full-screen-button class="mobile" (click)="showModal()" />
+```
+
+Junto cao el añadimos el componente modal deisponible en el design system, <alc-modal> para mostrar la lista de stores en pantalla completa, cuando se haga clic en el botón de pantalla completa.
+
+```html
+    <alc-modal type="full" [(isOpen)]="openModal" (click)="openModal.set(false)">
+      <alc-stores-list />
+    </alc-modal>
+```
+
+Se realizan diversos ajustes en el CSS de la página locations-page para que se muestre correctamente en mobile y desktop, y se añaden estilos al botón de pantalla completa.
+
+En el modal 
+
+- se añade el tipo 'full' para que ocupe toda la pantalla
+- se utilizan variables de css viculadas al host y la clase full
+
+```css
+  :host {
+    --max-width: 60%;
+  }
+  :host(.full) {
+    --max-width: 100%;
+  }
+  :host(.full) dialog[open] {
+    width: 100%;
+  }
+```
+
+Mediante la propiedad host del decorador del componente Modal, se añade la clase full al host del componente cuando el tipo es 'full'
+
+```ts
+@Component({
+  ...
+  host: {
+      '[class.full]': 'type() === "full"',
+    },
+})
+export class Modal 
+```
+
+Subimos los cambios a GitHub con el mensaje '[demo-07] Add full screen button and modal for stores list'
+
+```shell
+git add .
+git commit -m "[demo-07] Add full screen button and modal for stores list"
+```

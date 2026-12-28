@@ -52,6 +52,12 @@ export class StoresMap {
       center: this.center(),
       zoom: 15,
       mapId: '2bb898aee4dea790ea5cdbe4',
+      streetViewControl: false,
+      mapTypeControl: false,
+      // fullscreenControl: false,
+      zoomControl: true,
+      cameraControl: false,
+      // clickableIcons: false,
     };
   });
 
