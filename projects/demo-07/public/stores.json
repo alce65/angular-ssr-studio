@@ -1,0 +1,724 @@
+[
+  {
+    "id": "1025436",
+    "type": "store",
+    "name": "Montera 8",
+    "address": {
+      "streetAddressLine1": "C/ Montera 8",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41782,
+      "lng": -3.70273
+    }
+  },
+  {
+    "id": "1044163",
+    "type": "store",
+    "name": "Madrid ECI Preciados",
+    "address": {
+      "streetAddressLine1": "Calle de Preciados 3",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41766,
+      "lng": -3.70484
+    }
+  },
+  {
+    "id": "2209",
+    "type": "store",
+    "name": "Arenal",
+    "address": {
+      "streetAddressLine1": "14 Arenal Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41715,
+      "lng": -3.70602
+    }
+  },
+  {
+    "id": "1054661",
+    "type": "store",
+    "name": "Madrid Plaza Santa Cruz 6",
+    "address": {
+      "streetAddressLine1": "Plaza Santa Cruz 6 Madrid",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28012",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41533,
+      "lng": -3.70564
+    }
+  },
+  {
+    "id": "1032982",
+    "type": "store",
+    "name": "Madrid Calle Montera 38",
+    "address": {
+      "streetAddressLine1": "Calle de la Montera 38",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41925,
+      "lng": -3.7017
+    }
+  },
+  {
+    "id": "2178",
+    "type": "store",
+    "name": "Alcala",
+    "address": {
+      "streetAddressLine1": "1 2 Alcala Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28014",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.4179,
+      "lng": -3.69948
+    }
+  },
+  {
+    "id": "2188",
+    "type": "store",
+    "name": "Gran Via 30",
+    "address": {
+      "streetAddressLine1": "30 Gran Via Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42025,
+      "lng": -3.70262
+    }
+  },
+  {
+    "id": "1018287",
+    "type": "store",
+    "name": "Preciados 27",
+    "address": {
+      "streetAddressLine1": "27 Preciados Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41953,
+      "lng": -3.70628
+    }
+  },
+  {
+    "id": "1014765",
+    "type": "store",
+    "name": "Plaza de San Miguel",
+    "address": {
+      "streetAddressLine1": "5 Ciudad Rodrigo Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28012",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41576,
+      "lng": -3.70851
+    }
+  },
+  {
+    "id": "1050680",
+    "type": "store",
+    "name": "Madrid Gran Via 46",
+    "address": {
+      "streetAddressLine1": "C Gran Via 46 28013 Madrid",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.4205,
+      "lng": -3.70604
+    }
+  },
+  {
+    "id": "1022451",
+    "type": "store",
+    "name": "Room Mate Oscar Sbux",
+    "address": {
+      "streetAddressLine1": "12 Pedro Zerolo Square",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28004",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42077,
+      "lng": -3.69898
+    }
+  },
+  {
+    "id": "1022459",
+    "type": "store",
+    "name": "Teatro Real",
+    "address": {
+      "streetAddressLine1": "Isabel II Square",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41849,
+      "lng": -3.71054
+    }
+  },
+  {
+    "id": "2208",
+    "type": "store",
+    "name": "Gran Via 58",
+    "address": {
+      "streetAddressLine1": "58 Gran Via",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42188,
+      "lng": -3.70807
+    }
+  },
+  {
+    "id": "2242",
+    "type": "store",
+    "name": "Palace",
+    "address": {
+      "streetAddressLine1": "5 Canovas del Castillo Square",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28005",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41499,
+      "lng": -3.69503
+    }
+  },
+  {
+    "id": "2186",
+    "type": "store",
+    "name": "Fuencarral 43",
+    "address": {
+      "streetAddressLine1": "43 Fuencarral Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28004",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42305,
+      "lng": -3.70071
+    }
+  },
+  {
+    "id": "2198",
+    "type": "store",
+    "name": "Plaza Espana",
+    "address": {
+      "streetAddressLine1": "Plaza Espana Square",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28013",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42326,
+      "lng": -3.71071
+    }
+  },
+  {
+    "id": "2224",
+    "type": "store",
+    "name": "Reina Sofia",
+    "address": {
+      "streetAddressLine1": "4 Doctor Drumen Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28012",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.40905,
+      "lng": -3.69305
+    }
+  },
+  {
+    "id": "1017928",
+    "type": "store",
+    "name": "Genova 27",
+    "address": {
+      "streetAddressLine1": "27 Genova Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28004",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42599,
+      "lng": -3.6923
+    }
+  },
+  {
+    "id": "2179",
+    "type": "store",
+    "name": "Principe Pio",
+    "address": {
+      "streetAddressLine1": "Principe Pio Shopping Center",
+      "streetAddressLine2": "2 Paseo la Florida",
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28008",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42161,
+      "lng": -3.71993
+    }
+  },
+  {
+    "id": "2210",
+    "type": "store",
+    "name": "Princesa 40",
+    "address": {
+      "streetAddressLine1": "40 Princesa Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28008",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42932,
+      "lng": -3.71508
+    }
+  },
+  {
+    "id": "1054660",
+    "type": "store",
+    "name": "Madrid Serrano 41",
+    "address": {
+      "streetAddressLine1": "calle Serrano 41 Madrid 28001",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28001",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42852,
+      "lng": -3.68757
+    }
+  },
+  {
+    "id": "1019986",
+    "type": "store",
+    "name": "Quevedo",
+    "address": {
+      "streetAddressLine1": "9 Quevedo circle",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28015",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.43353,
+      "lng": -3.70385
+    }
+  },
+  {
+    "id": "1015817",
+    "type": "store",
+    "name": "Velazquez 32",
+    "address": {
+      "streetAddressLine1": "32 Velazquez Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28001",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42494,
+      "lng": -3.68394
+    }
+  },
+  {
+    "id": "1055652",
+    "type": "store",
+    "name": "Madrid Menendez Pelayo 45",
+    "address": {
+      "streetAddressLine1": "Menendez Pelayo 45 Madrid 28009",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28009",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.41734,
+      "lng": -3.67816
+    }
+  },
+  {
+    "id": "1055861",
+    "type": "store",
+    "name": "Madrid Goya 73",
+    "address": {
+      "streetAddressLine1": "Calle Goya 73 Madrid 28001",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28001",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42509,
+      "lng": -3.6789
+    }
+  },
+  {
+    "id": "1018288",
+    "type": "store",
+    "name": "Serrano 100",
+    "address": {
+      "streetAddressLine1": "100 Serrano Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28006",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.43365,
+      "lng": -3.6863
+    }
+  },
+  {
+    "id": "2217",
+    "type": "store",
+    "name": "Juan Bravo 16",
+    "address": {
+      "streetAddressLine1": "16 Juan Bravo Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28006",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.43273,
+      "lng": -3.68347
+    }
+  },
+  {
+    "id": "2170",
+    "type": "store",
+    "name": "Conde Penalver",
+    "address": {
+      "streetAddressLine1": "Conde Pe alver 10",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28006",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42624,
+      "lng": -3.67543
+    }
+  },
+  {
+    "id": "1053079",
+    "type": "store",
+    "name": "Madrid Felipe II",
+    "address": {
+      "streetAddressLine1": "Avenida de Felipe II 15 Madrid 28009",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28009",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.42429,
+      "lng": -3.67371
+    }
+  },
+  {
+    "id": "1052214",
+    "type": "store",
+    "name": "Madrid Cea Bermudez 63",
+    "address": {
+      "streetAddressLine1": "Calle Cea Bermudez 63 Madrid",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28003",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.43894,
+      "lng": -3.71614
+    }
+  },
+  {
+    "id": "1019649",
+    "type": "store",
+    "name": "C.C. Plaza Rio 2",
+    "address": {
+      "streetAddressLine1": "Antonio Lopez 109",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28026",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.39187,
+      "lng": -3.70151
+    }
+  },
+  {
+    "id": "1033554",
+    "type": "store",
+    "name": "Madrid ECI Castellana",
+    "address": {
+      "streetAddressLine1": "Paseo de la Castellana 75 (El corte Ingles de Castellana)",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28003",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.44666,
+      "lng": -3.69428
+    }
+  },
+  {
+    "id": "8765100",
+    "type": "store",
+    "name": "Madrid Santiago Bernabeu",
+    "address": {
+      "streetAddressLine1": "Av. de Concha Espina, 1, Chamartin, 28036, Madrid",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28036",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.45243,
+      "lng": -3.6868
+    }
+  },
+  {
+    "id": "2192",
+    "type": "store",
+    "name": "Padre Damian",
+    "address": {
+      "streetAddressLine1": "29 Padre Damian Street",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28036",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.45946024,
+      "lng": -3.68563908
+    }
+  },
+  {
+    "id": "2215",
+    "type": "store",
+    "name": "Islazul",
+    "address": {
+      "streetAddressLine1": "Islazul Shopping Center",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28054",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.36399,
+      "lng": -3.73743
+    }
+  },
+  {
+    "id": "1043251",
+    "type": "store",
+    "name": "Madrid Torre Caleido",
+    "address": {
+      "streetAddressLine1": "P de la Castellana 259 28046 Madrid",
+      "streetAddressLine2": null,
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "M",
+      "countryCode": "ES",
+      "postalCode": "28046",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.4767,
+      "lng": -3.68791
+    }
+  },
+  {
+    "id": "2240",
+    "type": "store",
+    "name": "La Vaguada",
+    "address": {
+      "streetAddressLine1": "La Vaguada Shopping Center",
+      "streetAddressLine2": "36 Monforte Lemos Avenue",
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28029",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.47999,
+      "lng": -3.70681
+    }
+  },
+  {
+    "id": "2216",
+    "type": "store",
+    "name": "Dreams",
+    "address": {
+      "streetAddressLine1": "Palacio del Hielo Shopping Center",
+      "streetAddressLine2": "77 Silvano Street",
+      "streetAddressLine3": null,
+      "city": "Madrid",
+      "countrySubdivisionCode": "MD",
+      "countryCode": "ES",
+      "postalCode": "28043",
+      "countyCode": null
+    },
+    "coordinates": {
+      "lat": 40.46306,
+      "lng": -3.63761
+    }
+  }
+]
